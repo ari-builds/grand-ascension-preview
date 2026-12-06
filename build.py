@@ -211,12 +211,10 @@ page('about.html', 'About Jelinsky Alteus | Grand Ascension', 'Jelinsky Alteus h
 
 # ---------- areas ----------
 # lat/lon of towns, projected to the svg
-towns = {'Quincy': (42.2529, -71.0023), 'Boston': (42.3601, -71.0589), 'Brockton': (42.0834, -71.0184), 'Braintree': (42.2079, -71.0040),
-         'Weymouth': (42.2180, -70.9410), 'Randolph': (42.1626, -71.0412), 'Milton': (42.2495, -71.0662), 'Dorchester': (42.3016, -71.0676),
-         'Mattapan': (42.2771, -71.0914), 'Cambridge': (42.3736, -71.1097), 'Lynn': (42.4668, -70.9495), 'Worcester': (42.2626, -71.8023),
+towns = {'Quincy': (42.2529, -71.0023), 'Boston': (42.3601, -71.0589), 'Brockton': (42.0834, -71.0184), 'Weymouth': (42.2180, -70.9410), 'Cambridge': (42.3736, -71.1097), 'Lynn': (42.4668, -70.9495), 'Worcester': (42.2626, -71.8023),
          'Springfield': (42.1015, -72.5898), 'Lowell': (42.6334, -71.3162), 'New Bedford': (41.6362, -70.9342), 'Plymouth': (41.9584, -70.6673)}
 def xy(lat, lon):
-    return (40 + (lon + 72.75) * 470, 40 + (42.75 - lat) * 560)
+    return (30 + (lon + 72.7) * 370, 30 + (42.75 - lat) * 560)
 pins = lines = ''
 hx, hy = xy(*towns['Quincy'])
 for t, (la, lo) in towns.items():
@@ -239,7 +237,7 @@ page('areas.html', 'Areas we serve | Grand Ascension credit repair Massachusetts
 <div class="eyebrow">Where we work</div><h1>Based in Quincy. <em>Working across Massachusetts.</em></h1>
 <p>Everything is online, so it doesn't matter where in the state you are.</p></div></section>
 <section style="padding-top:10px"><div class="wrap two">
-<div class="map"><svg viewBox="0 0 620 560">{lines}{pins}</svg></div>
+<div class="map"><svg viewBox="0 0 820 690">{lines}{pins}</svg></div>
 <div><div class="cityg" style="grid-template-columns:1fr">{cards}</div></div>
 </div></section>{LAW}{CTA}""")
 for k, (name, sub, intro, issues) in CITIES.items():
