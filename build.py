@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Builds every page of the Grand Ascension preview from shared parts."""
+import re
+FONTS = open('/tmp/ga_fonts.txt').read() if False else '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">'
+SMS = 'sms:+16176397975?&body=CREDIT'
+NAV = [('index.html', 'Home'), ('how-it-works.html', 'How it works'), ('services.html', 'Packages'),
+       ('about.html', 'About'), ('areas.html', 'Areas'), ('faq.html', 'FAQ'), ('contact.html', 'Contact')]
+
+EXTRA_CSS = r"""
+.phero{padding:70px 0 40px}.phero h1{font-size:clamp(2.4rem,5vw,3.8rem);max-width:18ch}.phero p{color:var(--mute);font-size:1.15rem;max-width:56ch;margin-top:16px}
+.crumb{font-size:.85rem;color:var(--mute);margin-bottom:14px}.crumb a{color:var(--mute)}
+.nl a.on{color:var(--ink);font-weight:600}
+/* scroll timeline */
+.tl{position:relative;padding-left:46px;max-width:760px}
+.tl .rail{position:absolute;left:14px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.tl .fill{position:absolute;left:14px;top:6px;width:3px;height:0;background:var(--gold);border-radius:3px}
+.tl .it{position:relative;padding:0 0 46px}
+.tl .it::before{content:"";position:absolute;left:-40px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--line);transition:all .4s}
+.tl .it.on::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 6px var(--gold-soft)}
+.tl .when{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.tl h3{margin:4px 0 6px}.tl p{color:var(--mute)}
+/* letter typing */
+.letter{background:#fff;border:1px solid var(--line);border-radius:6px;padding:40px 44px;box-shadow:0 30px 60px -36px rgba(0,0,0,.4);font-family:Georgia,serif;font-size:.98rem;line-height:1.75;min-height:420px;position:relative}
+.letter .redact{background:var(--ink);color:transparent;border-radius:3px;padding:0 .2em}
+.letter .stamp{position:absolute;right:26px;bottom:26px;border:3px solid var(--green);color:var(--green);font-family:Outfit,sans-serif;font-weight:800;letter-spacing:.1em;padding:.3em .8em;border-radius:8px;transform:rotate(-8deg) scale(1.6);opacity:0;transition:all .5s cubic-bezier(.2,1.4,.4,1)}
+.letter .stamp.on{opacity:1;transform:rotate(-8deg) scale(1)}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--gold);vertical-align:-2px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}@media(max-width:860px){.two{grid-template-columns:1fr}}
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:860px){.flips{grid-template-columns:1fr 1fr}}
+.flip{perspective:900px;height:190px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.flip:hover .in,.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.flip .f{background:#fff;border:1px solid var(--line)}.flip .f b{font-family:"Playfair Display",serif;font-size:1.3rem}
+.flip .f small{color:var(--mute)}.flip .b{background:var(--ink);color:#efe8da;transform:rotateY(180deg);font-size:.93rem}
+.flip .b span{color:var(--gold);font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+/* law callout */
+.law{background:var(--ink);color:#efe8da;border-radius:26px;padding:44px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.law .seal{width:110px;height:110px;border-radius:50%;border:2px dashed var(--gold);display:grid;place-items:center;text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);animation:spin 26s linear infinite}
+.law .seal b{display:block;font-family:"Playfair Display",serif;font-size:1.6rem;letter-spacing:0;text-transform:none;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}.law p{color:#b9af9c;margin-top:10px}
+@media(max-width:700px){.law{grid-template-columns:1fr}}
+/* map constellation */
+.map{background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px;position:relative}
+.map svg{width:100%;height:auto}.map .ln{stroke:var(--gold);stroke-width:1.6;fill:none;stroke-dasharray:4 5;opacity:.0;transition:opacity .6s}
+.map.in .ln{opacity:.8;animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-18}}
+.map .pin{fill:var(--ink);transition:r .3s}.map .home{fill:var(--gold)}
+.map .pulse{fill:none;stroke:var(--gold);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
+@keyframes pl{from{transform:scale(.4);opacity:1}to{transform:scale(3);opacity:0}}
+.map text{font:600 11px Outfit,sans-serif;fill:var(--ink)}
+.cityg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:760px){.cityg{grid-template-columns:1fr}}
+.city{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.city:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.city p{color:var(--mute);font-size:.95rem;margin-top:6px}
+.city .go{color:var(--gold-2);font-weight:600;margin-top:14px;display:block}
+/* ticker */
+.tick{overflow:hidden;border-block:1px solid var(--line);background:#fff}
+.tick div{display:flex;gap:46px;white-space:nowrap;padding:16px 0;animation:mq 30s linear infinite;width:max-content;font-weight:600;color:var(--mute)}
+.tick span::before{content:"✦ ";color:var(--gold)}@keyframes mq{to{transform:translateX(-50%)}}
+/* gauge */
+.gauge{max-width:420px;margin:0 auto}.gauge .needle{transform-origin:200px 200px;transition:transform 1.8s cubic-bezier(.3,1.2,.4,1);transform:rotate(-90deg)}
+.gauge.in .needle{transform:rotate(38deg)}
+.contactg{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:860px){.contactg{grid-template-columns:1fr}}
+.form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;gap:12px}
+.form input,.form select,.form textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit}
+.form textarea{min-height:110px}
+.ways3{display:grid;gap:14px}.ways3 a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-decoration:none;font-weight:600;transition:transform .2s}
+.ways3 a:hover{transform:translateX(6px)}.ways3 small{display:block;color:var(--mute);font-weight:400}
+"""
+
+SHARED_JS = r"""
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv,.map,.gauge').forEach(el=>io.observe(el));
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+// scroll timeline
+const tl=document.querySelector('.tl');if(tl){const fill=tl.querySelector('.fill'),its=[...tl.querySelectorAll('.it')];
+const f=()=>{const r=tl.getBoundingClientRect(),mid=innerHeight*.6;let p=(mid-r.top)/r.height;p=Math.max(0,Math.min(1,p));fill.style.height=(p*100)+'%';
+its.forEach(it=>{const ir=it.getBoundingClientRect();it.classList.toggle('on',ir.top<mid)})};addEventListener('scroll',f,{passive:true});f()}
+// typing letter
+const L=document.getElementById('letterbody');if(L){const src=L.innerHTML;L.innerHTML='';let started=false;
+const o=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;let i=0;const tok=src.match(/<[^>]+>[^<]*<\/[^>]+>|<br>|[^<]/g);
+const t=setInterval(()=>{i+=3;L.innerHTML=tok.slice(0,i).join('')+'<span class="caret"></span>';if(i>=tok.length){clearInterval(t);L.innerHTML=src;document.getElementById('stamp').classList.add('on')}},22)}},{threshold:.3});o.observe(L)}
+"""
+
+def page(fn, title, desc, body, js=''):
+    nav = ''.join(f'<a href="{h}"{" class=on" if h == fn else ""}>{t}</a>' for h, t in NAV if h != 'index.html')
+    html = f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{title}</title><meta name="description" content="{desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{FONTS}
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css">
+</head><body>
+<div class="preview">Preview of the upgraded grandascensionsllc.com by NetClicks by Ari. The live site is unchanged.</div>
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html"><i>GA</i><span>Grand Ascension<small>Credit Consultant Solutions</small></span></a>
+<div class="nl">{nav}</div>
+<a class="btn btn-dark" href="{SMS}" style="padding:.6em 1.1em;font-size:.9rem">Text CREDIT</a>
+</nav></div></header>
+{body}
+<footer><div class="wrap">Grand Ascension · Better Credit. Brighter Future. · <a href="mailto:grandascensionllc@gmail.com">grandascensionllc@gmail.com</a> · <a href="tel:+16176397975">(617) 639-7975</a><br>
+<span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin:10px 0">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</span><br>
+Individual results vary. We are not affiliated with any credit bureau. You have the right to dispute inaccurate information yourself at no cost.</div></footer>
+<div class="sticky"><a class="btn btn-gold" href="{SMS}">Text CREDIT</a><a class="btn btn-dark" href="tel:+16176397975">Call</a></div>
+<script>{SHARED_JS}{js}</script>
+</body></html>"""
+    open(fn, 'w').write(html)
+
+CTA = f"""<section style="padding-top:0"><div class="wrap"><div class="cta rv">
+<div><div class="eyebrow" style="color:var(--gold)">Start here</div><h2 style="margin-top:10px">Free 30-minute <em>consultation.</em></h2><p>Text the word CREDIT. Jelinsky replies himself and books your review.</p></div>
+<div class="big"><a class="btn btn-gold" href="{SMS}">Text CREDIT to 617-639-7975</a><a class="btn" style="background:#2a251d;color:#efe8da" href="tel:+16176397975">Call (617) 639-7975</a><a class="btn" style="background:#2a251d;color:#efe8da" href="contact.html">Send the form</a></div>
+</div></div></section>"""
+
+LAW = """<section style="padding-top:0"><div class="wrap"><div class="law rv">
+<div class="seal"><div><b>$0</b>until it's done</div></div>
+<div><div class="eyebrow" style="color:var(--gold)">Why you pay last</div><h2 style="margin-top:8px">It's not a promo. <em>It's the law.</em></h2>
+<p>Federal law (the Credit Repair Organizations Act) and Massachusetts law (M.G.L. c. 93, §68B) say a credit repair company can't take your money before the work is fully done. Anyone asking you to pay first is breaking it. We never ask.</p></div>
+</div></div></section>"""
+
+# ---------- index ----------
+body = open('/tmp/ga_index_body.html').read()
+body = body.replace('href="#check">Check what we can challenge', 'href="#check">Check what we can challenge')
+body = body.replace('<section style="padding-bottom:0"><div class="wrap"><div class="story', LAW + '<section style="padding-bottom:0"><div class="wrap"><div class="story')
+ticker = '<div class="tick"><div>' + ''.join(f'<span>{w}</span>' for w in ['Late payments', 'Collections', 'Charge-offs', 'Repossessions', 'Hard inquiries', 'Medical bills', 'Closed accounts', 'Debt validation', 'Builder cards', 'Tradelines'] * 2) + '</div></div>'
+body = body.replace('<section id="check"', ticker + '<section id="check"', 1)
+body = re.sub(r'<div class="areas rv">.*?</div>', '<div class="areas rv">' + ''.join(f'<span>{c}</span>' for c in ['Quincy', 'Boston', 'Brockton', 'Braintree', 'Weymouth', 'Randolph', 'Milton', 'Dorchester', 'Mattapan']) + '<a class="btn btn-line" href="areas.html" style="padding:.5em 1.1em">See all areas</a></div>', body, flags=re.S)
+page('index.html', 'Grand Ascension | Credit repair in Massachusetts. Pay only after final results.',
+     'Credit repair for Massachusetts. Free 30-minute review, personal dispute plan, and you pay only after final results.',
+     body, open('/tmp/ga_index.js').read())
+
+# ---------- how it works ----------
+page('how-it-works.html', 'How credit repair works | Grand Ascension', 'Step by step: free review, dispute letters for each item, bureau responses in 30 to 45 days, then rebuilding.', f"""
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / How it works</div>
+<div class="eyebrow">How it works</div><h1>No magic. <em>Just letters, laws and follow-up.</em></h1>
+<p>Here is exactly what happens from the day you text CREDIT to the day you start rebuilding.</p></div></section>
+<section style="padding-top:20px"><div class="wrap two">
+<div class="tl"><div class="rail"></div><div class="fill"></div>
+<div class="it"><div class="when">Day 0</div><h3>You text CREDIT</h3><p>Text 617-639-7975 or send the form. Jelinsky replies himself and books your free 30 minutes.</p></div>
+<div class="it"><div class="when">Your free call</div><h3>We read the report together</h3><p>Personal info first, then every negative item. You leave knowing what can be challenged and what can't.</p></div>
+<div class="it"><div class="when">Days 1 to 3</div><h3>Your letters get written</h3><p>One letter per item, built on the specific reason it is wrong: unverified, inaccurate, reported twice, outdated.</p></div>
+<div class="it"><div class="when">Days 30 to 45</div><h3>The bureaus answer</h3><p>The bureaus usually respond within 30 days, sometimes up to 45. We read every response with you.</p></div>
+<div class="it"><div class="when">Round 2 and on</div><h3>We go again where it makes sense</h3><p>Items that come back verified get a closer look: debt validation, method of verification, or a different angle.</p></div>
+<div class="it"><div class="when">Rebuild</div><h3>Build it back up</h3><p>Tradelines, builder cards and a bank relationship that fit your profile, so the score keeps moving after the disputes.</p></div>
+</div>
+<div style="position:sticky;top:110px"><div class="letter rv"><div style="color:var(--mute);font-size:.8rem;margin-bottom:14px;font-family:Outfit">SAMPLE DISPUTE LETTER</div>
+<div id="letterbody">To the credit bureau,<br><br>I am writing to dispute the following item on my credit report: <span class="redact">XXXX XXXX</span> collection account, balance reported as <span class="redact">$X,XXX</span>.<br><br>This account has not been verified, and the balance is not accurate. Under the Fair Credit Reporting Act, I am asking you to investigate and correct or remove this item.<br><br>Sincerely,<br><span class="redact">XXXXXXX XXXXXX</span></div>
+<div class="stamp" id="stamp">SENT</div></div>
+<p style="font-size:.8rem;color:var(--mute);margin-top:10px">Example only. Every letter is written for the specific item.</p></div>
+</div></section>
+{LAW}
+<section style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="head rv"><div class="eyebrow">Good to know</div><h2>What we <em>can't</em> do.</h2></div>
+<details open><summary>Remove accurate items</summary><p>No one can legally remove accurate, verified information. If someone promises that, walk away.</p></details>
+<details><summary>Guarantee a number</summary><p>Every report is different. We tell you honestly what has a real shot on your free call.</p></details>
+<details><summary>Do it overnight</summary><p>Bureaus get 30 days to respond, sometimes 45. Most plans take a few rounds.</p></details>
+</div></section>
+{CTA}""")
+
+# ---------- services ----------
+_b=open('/tmp/ga_index_body.html').read(); _i=_b.index('<div class="pk">'); PK=_b[_i:_b.index('</section>',_i)]
+flips = [('Late payments', '30, 60, 90 days late', 'Wrong dates, wrong amounts or no proof on file get challenged.'),
+         ('Collections', 'Medical, utility, old debts', 'We ask the collector to prove the debt is theirs and correct. If they can\'t, it gets disputed.'),
+         ('Charge-offs', 'Store cards, credit cards', 'Reported twice or with the wrong balance? Each error gets its own letter.'),
+         ('Repossessions', 'Auto loans', 'Missing documents or a wrong deficiency balance are common.'),
+         ('Hard inquiries', 'Last 24 months', 'Inquiries you didn\'t approve can be challenged. Fresh Start covers up to 10.'),
+         ('Closed accounts', 'Showing the wrong status', 'Closed by you but showing closed by the lender? That hurts and can be fixed.'),
+         ('Medical bills', 'Hospital, ambulance', 'Medical debt often has billing errors and insurance mix-ups worth disputing.'),
+         ('Personal info', 'Old names, addresses', 'Wrong info ties strangers\' accounts to you. We clean it first.')]
+fl = ''.join(f'<div class="flip rv"><div class="in"><div class="f"><small>Tap to flip</small><b>{a}</b><small>{b}</small></div><div class="b"><span>What we do</span>{c}</div></div></div>' for a, b, c in flips)
+page('services.html', 'Credit repair packages | Grand Ascension', 'Credit Analysis, Fresh Start and Complete Premium. Free consultation, pay only after final results.', f"""
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Packages</div>
+<div class="eyebrow">Packages</div><h1>Pick your <em>starting point.</em></h1>
+<p>Every package starts with a free 30-minute review and a written plan. You pay only after final results.</p></div></section>
+<section style="padding-top:10px"><div class="wrap">
+{PK}</section>
+<section style="padding-top:0"><div class="wrap"><div class="head rv"><div class="eyebrow">What we challenge</div><h2>If it's hurting your score, <em>it's on the table.</em></h2><p>Hover or tap a card.</p></div>
+<div class="flips">{fl}</div></div></section>
+<section class="rep"><div class="wrap two">
+<div class="rv"><div class="eyebrow">After the disputes</div><h2 style="margin:10px 0 16px">Removing the bad is half. <em>Building the good is the rest.</em></h2>
+<p style="color:var(--mute)">Once the disputes are moving, we help you add positive history: tradelines, builder cards and a bank relationship that fit your profile. That's what keeps the score climbing.</p></div>
+<div class="gauge rv"><svg viewBox="0 0 400 230"><path d="M30 200 A170 170 0 0 1 370 200" fill="none" stroke="#e8e0d1" stroke-width="26" stroke-linecap="round"/>
+<path d="M30 200 A170 170 0 0 1 120 53" fill="none" stroke="#d98b7a" stroke-width="26" stroke-linecap="round"/><path d="M128 48 A170 170 0 0 1 272 48" fill="none" stroke="#e7c36d" stroke-width="26"/><path d="M280 53 A170 170 0 0 1 370 200" fill="none" stroke="#7fb894" stroke-width="26" stroke-linecap="round"/>
+<g class="needle"><line x1="200" y1="200" x2="200" y2="60" stroke="#232019" stroke-width="5" stroke-linecap="round"/></g><circle cx="200" cy="200" r="12" fill="#232019"/>
+<text x="40" y="228" font-family="Outfit" font-size="13" fill="#7d7462">Poor</text><text x="182" y="22" font-family="Outfit" font-size="13" fill="#7d7462">Fair</text><text x="336" y="228" font-family="Outfit" font-size="13" fill="#7d7462">Good</text></svg>
+<p style="text-align:center;font-size:.8rem;color:var(--mute)">Illustration only. Results vary.</p></div>
+</div></section>
+{LAW}{CTA}""")
+
+# ---------- about ----------
+page('about.html', 'About Jelinsky Alteus | Grand Ascension', 'Jelinsky Alteus has a Finance degree and studied the laws behind credit. He reviews every report himself.', f"""
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / About</div>
+<div class="eyebrow">Our story</div><h1>Most people were never taught <em>how credit works.</em></h1></div></section>
+<section style="padding-top:10px"><div class="wrap fd">
+<img class="rv" src="assets/founder.jpg" alt="Jelinsky Alteus">
+<div class="rv"><div class="eyebrow">Founder and credit consultant</div><h2 style="margin-top:10px">Jelinsky Alteus</h2>
+<blockquote>"I graduated college with a Finance degree. One of the biggest things I struggled with was finding a career I actually wanted in the finance field."</blockquote>
+<p>So he read books and found a mentor to help map out the path. The more he learned about credit, the clearer it got. Credit is a big part of financial literacy, and a lot of people either reject it or were never taught how to manage it.</p>
+<p style="margin-top:12px">He studied how it works, especially the laws that govern it, until he understood the ins and outs. That's what led him to start Grand Ascension.</p></div>
+</div></section>
+<section class="rep"><div class="wrap"><div class="head rv"><div class="eyebrow">The goal</div><h2>A better score means <em>a better everything.</em></h2></div>
+<div class="cityg">
+<div class="city rv"><h3>Lower interest</h3><p>On car loans, cards and mortgages. That's real money every month.</p></div>
+<div class="city rv"><h3>Better housing</h3><p>Landlords check credit. A stronger report opens more doors.</p></div>
+<div class="city rv"><h3>Better car options</h3><p>Better terms, more choice, less money down.</p></div>
+</div></div></section>
+<section style="padding-bottom:0"><div class="wrap"><div class="story rv"><b>Client story goes here</b><br>The 400 to 700 story, with the client's written permission and redacted screenshots. Nothing goes live until Jelinsky sends it.</div></div></section>
+<section><div class="wrap two"><div class="rv"><div class="eyebrow">How we work</div><h2 style="margin-top:10px">Simple rules.</h2></div>
+<div class="rows rv"><div class="ways3"><a href="how-it-works.html">You talk to Jelinsky<small>Not a call center.</small><span>→</span></a><a href="services.html">Every item gets its own letter<small>No copy-paste disputes.</small><span>→</span></a><a href="faq.html">You pay last<small>Only after final results.</small><span>→</span></a></div></div></div></section>
+{CTA}""")
+
+# ---------- areas ----------
+# lat/lon of towns, projected to the svg
+towns = {'Quincy': (42.2529, -71.0023), 'Boston': (42.3601, -71.0589), 'Brockton': (42.0834, -71.0184), 'Braintree': (42.2079, -71.0040),
+         'Weymouth': (42.2180, -70.9410), 'Randolph': (42.1626, -71.0412), 'Milton': (42.2495, -71.0662), 'Dorchester': (42.3016, -71.0676),
+         'Mattapan': (42.2771, -71.0914), 'Cambridge': (42.3736, -71.1097), 'Lynn': (42.4668, -70.9495), 'Worcester': (42.2626, -71.8023),
+         'Springfield': (42.1015, -72.5898), 'Lowell': (42.6334, -71.3162), 'New Bedford': (41.6362, -70.9342), 'Plymouth': (41.9584, -70.6673)}
+def xy(lat, lon):
+    return (40 + (lon + 72.75) * 470, 40 + (42.75 - lat) * 560)
+pins = lines = ''
+hx, hy = xy(*towns['Quincy'])
+for t, (la, lo) in towns.items():
+    x, y = xy(la, lo)
+    if t != 'Quincy':
+        lines += f'<path class="ln" d="M{hx:.0f} {hy:.0f} Q {(hx+x)/2:.0f} {min(hy,y)-30:.0f} {x:.0f} {y:.0f}"/>'
+    pins += f'<circle class="pin{" home" if t=="Quincy" else ""}" cx="{x:.0f}" cy="{y:.0f}" r="{7 if t=="Quincy" else 4.5}"/><text x="{x+8:.0f}" y="{y-6:.0f}">{t}</text>'
+pins += f'<circle class="pulse" cx="{hx:.0f}" cy="{hy:.0f}" r="8"/>'
+CITIES = {
+ 'quincy': ('Quincy', 'Our home base.', 'Grand Ascension is based in Quincy. Clients here can still do everything online, but you\'re working with someone who knows the area.',
+            ['Renting an apartment when the landlord runs a credit check', 'Car buyers along Route 3A and the Southern Artery dealerships', 'First-time buyers looking at condos and two-families']),
+ 'boston': ('Boston', 'Dorchester, Mattapan, Roxbury, Hyde Park and the rest.', 'Boston apartments move fast, and a weak report can lose you the place before you see it twice. We start with what landlords look at first.',
+            ['Apartment applications where a credit check decides who gets the lease', 'Collections from old addresses that follow you across the city', 'Medical bills from hospital stays that were never sorted out with insurance']),
+ 'brockton': ('Brockton', 'And the South Shore towns around it.', 'In Brockton, credit usually matters most when it is time for a car loan or a first home. We look at what the lender will actually see.',
+            ['Repossessions and auto loan charge-offs holding back the next car', 'Late payments from a rough year that still show up', 'Families getting ready to buy their first home']),
+}
+cards = ''.join(f'<a class="city rv" href="credit-repair-{k}-ma.html"><h3>{v[0]}</h3><p>{v[1]}</p><span class="go">Credit repair in {v[0]} →</span></a>' for k, v in CITIES.items())
+page('areas.html', 'Areas we serve | Grand Ascension credit repair Massachusetts', 'Credit repair across Massachusetts from our Quincy base: Boston, Brockton, Braintree, Weymouth and everywhere online.', f"""
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Areas</div>
+<div class="eyebrow">Where we work</div><h1>Based in Quincy. <em>Working across Massachusetts.</em></h1>
+<p>Everything is online, so it doesn't matter where in the state you are.</p></div></section>
+<section style="padding-top:10px"><div class="wrap two">
+<div class="map"><svg viewBox="0 0 620 560">{lines}{pins}</svg></div>
+<div><div class="cityg" style="grid-template-columns:1fr">{cards}</div></div>
+</div></section>{LAW}{CTA}""")
+for k, (name, sub, intro, issues) in CITIES.items():
+    iss = ''.join(f'<li><b>{i}</b></li>' for i in issues)
+    page(f'credit-repair-{k}-ma.html', f'Credit repair in {name}, MA | Grand Ascension', f'Credit repair for {name}, Massachusetts. Free 30-minute review, pay only after final results.', f"""
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / <a href="areas.html">Areas</a> / {name}</div>
+<div class="eyebrow">Credit repair in {name}, MA</div><h1>{name} credit repair. <em>Pay only after final results.</em></h1><p>{intro}</p>
+<div class="ctas" style="margin-top:26px"><a class="btn btn-gold" href="sms:+16176397975?&body={'CREDIT%20-%20'+name}">Text CREDIT from {name}</a><a class="btn btn-line" href="services.html">See packages</a></div></div></section>
+<section class="rep"><div class="wrap two"><div class="rv"><div class="eyebrow">Where credit gets in the way in {name}</div><h2 style="margin:10px 0 20px">The usual <em>problems.</em></h2>
+<ol class="steps">{iss}</ol></div>
+<div class="report rv" id="report"><div class="top"><span>Sample report</span><span>Status</span></div>
+<div class="row"><div>Collection, medical<span>Unverified balance</span></div><b class="st">Negative</b></div>
+<div class="row"><div>Late payment, auto loan<span>30 days late</span></div><b class="st">Negative</b></div>
+<div class="row"><div>Hard inquiry x4<span>Last 24 months</span></div><b class="st">Negative</b></div>
+<p style="font-size:.78rem;color:var(--mute);margin-top:12px">Example only. Every report and result is different.</p></div></div></section>
+{LAW}
+<section style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="head rv"><h2>{name} <em>questions.</em></h2></div>
+<details><summary>Do I have to come to an office?</summary><p>No. Everything is online and by text, anywhere in {name} or the rest of Massachusetts.</p></details>
+<details><summary>When do I pay?</summary><p>Only after final results. That's federal and Massachusetts law, and it's how we've always worked.</p></details>
+<details><summary>How fast can we start?</summary><p>Text CREDIT and Jelinsky will book your free 30 minutes, usually within a few days.</p></details>
+</div></section>{CTA}""", """const rows=[...document.querySelectorAll('.row')],rep=document.getElementById('report');
+addEventListener('scroll',()=>{const r=rep.getBoundingClientRect();const t=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+200)));rows.forEach((row,i)=>{const on=t>(i+1)/(rows.length+1);row.classList.toggle('done',on);row.querySelector('.st').textContent=on?'Disputed':'Negative'})},{passive:true});""")
+
+# ---------- faq ----------
+FAQ = [('When do I pay?', 'Only after final results. The first 30-minute consultation is always free.'),
+ ('Why do you charge after, not before?', 'Federal law (the Credit Repair Organizations Act) and Massachusetts law (M.G.L. c. 93, §68B) say a credit repair company can\'t charge before the work is fully done.'),
+ ('Can you remove anything from my report?', 'No one can legally remove accurate, verified information. We challenge items that are inaccurate, unverified or reported incorrectly.'),
+ ('Can I dispute items myself?', 'Yes. You have the right to dispute inaccurate information with the credit bureaus yourself, for free. We do the review, the letters, the follow-up and the rebuilding plan so you don\'t have to.'),
+ ('How long does it take?', 'Bureaus usually respond within 30 days, sometimes up to 45. Most plans run over a few rounds.'),
+ ('Will disputing hurt my score?', 'No. Disputing an item does not lower your score.'),
+ ('Do you work outside Quincy?', 'Yes. Everything is online, anywhere in Massachusetts.'),
+ ('Who will I talk to?', 'Jelinsky. Not a call center.'),
+ ('Which package is right for me?', 'Use the free check on the home page, or text CREDIT and we\'ll tell you on your call.')]
+page('faq.html', 'Credit repair FAQ | Grand Ascension', 'Straight answers about credit repair in Massachusetts: cost, timing, what can and can\'t be removed.', f"""
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / FAQ</div><div class="eyebrow">Questions</div><h1>Straight <em>answers.</em></h1></div></section>
+<section style="padding-top:0"><div class="wrap" style="max-width:860px">{''.join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ)}</div></section>{CTA}""")
+
+# ---------- contact ----------
+page('contact.html', 'Contact | Grand Ascension', 'Text CREDIT to 617-639-7975, call, or send the form for a free 30-minute consultation.', f"""
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Contact</div><div class="eyebrow">Start here</div><h1>Free 30-minute <em>consultation.</em></h1><p>Pick whatever's easiest. Jelinsky replies himself.</p></div></section>
+<section style="padding-top:10px"><div class="wrap contactg">
+<div class="ways3 rv"><a href="{SMS}">Text CREDIT<small>617-639-7975, fastest</small><span>→</span></a><a href="tel:+16176397975">Call<small>(617) 639-7975</small><span>→</span></a><a href="mailto:grandascensionllc@gmail.com">Email<small>grandascensionllc@gmail.com</small><span>→</span></a></div>
+<form class="form rv" id="cf"><input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone" required>
+<select name="pkg"><option>Not sure yet</option><option>Credit Analysis</option><option>Fresh Start</option><option>Complete Premium</option></select>
+<textarea name="msg" placeholder="What's on your report? What are you trying to do (apartment, car, home)?"></textarea>
+<button class="btn btn-gold" style="border:0;cursor:pointer">Send to Jelinsky</button></form>
+</div></section>{LAW}""", """document.getElementById('cf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:grandascensionllc@gmail.com?subject='+encodeURIComponent('Free consultation: '+d.get('name'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nPackage: ${d.get('pkg')}\\n\\n${d.get('msg')}`)};""")
+
+open('assets/extra.css', 'w').write(EXTRA_CSS)
+print('built')

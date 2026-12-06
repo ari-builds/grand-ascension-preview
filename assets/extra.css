@@ -1,0 +1,60 @@
+
+.phero{padding:70px 0 40px}.phero h1{font-size:clamp(2.4rem,5vw,3.8rem);max-width:18ch}.phero p{color:var(--mute);font-size:1.15rem;max-width:56ch;margin-top:16px}
+.crumb{font-size:.85rem;color:var(--mute);margin-bottom:14px}.crumb a{color:var(--mute)}
+.nl a.on{color:var(--ink);font-weight:600}
+/* scroll timeline */
+.tl{position:relative;padding-left:46px;max-width:760px}
+.tl .rail{position:absolute;left:14px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:3px}
+.tl .fill{position:absolute;left:14px;top:6px;width:3px;height:0;background:var(--gold);border-radius:3px}
+.tl .it{position:relative;padding:0 0 46px}
+.tl .it::before{content:"";position:absolute;left:-40px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--line);transition:all .4s}
+.tl .it.on::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 6px var(--gold-soft)}
+.tl .when{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.tl h3{margin:4px 0 6px}.tl p{color:var(--mute)}
+/* letter typing */
+.letter{background:#fff;border:1px solid var(--line);border-radius:6px;padding:40px 44px;box-shadow:0 30px 60px -36px rgba(0,0,0,.4);font-family:Georgia,serif;font-size:.98rem;line-height:1.75;min-height:420px;position:relative}
+.letter .redact{background:var(--ink);color:transparent;border-radius:3px;padding:0 .2em}
+.letter .stamp{position:absolute;right:26px;bottom:26px;border:3px solid var(--green);color:var(--green);font-family:Outfit,sans-serif;font-weight:800;letter-spacing:.1em;padding:.3em .8em;border-radius:8px;transform:rotate(-8deg) scale(1.6);opacity:0;transition:all .5s cubic-bezier(.2,1.4,.4,1)}
+.letter .stamp.on{opacity:1;transform:rotate(-8deg) scale(1)}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--gold);vertical-align:-2px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}@media(max-width:860px){.two{grid-template-columns:1fr}}
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:860px){.flips{grid-template-columns:1fr 1fr}}
+.flip{perspective:900px;height:190px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.flip:hover .in,.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.flip .f{background:#fff;border:1px solid var(--line)}.flip .f b{font-family:"Playfair Display",serif;font-size:1.3rem}
+.flip .f small{color:var(--mute)}.flip .b{background:var(--ink);color:#efe8da;transform:rotateY(180deg);font-size:.93rem}
+.flip .b span{color:var(--gold);font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+/* law callout */
+.law{background:var(--ink);color:#efe8da;border-radius:26px;padding:44px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.law .seal{width:110px;height:110px;border-radius:50%;border:2px dashed var(--gold);display:grid;place-items:center;text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);animation:spin 26s linear infinite}
+.law .seal b{display:block;font-family:"Playfair Display",serif;font-size:1.6rem;letter-spacing:0;text-transform:none;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}.law p{color:#b9af9c;margin-top:10px}
+@media(max-width:700px){.law{grid-template-columns:1fr}}
+/* map constellation */
+.map{background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px;position:relative}
+.map svg{width:100%;height:auto}.map .ln{stroke:var(--gold);stroke-width:1.6;fill:none;stroke-dasharray:4 5;opacity:.0;transition:opacity .6s}
+.map.in .ln{opacity:.8;animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-18}}
+.map .pin{fill:var(--ink);transition:r .3s}.map .home{fill:var(--gold)}
+.map .pulse{fill:none;stroke:var(--gold);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
+@keyframes pl{from{transform:scale(.4);opacity:1}to{transform:scale(3);opacity:0}}
+.map text{font:600 11px Outfit,sans-serif;fill:var(--ink)}
+.cityg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:760px){.cityg{grid-template-columns:1fr}}
+.city{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.city:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.city p{color:var(--mute);font-size:.95rem;margin-top:6px}
+.city .go{color:var(--gold-2);font-weight:600;margin-top:14px;display:block}
+/* ticker */
+.tick{overflow:hidden;border-block:1px solid var(--line);background:#fff}
+.tick div{display:flex;gap:46px;white-space:nowrap;padding:16px 0;animation:mq 30s linear infinite;width:max-content;font-weight:600;color:var(--mute)}
+.tick span::before{content:"✦ ";color:var(--gold)}@keyframes mq{to{transform:translateX(-50%)}}
+/* gauge */
+.gauge{max-width:420px;margin:0 auto}.gauge .needle{transform-origin:200px 200px;transition:transform 1.8s cubic-bezier(.3,1.2,.4,1);transform:rotate(-90deg)}
+.gauge.in .needle{transform:rotate(38deg)}
+.contactg{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:860px){.contactg{grid-template-columns:1fr}}
+.form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;gap:12px}
+.form input,.form select,.form textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit}
+.form textarea{min-height:110px}
+.ways3{display:grid;gap:14px}.ways3 a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-decoration:none;font-weight:600;transition:transform .2s}
+.ways3 a:hover{transform:translateX(6px)}.ways3 small{display:block;color:var(--mute);font-weight:400}
