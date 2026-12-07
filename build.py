@@ -92,7 +92,7 @@ def page(fn, title, desc, body, js=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {FONTS}
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css">
-</head><body>
+<link rel="stylesheet" href="assets/ui.css"></head><body data-site="grandascension">
 <div class="preview">Preview of the upgraded grandascensionsllc.com by NetClicks by Ari. The live site is unchanged.</div>
 <header><div class="wrap"><nav>
 <a class="logo" href="index.html"><i>GA</i><span>Grand Ascension<small>Credit Consultant Solutions</small></span></a>
@@ -105,7 +105,7 @@ def page(fn, title, desc, body, js=''):
 Individual results vary. We are not affiliated with any credit bureau. You have the right to dispute inaccurate information yourself at no cost.</div></footer>
 <div class="sticky"><a class="btn btn-gold" href="{SMS}">Text CREDIT</a><a class="btn btn-dark" href="tel:+16176397975">Call</a></div>
 <script>{SHARED_JS}{js}</script>
-</body></html>"""
+<script src="assets/ui.js" defer></script></body></html>"""
     open(fn, 'w').write(html)
 
 CTA = f"""<section style="padding-top:0"><div class="wrap"><div class="cta rv">

@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css">
-</head><body>
+<link rel="stylesheet" href="assets/ui.css"></head><body data-site="grandascension">
 <div class="preview">Preview of the upgraded grandascensionsllc.com by NetClicks by Ari. The live site is unchanged.</div>
 <header><div class="wrap"><nav>
 <a class="logo" href="index.html"><i>GA</i><span>Grand Ascension<small>Credit Consultant Solutions</small></span></a>
@@ -128,4 +128,4 @@ function flip(){const r=rep.getBoundingClientRect();let t=(innerHeight*.85-r.top
 rows.forEach((row,i)=>{const on=t>(i+1)/(rows.length+1);row.classList.toggle('done',on);row.querySelector('.st').textContent=on?'Disputed':'Negative'})}
 addEventListener('scroll',flip,{passive:true});flip();
 </script>
-</body></html>
+<script src="assets/ui.js" defer></script></body></html>
