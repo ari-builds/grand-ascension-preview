@@ -7,6 +7,12 @@ NAV = [('index.html', 'Home'), ('how-it-works.html', 'How it works'), ('services
        ('about.html', 'About'), ('areas.html', 'Areas'), ('faq.html', 'FAQ'), ('contact.html', 'Contact')]
 
 EXTRA_CSS = r"""
+.regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
+.reg{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:20px 22px}
+.reg h3{margin:0 0 6px;font-size:1.15rem}.reg p{margin:0;color:var(--mute);font-size:.92rem;line-height:1.5}
+.map svg text{font-size:13px}
+@media(max-width:760px){.map svg text{font-size:22px}.map svg text.minor{display:none}}
+
 .phero{padding:70px 0 40px}.phero h1{font-size:clamp(2.4rem,5vw,3.8rem);max-width:18ch}.phero p{color:var(--mute);font-size:1.15rem;max-width:56ch;margin-top:16px}
 .crumb{font-size:.85rem;color:var(--mute);margin-bottom:14px}.crumb a{color:var(--mute)}
 .nl a.on{color:var(--ink);font-weight:600}
@@ -222,20 +228,24 @@ page('about.html', 'About Jelinsky Alteus | Grand Ascension', 'Jelinsky Alteus h
 
 # ---------- areas ----------
 # lat/lon of towns, projected to the svg
-towns = {'Quincy': (42.2529, -71.0023), 'Boston': (42.3601, -71.0589), 'Brockton': (42.0834, -71.0184), 'Weymouth': (42.2180, -70.9410), 'Cambridge': (42.3736, -71.1097), 'Lynn': (42.4668, -70.9495), 'Worcester': (42.2626, -71.8023),
-         'Springfield': (42.1015, -72.5898), 'Lowell': (42.6334, -71.3162), 'New Bedford': (41.6362, -70.9342), 'Plymouth': (41.9584, -70.6673)}
+towns = {'Quincy': (42.2529, -71.0023), 'Boston': (42.3601, -71.0589), 'Brockton': (42.0834, -71.0184), 'Lynn': (42.4668, -70.9495), 'Lowell': (42.6334, -71.3162), 'Lawrence': (42.7070, -71.1631),
+         'Worcester': (42.2626, -71.8023), 'Fitchburg': (42.5834, -71.8023), 'Framingham': (42.2793, -71.4162), 'Springfield': (42.1015, -72.5898), 'Northampton': (42.3251, -72.6412),
+         'Pittsfield': (42.4501, -73.2454), 'Fall River': (41.7015, -71.1550), 'New Bedford': (41.6362, -70.9342), 'Plymouth': (41.9584, -70.6673), 'Hyannis': (41.6525, -70.2881)}
 def xy(lat, lon):
-    return (30 + (lon + 72.7) * 370, 30 + (42.75 - lat) * 560)
+    return (20 + (lon + 73.4) * 225, 40 + (42.8 - lat) * 300)
 pins = lines = ''
 hx, hy = xy(*towns['Quincy'])
 for t, (la, lo) in towns.items():
     x, y = xy(la, lo)
     if t != 'Quincy':
         lines += f'<path class="ln" d="M{hx:.0f} {hy:.0f} Q {(hx+x)/2:.0f} {min(hy,y)-30:.0f} {x:.0f} {y:.0f}"/>'
-    pins += f'<circle class="pin{" home" if t=="Quincy" else ""}" cx="{x:.0f}" cy="{y:.0f}" r="{7 if t=="Quincy" else 4.5}"/><text x="{x+8:.0f}" y="{y-6:.0f}">{t}</text>'
+    major = t in ('Quincy','Boston','Worcester','Springfield','Pittsfield','Lowell','New Bedford','Hyannis','Brockton')
+    left = t in ('Boston','Lawrence','Fall River','Framingham')
+    tx = x-8 if left else x+8
+    pins += f'<circle class="pin{" home" if t=="Quincy" else ""}" cx="{x:.0f}" cy="{y:.0f}" r="{7 if t=="Quincy" else 4.5}"/><text class="{"" if major else "minor"}" text-anchor="{"end" if left else "start"}" x="{tx:.0f}" y="{y-6:.0f}">{t}</text>'
 pins += f'<circle class="pulse" cx="{hx:.0f}" cy="{hy:.0f}" r="8"/>'
 CITIES = {
- 'quincy': ('Quincy', 'Our home base.', 'Grand Ascension is based in Quincy. Clients here can still do everything online, but you\'re working with someone who knows the area.',
+ 'quincy': ('Quincy', 'Our home base, south of Boston.', 'Grand Ascension is based in Quincy. Clients here can still do everything online, but you\'re working with someone who knows the area.',
             ['Renting an apartment when the landlord runs a credit check', 'Car buyers along Route 3A and the Southern Artery dealerships', 'First-time buyers looking at condos and two-families']),
  'boston': ('Boston', 'Dorchester, Mattapan, Roxbury, Hyde Park and the rest.', 'Boston apartments move fast, and a weak report can lose you the place before you see it twice. We start with what landlords look at first.',
             ['Apartment applications where a credit check decides who gets the lease', 'Collections from old addresses that follow you across the city', 'Medical bills from hospital stays that were never sorted out with insurance']),
@@ -243,14 +253,35 @@ CITIES = {
             ['Repossessions and auto loan charge-offs holding back the next car', 'Late payments from a rough year that still show up', 'Families getting ready to buy their first home']),
 }
 cards = ''.join(f'<a class="city rv" href="credit-repair-{k}-ma.html"><h3>{v[0]}</h3><p>{v[1]}</p><span class="go">Credit repair in {v[0]} →</span></a>' for k, v in CITIES.items())
-page('areas.html', 'Areas we serve | Grand Ascension credit repair Massachusetts', 'Credit repair across Massachusetts in every Massachusetts city and town, 100% online. Based in Quincy.', f"""
+REGIONS = [('Greater Boston', 'Boston, Cambridge, Somerville, Quincy, Newton, Brookline, Chelsea, Everett, Malden, Medford'),
+ ('North Shore', 'Lynn, Salem, Peabody, Revere, Beverly, Gloucester, Saugus, Danvers'),
+ ('Merrimack Valley', 'Lowell, Lawrence, Haverhill, Methuen, Andover, Chelmsford, Dracut, Tyngsborough'),
+ ('MetroWest', 'Framingham, Natick, Marlborough, Waltham, Hudson, Milford, Ashland'),
+ ('South Shore', 'Brockton, Weymouth, Braintree, Plymouth, Randolph, Hingham, Marshfield, Abington'),
+ ('South Coast', 'New Bedford, Fall River, Taunton, Attleboro, Dartmouth, Fairhaven'),
+ ('Central Mass', 'Worcester, Fitchburg, Leominster, Shrewsbury, Auburn, Gardner, Southbridge'),
+ ('Pioneer Valley', 'Springfield, Chicopee, Holyoke, Northampton, Westfield, Amherst, Agawam'),
+ ('The Berkshires', 'Pittsfield, North Adams, Great Barrington, Lenox, Dalton, Adams'),
+ ('Cape and Islands', 'Hyannis, Barnstable, Falmouth, Yarmouth, Provincetown, Nantucket, Martha\'s Vineyard')]
+regions = ''.join(f'<div class="reg rv"><h3>{r}</h3><p>{t}, and every town around them.</p></div>' for r, t in REGIONS)
+STEPS = [('Text or call', 'Text CREDIT to 617-639-7975 from anywhere in the state. Your free 30-minute consult happens by phone.'),
+ ('Share your reports online', 'You send your reports securely online. No office visit, no driving to Quincy.'),
+ ('We send the disputes', 'Jelinsky reviews every item and sends the disputes to the bureaus for you.'),
+ ('Updates by text and email', 'You hear back after each round. You pay only after final results.')]
+steps = ''.join(f'<li><b>{a}</b> {b}</li>' for a, b in STEPS)
+page('areas.html', 'Areas we serve | Credit repair anywhere in Massachusetts | Grand Ascension', 'Credit repair for every city and town in Massachusetts, 100% online. No office visit. Boston to the Berkshires, Worcester to Cape Cod.', f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Areas</div>
-<div class="eyebrow">Where we work</div><h1>Based in Quincy. <em>Serving every city and town in Massachusetts.</em></h1>
-<p>Everything is online, so it doesn't matter where in the state you are.</p></div></section>
-<section style="padding-top:10px"><div class="wrap two">
-<div class="map"><svg viewBox="0 0 820 690">{lines}{pins}</svg></div>
-<div><div class="cityg" style="grid-template-columns:1fr">{cards}</div></div>
-</div></section>{LAW}{CTA}""")
+<div class="eyebrow">Where we work</div><h1>Every city and town <em>in Massachusetts.</em></h1>
+<p>100% online. No office visit, no matter where you live. Boston to the Berkshires, Worcester to Cape Cod.</p></div></section>
+<section style="padding-top:10px"><div class="wrap">
+<div class="map"><svg viewBox="0 0 820 420">{lines}{pins}</svg></div>
+<div class="head rv" style="margin-top:46px"><h2>All 351 towns. <em>Every region.</em></h2><p>Don't see your town? You're still covered. If it's in Massachusetts, we work with you.</p></div>
+<div class="regs">{regions}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap two"><div class="rv"><div class="eyebrow">How it works from anywhere</div><h2 style="margin:10px 0 20px">Fully remote, <em>start to finish.</em></h2>
+<ol class="steps">{steps}</ol>
+<div class="ctas" style="margin-top:22px"><a class="btn btn-gold" href="{SMS}">Text CREDIT</a></div></div>
+<div class="rv"><div class="eyebrow">Local guides</div><h2 style="margin:10px 0 20px">Credit help <em>by city.</em></h2><div class="cityg" style="grid-template-columns:1fr">{cards}</div></div></div></section>{LAW}{CTA}""")
 for k, (name, sub, intro, issues) in CITIES.items():
     iss = ''.join(f'<li><b>{i}</b></li>' for i in issues)
     page(f'credit-repair-{k}-ma.html', f'Credit repair in {name}, MA | Grand Ascension', f'Credit repair for {name}, Massachusetts. Free 30-minute review, pay only after final results.', f"""
