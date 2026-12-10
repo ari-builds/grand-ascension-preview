@@ -100,7 +100,7 @@ def page(fn, title, desc, body, js=''):
 <a class="btn btn-dark" href="{SMS}" style="padding:.6em 1.1em;font-size:.9rem">Text CREDIT</a>
 </nav></div></header>
 {body}
-<footer><div class="wrap">Grand Ascension · Better Credit. Brighter Future. · <a href="mailto:grandascensionllc@gmail.com">grandascensionllc@gmail.com</a> · <a href="tel:+16176397975">(617) 639-7975</a><br>
+<footer><div class="wrap"><span class="foot-mass">Serving anywhere and everywhere in Massachusetts, 100% online.</span>Grand Ascension · Better Credit. Brighter Future. · <a href="mailto:grandascensionllc@gmail.com">grandascensionllc@gmail.com</a> · <a href="tel:+16176397975">(617) 639-7975</a><br>
 <span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin:10px 0">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</span><br>
 Individual results vary. We are not affiliated with any credit bureau. You have the right to dispute inaccurate information yourself at no cost.<div class="pref-source" style="margin-top:14px;min-height:40px"><div google-add-preferred-source-btn data-theme="dark"></div><a class="pref-fallback" href="https://www.google.com/preferences/source?q=grandascensionsllc.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:4px">Add us as a preferred source on Google</a></div></div></footer>
 <div class="sticky"><a class="btn btn-gold" href="{SMS}">Text CREDIT</a><a class="btn btn-dark" href="tel:+16176397975">Call</a></div>
@@ -232,9 +232,9 @@ CITIES = {
             ['Repossessions and auto loan charge-offs holding back the next car', 'Late payments from a rough year that still show up', 'Families getting ready to buy their first home']),
 }
 cards = ''.join(f'<a class="city rv" href="credit-repair-{k}-ma.html"><h3>{v[0]}</h3><p>{v[1]}</p><span class="go">Credit repair in {v[0]} →</span></a>' for k, v in CITIES.items())
-page('areas.html', 'Areas we serve | Grand Ascension credit repair Massachusetts', 'Credit repair across Massachusetts from our Quincy base: Boston, Brockton, Braintree, Weymouth and everywhere online.', f"""
+page('areas.html', 'Areas we serve | Grand Ascension credit repair Massachusetts', 'Credit repair across Massachusetts in every Massachusetts city and town, 100% online. Based in Quincy.', f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Areas</div>
-<div class="eyebrow">Where we work</div><h1>Based in Quincy. <em>Working across Massachusetts.</em></h1>
+<div class="eyebrow">Where we work</div><h1>Based in Quincy. <em>Serving every city and town in Massachusetts.</em></h1>
 <p>Everything is online, so it doesn't matter where in the state you are.</p></div></section>
 <section style="padding-top:10px"><div class="wrap two">
 <div class="map"><svg viewBox="0 0 820 690">{lines}{pins}</svg></div>
