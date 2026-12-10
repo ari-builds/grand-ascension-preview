@@ -221,7 +221,6 @@ page('about.html', 'About Jelinsky Alteus | Grand Ascension', 'Jelinsky Alteus h
 <div class="city rv"><h3>Better housing</h3><p>Landlords check credit. A stronger report opens more doors.</p></div>
 <div class="city rv"><h3>Better car options</h3><p>Better terms, more choice, less money down.</p></div>
 </div></div></section>
-<section style="padding-bottom:0"><div class="wrap"><div class="story rv"><b>Client story goes here</b><br>The 400 to 700 story, with the client's written permission and redacted screenshots. Nothing goes live until Jelinsky sends it.</div></div></section>
 <section><div class="wrap two"><div class="rv"><div class="eyebrow">How we work</div><h2 style="margin-top:10px">Simple rules.</h2></div>
 <div class="rows rv"><div class="ways3"><a href="how-it-works.html">You talk to Jelinsky<small>Not a call center.</small><span>→</span></a><a href="services.html">Every item gets its own letter<small>No copy-paste disputes.</small><span>→</span></a><a href="faq.html">You pay last<small>Only after final results.</small><span>→</span></a></div></div></div></section>
 {CTA}""")
