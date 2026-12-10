@@ -92,7 +92,7 @@ def page(fn, title, desc, body, js=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {FONTS}
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css">
-<link rel="stylesheet" href="assets/ui.css"></head><body data-site="grandascension">
+<link rel="stylesheet" href="assets/ui.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script><style>.pref-source [google-add-preferred-source-btn]:not(:empty)+.pref-fallback{display:none!important}</style></head><body data-site="grandascension">
 <div class="preview">Preview of the upgraded grandascensionsllc.com by NetClicks by Ari. The live site is unchanged.</div>
 <header><div class="wrap"><nav>
 <a class="logo" href="index.html"><i>GA</i><span>Grand Ascension<small>Credit Consultant Solutions</small></span></a>
@@ -102,7 +102,7 @@ def page(fn, title, desc, body, js=''):
 {body}
 <footer><div class="wrap">Grand Ascension · Better Credit. Brighter Future. · <a href="mailto:grandascensionllc@gmail.com">grandascensionllc@gmail.com</a> · <a href="tel:+16176397975">(617) 639-7975</a><br>
 <span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin:10px 0">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</span><br>
-Individual results vary. We are not affiliated with any credit bureau. You have the right to dispute inaccurate information yourself at no cost.</div></footer>
+Individual results vary. We are not affiliated with any credit bureau. You have the right to dispute inaccurate information yourself at no cost.<div class="pref-source" style="margin-top:14px;min-height:40px"><div google-add-preferred-source-btn data-theme="dark"></div><a class="pref-fallback" href="https://www.google.com/preferences/source?q=grandascensionsllc.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:4px">Add us as a preferred source on Google</a></div></div></footer>
 <div class="sticky"><a class="btn btn-gold" href="{SMS}">Text CREDIT</a><a class="btn btn-dark" href="tel:+16176397975">Call</a></div>
 <script>{SHARED_JS}{js}</script>
 <script src="assets/ui.js" defer></script></body></html>"""
