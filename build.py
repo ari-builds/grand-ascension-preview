@@ -284,7 +284,7 @@ page('contact.html', 'Contact | Grand Ascension', 'Text CREDIT to 617-639-7975, 
 <select name="pkg"><option>Not sure yet</option><option>Credit Analysis</option><option>Fresh Start</option><option>Complete Premium</option></select>
 <textarea name="msg" placeholder="What's on your report? What are you trying to do (apartment, car, home)?"></textarea>
 <button class="btn btn-gold" style="border:0;cursor:pointer">Send to Jelinsky</button></form>
-</div></section>{LAW}""", """document.getElementById('cf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:grandascensionllc@gmail.com?subject='+encodeURIComponent('Free consultation: '+d.get('name'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nPackage: ${d.get('pkg')}\\n\\n${d.get('msg')}`)};""")
+</div></section>{LAW}""", """document.getElementById('cf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:grandascensionllc@gmail.com?subject='+encodeURIComponent('Free consultation: '+d.get('name'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nPackage: ${d.get('pkg')}\\n\\n${d.get('msg')}`);setTimeout(()=>{e.target.innerHTML='<h3 style="margin:0 0 6px">Thanks! Your email is ready to send.</h3><p style="margin:0">Hit send in your email app and Jelinsky will reach out within 1 business day.</p>'+(window.gprefCard?window.gprefCard():'')},600)};""")
 
 open('assets/extra.css', 'w').write(EXTRA_CSS)
 print('built')
