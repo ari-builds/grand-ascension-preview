@@ -120,15 +120,26 @@ LAW = """<section style="padding-top:0"><div class="wrap"><div class="law rv">
 </div></div></section>"""
 
 # ---------- index ----------
-body = open('/tmp/ga_index_body.html').read()
+
+CASE = """<section class="case"><div class="wrap"><div class="head rv"><div class="eyebrow">Real client result</div><h2>From the 400s to the 700s. <em>All three bureaus.</em></h2><p style="color:var(--mute);max-width:620px">One of Jelinsky's Massachusetts clients, shared with their permission. Name and account details are hidden.</p></div>
+<div class="cs rv">""" + ''.join(f'<div class="cb"><div class="cn">{b}</div><div class="cr"><span class="from">{a}</span><span class="arr">&rarr;</span><span class="to">{c}</span></div><div class="bar"><i style="--a:{(a-300)/550*100:.1f}%;--c:{(c-300)/550*100:.1f}%"></i></div><div class="up">+{c-a} points</div></div>' for b,a,c in [('TransUnion',467,724),('Experian',493,723),('Equifax',497,738)]) + """</div>
+<p style="font-size:.8rem;color:var(--mute);margin-top:14px">Individual results vary. Every credit report is different, and no one can legally remove accurate, verified information.</p></div></section>
+<style>.case .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.case .cb{border:1px solid rgba(201,162,77,.35);border-radius:18px;padding:22px;background:rgba(255,255,255,.03)}.case .cn{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2,var(--gold));font-weight:700}.case .cr{display:flex;align-items:baseline;gap:10px;margin:10px 0 14px;font-family:Outfit,sans-serif}.case .from{font-size:1.5rem;color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px}.case .arr{color:var(--gold)}.case .to{font-size:2.6rem;font-weight:800;color:var(--gold)}.case .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}.case .bar i{position:absolute;inset:0 auto 0 0;width:var(--a);background:linear-gradient(90deg,#8a6d2e,var(--gold));border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}.case .cs.in .bar i,.case .cs.on .bar i,.case .cs.vis .bar i{width:var(--c)}.case .up{margin-top:10px;font-weight:700;font-size:.95rem}@media(max-width:760px){.case .cs{grid-template-columns:1fr}}</style>
+<script>(function(){var c=document.querySelector('.case .cs');if(!c)return;var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('vis');o.disconnect()}},{threshold:.3});o.observe(c)})()</script>"""
+body = open('src/index_body.html').read()
 body = body.replace('href="#check">Check what we can challenge', 'href="#check">Check what we can challenge')
 body = body.replace('<section style="padding-bottom:0"><div class="wrap"><div class="story', LAW + '<section style="padding-bottom:0"><div class="wrap"><div class="story')
 ticker = '<div class="tick"><div>' + ''.join(f'<span>{w}</span>' for w in ['Late payments', 'Collections', 'Charge-offs', 'Repossessions', 'Hard inquiries', 'Medical bills', 'Closed accounts', 'Debt validation', 'Builder cards', 'Tradelines'] * 2) + '</div></div>'
 body = body.replace('<section id="check"', ticker + '<section id="check"', 1)
+body = body.replace('<div class="eyebrow">Credit repair for Massachusetts</div>', '<div class="eyebrow">Credit repair anywhere in Massachusetts</div>', 1)
+body = body.replace('<span><b>100%</b> online, anywhere in MA</span>', '<span><b>All of MA</b> every city and town, 100% online</span>', 1)
+body = body.replace('<h2>All online. <em>Anywhere in Massachusetts.</em></h2>', '<h2>Every city and town. <em>Anywhere in Massachusetts.</em></h2>', 1)
+body = body.replace('<div class="tick">', '<div class="mass-band"><div class="wrap"><b>We serve every city and town in Massachusetts.</b><span>Boston to the Berkshires, Worcester to Cape Cod. 100% online, no office visit.</span></div></div>\n\n<div class="tick">', 1)
+body = body.replace('<section id="check"', CASE + '<section id="check"', 1)
 body = re.sub(r'<div class="areas rv">.*?</div>', '<div class="areas rv">' + ''.join(f'<span>{c}</span>' for c in ['Quincy', 'Boston', 'Brockton', 'Braintree', 'Weymouth', 'Randolph', 'Milton', 'Dorchester', 'Mattapan']) + '<a class="btn btn-line" href="areas.html" style="padding:.5em 1.1em">See all areas</a></div>', body, flags=re.S)
 page('index.html', 'Grand Ascension | Credit repair in Massachusetts. Pay only after final results.',
      'Credit repair for Massachusetts. Free 30-minute review, personal dispute plan, and you pay only after final results.',
-     body, open('/tmp/ga_index.js').read())
+     body, open('src/index.js').read())
 
 # ---------- how it works ----------
 page('how-it-works.html', 'How credit repair works | Grand Ascension', 'Step by step: free review, dispute letters for each item, bureau responses in 30 to 45 days, then rebuilding.', f"""
@@ -158,7 +169,7 @@ page('how-it-works.html', 'How credit repair works | Grand Ascension', 'Step by 
 {CTA}""")
 
 # ---------- services ----------
-_b=open('/tmp/ga_index_body.html').read(); _i=_b.index('<div class="pk">'); PK=_b[_i:_b.index('</section>',_i)]
+_b=open('src/index_body.html').read(); _i=_b.index('<div class="pk">'); PK=_b[_i:_b.index('</section>',_i)]
 flips = [('Late payments', '30, 60, 90 days late', 'Wrong dates, wrong amounts or no proof on file get challenged.'),
          ('Collections', 'Medical, utility, old debts', 'We ask the collector to prove the debt is theirs and correct. If they can\'t, it gets disputed.'),
          ('Charge-offs', 'Store cards, credit cards', 'Reported twice or with the wrong balance? Each error gets its own letter.'),
