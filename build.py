@@ -92,7 +92,7 @@ def page(fn, title, desc, body, js=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {FONTS}
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css">
-<link rel="stylesheet" href="assets/ui.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script><style>.pref-source [google-add-preferred-source-btn]:not(:empty)+.pref-fallback{display:none!important}</style></head><body data-site="grandascension">
+<link rel="stylesheet" href="assets/ui.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script></head><body data-site="grandascension">
 <div class="preview">Preview of the upgraded grandascensionsllc.com by NetClicks by Ari. The live site is unchanged.</div>
 <header><div class="wrap"><nav>
 <a class="logo" href="index.html"><i>GA</i><span>Grand Ascension<small>Credit Consultant Solutions</small></span></a>
