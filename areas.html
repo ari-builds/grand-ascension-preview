@@ -45,4 +45,4 @@ const L=document.getElementById('letterbody');if(L){const src=L.innerHTML;L.inne
 const o=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;let i=0;const tok=src.match(/<[^>]+>[^<]*<\/[^>]+>|<br>|[^<]/g);
 const t=setInterval(()=>{i+=3;L.innerHTML=tok.slice(0,i).join('')+'<span class="caret"></span>';if(i>=tok.length){clearInterval(t);L.innerHTML=src;document.getElementById('stamp').classList.add('on')}},22)}},{threshold:.3});o.observe(L)}
 </script>
-<script src="assets/ui.js" defer></script></body></html>
+<script src="assets/ui.js" defer></script><script src="assets/pref.js" data-domain="grandascensionsllc.com" defer></script></body></html>
