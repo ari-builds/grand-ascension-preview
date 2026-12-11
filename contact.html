@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>Contact | Grand Ascension</title><meta name="description" content="Text CREDIT to 617-639-7975, call, or send the form for a free 30-minute consultation.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,6 +25,39 @@
 <div><div class="eyebrow" style="color:var(--gold)">Why you pay last</div><h2 style="margin-top:8px">It's not a promo. <em>It's the law.</em></h2>
 <p>Federal law (the Credit Repair Organizations Act) and Massachusetts law (M.G.L. c. 93, §68B) say a credit repair company can't take your money before the work is fully done. Anyone asking you to pay first is breaking it. We never ask.</p></div>
 </div></div></section>
+<section class="wrap" style="padding:40px 20px;max-width:1000px;margin:0 auto"><h2>Book your free 30-minute consultation</h2><div class="calendly-inline-widget" data-url="https://calendly.com/grandascensionllc/30min?primary_color=b8892e&background_color=faf7f1&hide_gdpr_banner=1" style="min-width:320px;height:740px;border:1px solid rgba(214,179,95,.16);border-radius:1rem;overflow:hidden;background:#faf7f1"></div><script src="https://assets.calendly.com/assets/external/widget.js" async></script><h2 style="margin-top:32px">Send your credit report</h2><form id="rnmForm" onsubmit="return false">
+          <div>
+            <label for="rnmName">Your name</label>
+            <input id="rnmName" type="text" autocomplete="name" placeholder="First and last name">
+          </div>
+          <div class="two">
+            <div>
+              <label for="rnmPhone">Phone</label>
+              <input id="rnmPhone" type="tel" autocomplete="tel" placeholder="(555) 555-5555">
+            </div>
+            <div>
+              <label for="rnmEmail">Email</label>
+              <input id="rnmEmail" type="email" autocomplete="email" placeholder="you@email.com">
+            </div>
+          </div>
+          <div>
+            <label for="rnmJob">What's on your report?</label>
+            <div class="rnm-shell">
+              <textarea id="rnmJob" placeholder="Late payments, collections, repossessions, closed accounts, hard inquiries. Type what you can see."></textarea>
+              <div id="rnmPreviews"></div>
+              <div class="rnm-tools">
+                <button type="button" id="rnmAdd" class="rnm-add" aria-label="Add a photo of your report">&plus;</button>
+                <span class="rnm-hint" id="rnmHint">Optional. If you attach a photo of your report, cover or crop your Social Security number first.</span>
+              </div>
+              <input type="file" id="rnmFiles" accept="image/*,.pdf" multiple hidden>
+            </div>
+          </div>
+          <div class="send-row">
+            <button class="btn btn-gold" id="rnmSend" type="button">Send by text</button>
+            <button class="btn btn-ghost" id="rnmMail" type="button">Send by email</button>
+          </div>
+          <p class="note">Your name, number and notes are written into the message for you. Text opens your messages app, email opens your mail app. Nothing is saved on this website.</p>
+        </form></section>
 <footer><div class="wrap"><span class="foot-mass">Serving anywhere and everywhere in Massachusetts, 100% online.</span>Grand Ascension · Better Credit. Brighter Future. · <a href="mailto:grandascensionllc@gmail.com">grandascensionllc@gmail.com</a> · <a href="tel:+16176397975">(617) 639-7975</a><br>
 <span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin:10px 0"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="services.html">Packages</a><a href="about.html">About</a><a href="areas.html">Areas</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></span><br>
 Individual results vary. We are not affiliated with any credit bureau. You have the right to dispute inaccurate information yourself at no cost.<div class="pref-source" style="margin-top:14px;min-height:40px"><div google-add-preferred-source-btn data-theme="dark"></div><a class="pref-fallback" href="https://www.google.com/preferences/source?q=grandascensionsllc.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:4px">Add us as a preferred source on Google</a></div></div></footer>
@@ -43,4 +75,5 @@ const L=document.getElementById('letterbody');if(L){const src=L.innerHTML;L.inne
 const o=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;let i=0;const tok=src.match(/<[^>]+>[^<]*<\/[^>]+>|<br>|[^<]/g);
 const t=setInterval(()=>{i+=3;L.innerHTML=tok.slice(0,i).join('')+'<span class="caret"></span>';if(i>=tok.length){clearInterval(t);L.innerHTML=src;document.getElementById('stamp').classList.add('on')}},22)}},{threshold:.3});o.observe(L)}
 document.getElementById('cf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:grandascensionllc@gmail.com?subject='+encodeURIComponent('Free consultation: '+d.get('name'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\nPhone: ${d.get('phone')}\nPackage: ${d.get('pkg')}\n\n${d.get('msg')}`);setTimeout(()=>{e.target.innerHTML='<h3 style="margin:0 0 6px">Thanks! Your email is ready to send.</h3><p style="margin:0">Hit send in your email app and Jelinsky will reach out within 1 business day.</p>'+(window.gprefCard?window.gprefCard():'')},600)};</script>
-<script src="assets/ui.js" defer></script><script src="assets/pref.js" data-domain="grandascensionsllc.com" defer></script></body></html>
+<script src="assets/ui.js" defer></script><script src="assets/pref.js" data-domain="grandascensionsllc.com" defer></script><script src="assets/chat.js" defer></script>
+</body></html>
