@@ -64,3 +64,8 @@
 .form textarea{min-height:110px}
 .ways3{display:grid;gap:14px}.ways3 a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-decoration:none;font-weight:600;transition:transform .2s}
 .ways3 a:hover{transform:translateX(6px)}.ways3 small{display:block;color:var(--mute);font-weight:400}
+
+/* Footer nav: ensure 44px tap targets */
+.footer-nav{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.footer-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;text-decoration:none;color:var(--mute);font-size:.88rem}
+.footer-nav a:hover{color:var(--ink)}
