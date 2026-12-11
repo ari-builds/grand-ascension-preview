@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>See which option fits you | Grand Ascension</title><meta name="description" content="Quick quiz: answer 6 questions and see which credit repair path fits your situation. No prices, no guarantees.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css">
+<link rel="stylesheet" href="assets/ui.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+<style>
+.quiz-wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.quiz-header{text-align:center;margin-bottom:28px}
+.quiz-header .eyebrow{margin-bottom:8px}
+.quiz-header h1{font-size:clamp(2rem,4vw,3rem)}
+.quiz-header p{color:var(--mute);margin-top:10px;max-width:600px;margin-left:auto;margin-right:auto}
+
+.progress-wrap{margin-bottom:28px}
+.progress-bar{height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gold);border-radius:999px;transition:width .4s cubic-bezier(.2,.8,.2,1);width:0%}
+.progress-label{font-size:.8rem;color:var(--mute);margin-top:6px;text-align:center}
+
+.question-screen{display:none;animation:fadeIn .3s ease}
+.question-screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.question-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px;max-width:720px;margin:0 auto}
+.question-card .q-num{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:600;margin-bottom:6px}
+.question-card h2{font-size:clamp(1.3rem,2.8vw,1.7rem);margin-bottom:24px;line-height:1.2}
+.options{display:grid;gap:10px}
+.option-btn{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:16px 20px;cursor:pointer;font:inherit;font-size:1rem;text-align:left;transition:all .2s;display:flex;align-items:center;gap:14px}
+.option-btn:hover{border-color:var(--gold);background:#fffbf6}
+.option-btn.selected{background:#fffbf6;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,137,46,.15)}
+.option-btn input{accent-color:var(--gold)}
+.option-btn .opt-text{flex:1}
+.option-btn .opt-sub{display:block;font-size:.85rem;color:var(--mute);margin-top:2px;line-height:1.3}
+
+.quiz-nav{display:flex;justify-content:space-between;margin-top:28px;max-width:720px;margin-left:auto;margin-right:auto}
+.quiz-nav .btn{min-width:120px}
+.quiz-nav .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.side-panel{position:fixed;right:24px;top:120px;bottom:120px;width:300px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 24px 50px -30px rgba(0,0,0,.35);overflow-y:auto;z-index:10}
+.side-panel .panel-head{font-family:"Playfair Display",serif;font-size:1.1rem;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.side-panel .rec{font-weight:600;font-size:1rem;color:var(--ink);margin-bottom:8px}
+.side-panel .rec-detail{font-size:.85rem;color:var(--mute);line-height:1.5}
+.side-panel .answers-list{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.side-panel .answers-list h4{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);font-weight:600;margin-bottom:10px}
+.side-panel .ans-item{font-size:.85rem;color:var(--mute);margin:6px 0;padding-left:14px;border-left:2px solid var(--line)}
+.side-panel .ans-item strong{color:var(--ink);display:block;margin-bottom:2px}
+.side-panel .cta-row{display:flex;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.side-panel .btn{flex:1;min-width:0;font-size:.85rem;padding:.7em 1em}
+
+.result-screen{display:none;text-align:center;padding:40px 24px}
+.result-screen.active{display:block}
+.result-screen .rec-badge{display:inline-block;background:var(--gold);color:#fff;font-weight:700;padding:.5em 1.2em;border-radius:999px;font-size:.9rem;margin-bottom:16px}
+.result-screen h2{font-size:clamp(1.6rem,3.2vw,2.2rem);margin-bottom:12px}
+.result-screen p{color:var(--mute);max-width:600px;margin:0 auto 28px}
+.result-screen .btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.result-screen .note{font-size:.8rem;color:var(--mute);margin-top:18px}
+
+@media(max-width:1024px){
+  .side-panel{position:fixed;left:12px;right:12px;top:auto;bottom:0;width:auto;height:auto;max-height:50vh;border-radius:18px 18px 0 0;padding:16px;box-shadow:0 -10px 30px -10px rgba(0,0,0,.3);transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+  .side-panel.open{transform:translateY(0)}
+  .panel-toggle{display:flex;align-items:center;justify-content:center;gap:8px;position:fixed;left:12px;right:12px;bottom:0;z-index:20;background:var(--gold);color:#fff;padding:14px;border-radius:14px 14px 0 0;font-weight:600;font-size:.95rem;box-shadow:0 -10px 30px -10px rgba(0,0,0,.3)}
+  .panel-toggle .arrow{transition:transform .3s}
+  .side-panel.open ~ .panel-toggle .arrow{transform:rotate(180deg)}
+  body{padding-bottom:140px}
+}
+@media(max-width:760px){
+  .question-card{padding:24px}
+  .quiz-wrap{padding:0 16px}
+  .quiz-nav .btn{min-width:100px;padding:.8em 1em}
+}
+@media(max-width:400px){
+  .question-card{padding:18px}
+  .option-btn{padding:14px 16px}
+}
+</style>
+</head><body data-site="grandascension">
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html"><i>GA</i><span>Grand Ascension<small>Credit Consultant Solutions</small></span></a>
+<div class="nl"><a href="how-it-works.html">How it works</a><a href="services.html">Packages</a><a href="about.html">About</a><a href="areas.html">Areas</a><a href="blog.html">Blog</a><a href="partners.html">Partners</a><a href="faq.html">FAQ</a><a href="fit.html" class="on">Which option fits me?</a><a href="contact.html">Contact</a></div>
+<a class="btn btn-dark" href="sms:+16176397975?&body=CREDIT" style="padding:.6em 1.1em;font-size:.9rem">Text CREDIT</a>
+</nav></div></header>
+
+<section class="phero"><div class="wrap">
+<div class="crumb"><a href="index.html">Home</a> / Which option fits me?</div>
+<div class="quiz-header">
+<div class="eyebrow">Quick fit check</div>
+<h1>See which <em>option fits you</em></h1>
+<p>Six questions, about 60 seconds. No prices, no guarantees — just a starting point.</p>
+</div>
+<div class="progress-wrap">
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-label" id="progressLabel">Question 1 of 6</div>
+</div>
+</div></section>
+
+<section style="padding-top:0;padding-bottom:60px"><div class="quiz-wrap">
+<div class="question-screen active" id="q1" data-q="1">
+<div class="question-card rv">
+<div class="q-num">Question 1 of 6</div>
+<h2>What's your main goal right now?</h2>
+<div class="options">
+<label class="option-btn"><input type="radio" name="q1" value="home"><span class="opt-text">Buy a home</span></label>
+<label class="option-btn"><input type="radio" name="q1" value="car"><span class="opt-text">Buy a car</span></label>
+<label class="option-btn"><input type="radio" name="q1" value="business"><span class="opt-text">Business funding</span></label>
+<label class="option-btn"><input type="radio" name="q1" value="fix"><span class="opt-text">Just fix my credit</span></label>
+</div>
+</div>
+</div>
+
+<div class="question-screen" id="q2" data-q="2">
+<div class="question-card rv">
+<div class="q-num">Question 2 of 6</div>
+<h2>Rough credit score range?</h2>
+<div class="options">
+<label class="option-btn"><input type="radio" name="q2" value="u540"><span class="opt-text">Under 540</span></label>
+<label class="option-btn"><input type="radio" name="q2" value="540-640"><span class="opt-text">540–640</span></label>
+<label class="option-btn"><input type="radio" name="q2" value="640-700"><span class="opt-text">640–700</span></label>
+<label class="option-btn"><input type="radio" name="q2" value="700+"><span class="opt-text">700+</span></label>
+<label class="option-btn"><input type="radio" name="q2" value="unsure"><span class="opt-text">Not sure</span></label>
+</div>
+</div>
+</div>
+
+<div class="question-screen" id="q3" data-q="3">
+<div class="question-card rv">
+<div class="q-num">Question 3 of 6</div>
+<h2>How many negative items on your report?</h2>
+<div class="options">
+<label class="option-btn"><input type="radio" name="q3" value="0-1"><span class="opt-text">0–1</span></label>
+<label class="option-btn"><input type="radio" name="q3" value="2-8"><span class="opt-text">2–8</span></label>
+<label class="option-btn"><input type="radio" name="q3" value="9-20"><span class="opt-text">9–20</span></label>
+<label class="option-btn"><input type="radio" name="q3" value="20+"><span class="opt-text">20+</span></label>
+<label class="option-btn"><input type="radio" name="q3" value="unsure"><span class="opt-text">Not sure</span></label>
+</div>
+</div>
+</div>
+
+<div class="question-screen" id="q4" data-q="4">
+<div class="question-card rv">
+<div class="q-num">Question 4 of 6</div>
+<h2>What's your timeline?</h2>
+<div class="options">
+<label class="option-btn"><input type="radio" name="q4" value="u90"><span class="opt-text">Under 90 days</span></label>
+<label class="option-btn"><input type="radio" name="q4" value="3-6"><span class="opt-text">3–6 months</span></label>
+<label class="option-btn"><input type="radio" name="q4" value="norush"><span class="opt-text">No rush</span></label>
+</div>
+</div>
+</div>
+
+<div class="question-screen" id="q5" data-q="5">
+<div class="question-card rv">
+<div class="q-num">Question 5 of 6</div>
+<h2>Starting or running a business?</h2>
+<div class="options">
+<label class="option-btn"><input type="radio" name="q5" value="yes"><span class="opt-text">Yes</span></label>
+<label class="option-btn"><input type="radio" name="q5" value="no"><span class="opt-text">No</span></label>
+</div>
+</div>
+</div>
+
+<div class="question-screen" id="q6" data-q="6">
+<div class="question-card rv">
+<div class="q-num">Question 6 of 6</div>
+<h2>Budget comfort?</h2>
+<div class="options">
+<label class="option-btn"><input type="radio" name="q6" value="pay-after"><span class="opt-text">Pay after results</span><span class="opt-sub">You want to pay only when the work is done</span></label>
+<label class="option-btn"><input type="radio" name="q6" value="diy"><span class="opt-text">Prefer DIY</span><span class="opt-sub">You're willing to do the work yourself with guidance</span></label>
+<label class="option-btn"><input type="radio" name="q6" value="unsure"><span class="opt-text">Not sure</span></label>
+</div>
+</div>
+</div>
+
+<div class="result-screen" id="result">
+<div class="rec-badge" id="recBadge"></div>
+<h2 id="recTitle"></h2>
+<p id="recDesc"></p>
+<div class="btn-row">
+<a class="btn btn-gold" id="ctaPrimary" href="#">Get started</a>
+<a class="btn btn-line" id="ctaSecondary" href="#">Talk it through</a>
+</div>
+<p class="note">Individual results vary. We do not guarantee specific outcomes, score increases, or funding approvals.</p>
+</div>
+
+<div class="quiz-nav">
+<button class="btn btn-line" id="btnPrev" disabled>Back</button>
+<button class="btn btn-gold" id="btnNext">Next</button>
+</div>
+</div></section>
+
+<div class="side-panel" id="sidePanel" role="complementary" aria-label="Live recommendation">
+<div class="panel-head">Your fit</div>
+<div class="rec" id="liveRec">Start the quiz to see your fit</div>
+<div class="rec-detail" id="liveDetail">Answer the first question and we'll update this as you go.</div>
+<div class="answers-list" id="answersList"></div>
+<div class="cta-row">
+<a class="btn btn-gold" id="panelCtaPrimary" href="#">Get started</a>
+<a class="btn btn-line" id="panelCtaSecondary" href="#">Talk it through</a>
+</div>
+</div>
+<button class="panel-toggle" id="panelToggle" aria-label="Show recommendation" style="display:none"><span>Your fit</span><i class="arrow">▲</i></button>
+
+<footer><div class="wrap"><span class="foot-mass">Serving anywhere and everywhere in Massachusetts, 100% online.</span>Grand Ascension · Better Credit. Brighter Future. · <a href="mailto:grandascensionllc@gmail.com">grandascensionllc@gmail.com</a> · <a href="tel:+16176397975">(617) 639-7975</a><br>
+<span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin:10px 0"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="services.html">Packages</a><a href="about.html">About</a><a href="areas.html">Areas</a><a href="blog.html">Blog</a><a href="partners.html">Partners</a><a href="faq.html">FAQ</a><a href="fit.html">Which option fits me?</a><a href="contact.html">Contact</a></span><br>
+Individual results vary. We are not affiliated with any credit bureau. You have the right to dispute inaccurate information yourself at no cost.<div class="pref-source" style="margin-top:14px;min-height:40px"><div google-add-preferred-source-btn data-theme="dark"></div><a class="pref-fallback" href="https://www.google.com/preferences/source?q=grandascensionsllc.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:4px">Add us as a preferred source on Google</a></div></div></footer>
+<div class="sticky"><a class="btn btn-gold" href="sms:+16176397975?&body=CREDIT">Text CREDIT</a><a class="btn btn-dark" href="tel:+16176397975">Call</a></div>
+<script>
+// ===== QUIZ LOGIC - EASY TO EDIT AT TOP =====
+const ROUTING = {
+  // Returns { track, title, desc, primaryCta, primaryHref, secondaryCta, secondaryHref }
+  decide: (a) => {
+    // a = {q1, q2, q3, q4, q5, q6}
+    // goal business OR business yes -> "Business funding track" -> starting-a-business page + consult
+    if (a.q1 === 'business' || a.q5 === 'yes') {
+      return {
+        track: 'business',
+        title: 'Business funding track',
+        desc: 'Lenders check the owner\'s personal credit on a new business. We clean up your personal report, build positive history, then guide you through LLC, EIN, business bank account, and applying for business credit in the business\'s name.',
+        primaryCta: 'See the business path',
+        primaryHref: 'start-a-business.html',
+        secondaryCta: 'Book free consult',
+        secondaryHref: 'sms:+16176397975?&body=CREDIT'
+      };
+    }
+    // score 540-700 + 2-8 items + concrete goal -> "Done-for-you package (pay after results)" -> consult
+    const scoreMid = ['540-640', '640-700'].includes(a.q2);
+    const itemsMid = ['2-8'].includes(a.q3);
+    const concreteGoal = ['home', 'car', 'business'].includes(a.q1);
+    if (scoreMid && itemsMid && concreteGoal) {
+      return {
+        track: 'doneforyou',
+        title: 'Done-for-you package (pay after results)',
+        desc: 'Your score and number of items fit our Fresh Start or Complete Premium packages. We handle the disputes, letters, follow-up and rebuilding. You pay only after final results.',
+        primaryCta: 'Book free consult',
+        primaryHref: 'sms:+16176397975?&body=CREDIT',
+        secondaryCta: 'See packages',
+        secondaryHref: 'services.html'
+      };
+    }
+    // 20+ items, under 540, or prefers DIY -> "Start with the free blueprint / DIY Playbook" -> free-blueprint.html
+    if (a.q3 === '20+' || a.q2 === 'u540' || a.q6 === 'diy') {
+      return {
+        track: 'diy',
+        title: 'Start with the free blueprint / DIY Playbook',
+        desc: 'With many negative items, a lower starting score, or a preference to do it yourself, the free blueprint walks you through reading your reports, lowering utilization, adding positive history, freezing secondary bureaus, and disputing errors — all on your own.',
+        primaryCta: 'Get the free blueprint',
+        primaryHref: 'free-blueprint.html',
+        secondaryCta: 'Book free consult',
+        secondaryHref: 'sms:+16176397975?&body=CREDIT'
+      };
+    }
+    // otherwise -> "Free 30-minute consult to pick the right plan"
+    return {
+      track: 'consult',
+      title: 'Free 30-minute consult to pick the right plan',
+      desc: 'Your situation falls in between the common paths. A quick call with Jelinsky will clarify the best next step — whether it\'s a package, the blueprint, or something else.',
+      primaryCta: 'Book free consult',
+      primaryHref: 'sms:+16176397975?&body=CREDIT',
+      secondaryCta: 'See packages',
+      secondaryHref: 'services.html'
+    };
+  }
+};
+
+const QUESTIONS = ['q1','q2','q3','q4','q5','q6'];
+const answers = {};
+let current = 0;
+
+const screens = QUESTIONS.map(q => document.getElementById(q));
+const resultScreen = document.getElementById('result');
+const progressFill = document.getElementById('progressFill');
+const progressLabel = document.getElementById('progressLabel');
+const btnPrev = document.getElementById('btnPrev');
+const btnNext = document.getElementById('btnNext');
+const sidePanel = document.getElementById('sidePanel');
+const panelToggle = document.getElementById('panelToggle');
+const liveRec = document.getElementById('liveRec');
+const liveDetail = document.getElementById('liveDetail');
+const answersList = document.getElementById('answersList');
+const panelCtaPrimary = document.getElementById('panelCtaPrimary');
+const panelCtaSecondary = document.getElementById('panelCtaSecondary');
+const recBadge = document.getElementById('recBadge');
+const recTitle = document.getElementById('recTitle');
+const recDesc = document.getElementById('recDesc');
+const ctaPrimary = document.getElementById('ctaPrimary');
+const ctaSecondary = document.getElementById('ctaSecondary');
+
+function updateProgress() {
+  const pct = ((current + 1) / QUESTIONS.length) * 100;
+  progressFill.style.width = pct + '%';
+  progressLabel.textContent = `Question ${current + 1} of ${QUESTIONS.length}`;
+}
+
+function showScreen(idx) {
+  screens.forEach((s, i) => s.classList.toggle('active', i === idx));
+  resultScreen.classList.remove('active');
+  btnPrev.disabled = idx === 0;
+  btnNext.textContent = idx === QUESTIONS.length - 1 ? 'See my fit' : 'Next';
+  updateProgress();
+  updateLivePanel();
+}
+
+function getSelected(q) {
+  const input = document.querySelector(`input[name="${q}"]:checked`);
+  return input ? input.value : null;
+}
+
+function collectAnswers() {
+  QUESTIONS.forEach(q => {
+    const v = getSelected(q);
+    if (v) answers[q] = v;
+  });
+}
+
+function updateLivePanel() {
+  collectAnswers();
+  const rec = ROUTING.decide(answers);
+  liveRec.textContent = rec.title;
+  liveDetail.textContent = rec.desc;
+  panelCtaPrimary.textContent = rec.primaryCta;
+  panelCtaPrimary.href = rec.primaryHref;
+  panelCtaSecondary.textContent = rec.secondaryCta;
+  panelCtaSecondary.href = rec.secondaryHref;
+
+  answersList.innerHTML = '';
+  QUESTIONS.forEach(q => {
+    if (answers[q]) {
+      const label = document.querySelector(`input[name="${q}"][value="${answers[q]}"]`).closest('.option-btn').querySelector('.opt-text').textContent;
+      const qNum = QUESTIONS.indexOf(q) + 1;
+      const div = document.createElement('div');
+      div.className = 'ans-item';
+      div.innerHTML = `<strong>Q${qNum}</strong>${label}`;
+      answersList.appendChild(div);
+    }
+  });
+
+  // Mobile toggle
+  if (window.innerWidth <= 1024) {
+    panelToggle.style.display = 'flex';
+    const isOpen = sidePanel.classList.contains('open');
+    panelToggle.querySelector('span').textContent = isOpen ? 'Hide fit' : 'Show fit';
+  } else {
+    panelToggle.style.display = 'none';
+  }
+}
+
+function showResult() {
+  collectAnswers();
+  const rec = ROUTING.decide(answers);
+  recBadge.textContent = rec.title;
+  recTitle.textContent = rec.title;
+  recDesc.textContent = rec.desc;
+  ctaPrimary.textContent = rec.primaryCta;
+  ctaPrimary.href = rec.primaryHref;
+  ctaSecondary.textContent = rec.secondaryCta;
+  ctaSecondary.href = rec.secondaryHref;
+
+  screens.forEach(s => s.classList.remove('active'));
+  resultScreen.classList.add('active');
+  btnPrev.style.display = 'none';
+  btnNext.style.display = 'none';
+  progressFill.style.width = '100%';
+  progressLabel.textContent = 'Complete';
+  updateLivePanel();
+}
+
+// Option button interactions
+document.querySelectorAll('.option-btn').forEach(btn => {
+  btn.onclick = () => {
+    const input = btn.querySelector('input');
+    const name = input.name;
+    document.querySelectorAll(`input[name="${name}"]`).forEach(i => i.closest('.option-btn').classList.remove('selected'));
+    input.checked = true;
+    btn.classList.add('selected');
+    // Auto-advance on single-select (except last question)
+    if (current < QUESTIONS.length - 1) {
+      setTimeout(() => nextQuestion(), 150);
+    }
+  };
+});
+
+function nextQuestion() {
+  if (current < QUESTIONS.length - 1) {
+    current++;
+    showScreen(current);
+  } else {
+    showResult();
+  }
+}
+
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    showScreen(current);
+  }
+}
+
+btnNext.onclick = () => {
+  const selected = getSelected(QUESTIONS[current]);
+  if (!selected) return;
+  nextQuestion();
+};
+
+btnPrev.onclick = prevQuestion;
+
+// Mobile panel toggle
+panelToggle.onclick = () => {
+  sidePanel.classList.toggle('open');
+  updateLivePanel();
+};
+
+// Pass answers to Calendly/contact form via URL params if needed
+// The CTA buttons already link to SMS/contact with CREDIT body
+// Could extend to pass answers as note: e.g., sms:...?body=CREDIT%20-%20Quiz:%20...
+
+// Initialize
+showScreen(0);
+updateLivePanel();
+
+// Shared intersection observer for .rv animations
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+<script src="assets/ui.js" defer></script><script src="assets/pref.js" data-domain="grandascensionsllc.com" defer></script><script src="assets/chat.js" defer></script>
+</body></html>
