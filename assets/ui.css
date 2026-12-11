@@ -50,3 +50,6 @@
   #blueprint h2{font-size:clamp(2rem,9vw,2.6rem)!important;line-height:1.08!important}
 }
 @media(max-width:420px){header .btn.btn-dark{display:none!important}}
+
+/* Flip cards: on touch screens, tap flips and tapping again flips back (no sticky hover) */
+@media (hover:none){.flip:hover:not(.on) .in{transform:none!important}}

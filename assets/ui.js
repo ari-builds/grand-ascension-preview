@@ -31,3 +31,6 @@ w.querySelector('form').onsubmit=e=>{e.preventDefault();send(inp.value)};w.query
 })();
 /* smooth inertia scroll, same settings Azends uses (Lenis lerp .1) */
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer:coarse)').matches)return;const s=document.createElement('script');s.src='https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';s.onload=()=>{const l=new Lenis({lerp:.1});const raf=t=>{l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);window.__lenis=l};document.head.appendChild(s)})();
+
+/* Flip cards: tap to flip, tap again to flip back, on every page */
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.flip').forEach(function(f){f.onclick=function(){f.classList.toggle('on')};});});
