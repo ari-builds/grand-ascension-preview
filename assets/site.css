@@ -35,28 +35,6 @@ section{padding:92px 0}.head{max-width:700px;margin-bottom:44px}.head p{color:va
 .fa{left:-26px;top:14%}.fb{right:-16px;top:50%;animation-delay:1.6s}.fc{left:10%;bottom:-20px;animation-delay:3.2s}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @media(max-width:860px){.hg{grid-template-columns:1fr}.fa{left:8px}.fb{right:8px}}
-
-/* Hero mobile: tighten spacing so both CTAs visible on 390x844 */
-@media(max-width:760px){
-  .hero{padding:36px 0 20px}
-  .hero .rv:first-child{margin-bottom:0}
-  .hero h1{margin-top:8px;font-size:clamp(2rem,6.5vw,2.8rem);line-height:1.15}
-  .hero .lead{font-size:1.05rem;margin:14px 0 18px;max-width:42ch}
-  .hero .ctas{gap:10px;margin-bottom:8px}
-  .hero .ctas .btn{padding:.8em 1.2em;font-size:.95rem}
-  .hero .trust{margin-top:14px;font-size:.85rem;gap:16px}
-  .himg img{max-height:min(55vh,400px)}
-  .fl{padding:10px 14px;font-size:.8rem}
-  .fl b{font-size:1.1rem}
-  .fc{display:none}
-}
-@media(max-width:420px){
-  .hero{padding:28px 0 16px}
-  .hero h1{font-size:clamp(1.85rem,7vw,2.5rem)}
-  .hero .lead{font-size:1rem;margin:10px 0 14px}
-  .hero .ctas .btn{padding:.7em 1em;font-size:.9rem}
-  .hero .trust{margin-top:10px;font-size:.8rem;gap:12px}
-}
 /* checker */
 .checker{background:#fff;border:1px solid var(--line);border-radius:26px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
@@ -120,13 +98,11 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 #gaChatOpen{position:fixed;right:1.1rem;bottom:1.2rem;z-index:72;display:inline-flex;align-items:center;gap:.55rem;border:1px solid rgba(156,118,34,.4);border-radius:9999px;background:#fff;color:var(--gold2);padding:.75rem 1.1rem;font-family:Outfit,sans-serif;font-weight:600;font-size:.88rem;cursor:pointer;box-shadow:0 14px 34px -18px rgba(60,50,30,.55);-webkit-tap-highlight-color:transparent;transition:transform .18s ease;min-width:44px;min-height:44px}
 #gaChatOpen:hover{transform:translateY(-2px)}
 #gaChatOpen .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(184,137,46,.2)}
-#gaChatOpen .chat-icon{display:none;width:1.1rem;height:1.1rem;stroke:var(--gold2);stroke-width:2.5;fill:none}
-#gaChatOpen span:not(.dot){display:inline}
 #gaChat{position:fixed;right:1rem;bottom:1rem;left:1rem;z-index:95;display:none;flex-direction:column;height:min(78vh,560px);border:1px solid var(--line);border-radius:1.1rem;overflow:hidden;background:#fff;box-shadow:0 24px 60px -24px rgba(60,50,30,.5)}
 #gaChat.open{display:flex}
 #gaChat .ga-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.9rem 1rem;background:var(--bg2);border-bottom:1px solid var(--line)}
 #gaChat .ga-head .ga-id{display:flex;align-items:center;gap:.65rem}
-#gaChat .ga-head .av{width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify_content:center;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold2);background:rgba(185,137,46,.13)}
+#gaChat .ga-head .av{width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold2);background:rgba(185,137,46,.13)}
 #gaChat .ga-head .ga-who b{font-size:.92rem;display:block}
 #gaChat .ga-head .ga-who span{font-size:.7rem;color:var(--mute)}
 #gaChat .ga-close{width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:.7rem;background:#fff;color:var(--gold2);font-size:1.2rem;line-height:1;cursor:pointer}
@@ -152,38 +128,18 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 .ga-typing i:nth-child(2){animation-delay:.18s}
 .ga-typing i:nth-child(3){animation-delay:.36s}
 @keyframes ga-blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
-@media(min-width:768px){
-  #gaChat{left:auto;right:1.2rem;bottom:1.2rem;width:24rem}
-  #gaChatOpen{bottom:1.4rem}
-  body.ga-chat-open .gpref,#gaChat.open~.gpref{opacity:0!important;pointer-events:none!important}
-}
+@media(min-width:768px){#gaChat{left:auto;right:1.2rem;bottom:1.2rem;width:24rem}#gaChatOpen{bottom:1.4rem}}
 
-/* Mobile: clean round chat button with icon, above sticky bar */
+/* Mobile: full-screen sheet above sticky bar, keyboard-safe */
 @media(max-width:767px){
-  body{padding-bottom:140px}
-  #gaChatOpen{
-    right:16px;
-    bottom:92px;
-    width:44px;
-    height:44px;
-    padding:0;
-    border-radius:50%;
-    background:var(--ink);
-    color:#fff;
-    box-shadow:0 14px 34px -18px rgba(60,50,30,.55),0 0 0 1px rgba(156,118,34,.2);
-    border-color:rgba(156,118,34,.3);
-    justify-content:center;
-  }
-  #gaChatOpen:hover{transform:translateY(-2px)}
-  #gaChatOpen .dot{display:none}
+  body{padding-bottom:76px}
+  #gaChatOpen{right:12px;bottom:88px;padding:.6rem .8rem;font-size:.8rem}
   #gaChatOpen span:not(.dot){display:none}
-  #gaChatOpen .chat-icon{display:block}
+  #gaChatOpen .dot{margin:0}
   #gaChat{left:8px;right:8px;bottom:76px;top:8px;height:auto;max-height:calc(100dvh - 92px)}
-  .gpref{bottom:148px!important}
+  .gpref{bottom:88px!important}
 }
-@media(max-width:400px){
-  #gaChatOpen{right:16px;bottom:92px}
-}
+@media(max-width:400px){#gaChatOpen{right:4px;padding:.5rem .6rem}}
 
 /* ------------------------------------------------------------------ */
 /* Header mobile fixes                                                 */
@@ -194,52 +150,33 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
   .logo small{font-size:.62rem}
   nav{gap:8px}
 }
-@media(max-width:420px){
+@media(max-width:380px){
   header .btn.btn-dark{display:none}
 }
 
 /* ------------------------------------------------------------------ */
-/* Floating elements: slim sticky bar, chat above, Google button small */
+/* Floating elements: slim sticky bar, chat above, Google pill small   */
 /* ------------------------------------------------------------------ */
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;gap:8px;padding:8px 12px;background:rgba(250,247,241,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:8px;padding:8px 12px;background:rgba(250,247,241,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
 .sticky a{flex:1;min-height:44px;padding:.6em 1em;font-size:.92rem}
 @media(max-width:760px){
   .sticky{display:flex}
-  body{padding-bottom:140px}
-  footer{padding-bottom:180px}
+  body{padding-bottom:76px}
+  footer{padding-bottom:130px}
 }
 @media(min-width:761px){.sticky{display:none!important}}
 
-/* Google button: round 44px "G" icon on mobile, tucked in bottom-left above sticky bar */
+/* Google pill: smaller on mobile, above sticky bar */
 .gpref{z-index:69!important}
 @media(max-width:760px){
-  .gpref{
-    left:16px!important;
-    bottom:92px!important;
-    width:44px!important;
-    height:44px!important;
-    padding:0!important;
-    border-radius:50%!important;
-    background:#fff!important;
-    box-shadow:0 14px 34px -12px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08)!important;
-    border-color:rgba(0,0,0,.08)!important;
-    justify-content:center;
-    gap:0!important;
-  }
-  .gpref .g{
-    width:44px!important;
-    height:44px!important;
-    border-radius:50%!important;
-    box-shadow:none!important;
-    display:grid;
-    place-items:center;
-  }
-  .gpref .g:after{display:none!important}
-  .gpref .t{display:none!important}
-  body.ga-chat-open .gpref,#gaChat.open~.gpref{opacity:0!important;pointer-events:none!important}
+  .gpref{left:12px!important;bottom:88px!important;height:40px!important;padding:0 12px 0 5px!important;font-size:13px!important;gap:7px!important}
+  .gpref .g{width:30px!important;height:30px!important}
+  .gpref .t small{display:none!important}
+  body.ga-chat-open .gpref,#gaChat.open~.gpref{opacity:0;pointer-events:none}
 }
 @media(max-width:400px){
-  .gpref{left:16px!important}
+  .gpref{left:4px!important;padding:0 8px 0 4px!important}
+  .gpref .t span{font-size:11px!important}
 }
 
 /* ------------------------------------------------------------------ */

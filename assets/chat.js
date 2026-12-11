@@ -177,9 +177,7 @@ keys: ["complete repair", "repair package", "complete premium", "premium package
     var shell = el(
       '<div>' +
         '<button id="gaChatOpen" aria-label="Chat with Grand Ascension">' +
-        '<span class="dot"></span>' +
-        '<svg class="chat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>' +
-        '<span>Ask us anything</span></button>' +
+        '<span class="dot"></span><span>Ask us anything</span></button>' +
         '<div id="gaChat" role="dialog" aria-label="Grand Ascension chat">' +
         '  <div class="ga-head">' +
         '    <div class="ga-id"><span class="av">GA</span>' +
