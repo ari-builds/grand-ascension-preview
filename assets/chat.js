@@ -17,7 +17,7 @@
   var BOOK = "https://calendly.com/grandascensionllc/30min";
   var EMAIL = "grandascensionllc@gmail.com";
 
-var TOPICS = ["Packages", "What can be disputed", "How long does it take?", "Tradelines & building", "Our story", "Book a consult"];
+var TOPICS = ["Packages", "What can be disputed", "How long does it take?", "Tradelines & building", "Starting a business", "Our story", "Book a consult"];
 
   var FAQ = [
     {
@@ -26,6 +26,13 @@ var TOPICS = ["Packages", "What can be disputed", "How long does it take?", "Tra
         "Repair cleans up your report. Building keeps it up. Alongside disputes, Jelinsky helps clients find the right pieces to grow:\n\n- New tradelines picked to fit your credit profile\n- Credit builder loans and credit cards\n- Authorized user tradelines that suit your goals\n- How to manage high limits responsibly\n- How to build a relationship with your bank so they offer even higher limits over time\n\nIt all starts with the free 30-minute consult, where we look at your report and match a building plan to it:",
       link: BOOK,
       linkLabel: "Book Free Consultation",
+    },
+    {
+      keys: ["starting a business", "start a business", "business owner", "business credit", "llc", "ein", "personal credit business"],
+      reply:
+        "When you start a business, lenders, business loans, credit cards, leases and suppliers often check the owner's personal credit early on. Grand Ascension helps by cleaning up the personal report first, then building positive history (tradelines, builder loans, cards, bank relationship) so you're in a better spot to apply. We do not file LLCs, obtain EINs, or provide business-credit services. For specifics, ask Jelinsky on your free consult.",
+      link: "start-a-business.html",
+      linkLabel: "Read More",
     },
     {
       keys: ["pricing", "price", "cost", "how much", "package", "packages", "fee", "pay", "plan"],
