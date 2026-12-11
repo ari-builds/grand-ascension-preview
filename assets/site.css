@@ -88,3 +88,110 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 .mass-band span{color:#d9dee7;font-size:.98rem}
 .foot-mass{display:block;margin:6px 0;font-weight:700}
 @media(max-width:600px){.mass-band b{font-size:1.02rem}.mass-band span{font-size:.92rem}}
+
+/* ------------------------------------------------------------------ */
+/* Grand Ascension chat widget (ga-*) — ported from old site.css      */
+/* ------------------------------------------------------------------ */
+#gaChatOpen{position:fixed;right:1.1rem;bottom:1.2rem;z-index:72;display:inline-flex;align-items:center;gap:.55rem;border:1px solid rgba(156,118,34,.4);border-radius:9999px;background:#fff;color:var(--gold2);padding:.75rem 1.1rem;font-family:Outfit,sans-serif;font-weight:600;font-size:.88rem;cursor:pointer;box-shadow:0 14px 34px -18px rgba(60,50,30,.55);-webkit-tap-highlight-color:transparent;transition:transform .18s ease;min-width:44px;min-height:44px}
+#gaChatOpen:hover{transform:translateY(-2px)}
+#gaChatOpen .dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(184,137,46,.2)}
+#gaChat{position:fixed;right:1rem;bottom:1rem;left:1rem;z-index:95;display:none;flex-direction:column;height:min(78vh,560px);border:1px solid var(--line);border-radius:1.1rem;overflow:hidden;background:#fff;box-shadow:0 24px 60px -24px rgba(60,50,30,.5)}
+#gaChat.open{display:flex}
+#gaChat .ga-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.9rem 1rem;background:var(--bg2);border-bottom:1px solid var(--line)}
+#gaChat .ga-head .ga-id{display:flex;align-items:center;gap:.65rem}
+#gaChat .ga-head .av{width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-weight:700;color:var(--gold2);background:rgba(185,137,46,.13)}
+#gaChat .ga-head .ga-who b{font-size:.92rem;display:block}
+#gaChat .ga-head .ga-who span{font-size:.7rem;color:var(--mute)}
+#gaChat .ga-close{width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:.7rem;background:#fff;color:var(--gold2);font-size:1.2rem;line-height:1;cursor:pointer}
+#gaChat .ga-body{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+#gaChat .ga-body::-webkit-scrollbar{width:6px}
+#gaChat .ga-body::-webkit-scrollbar-thumb{background:rgba(156,118,34,.3);border-radius:99px}
+.ga-bubble{max-width:85%;padding:.62rem .85rem;border-radius:.9rem;font-size:.9rem;line-height:1.5;white-space:pre-line}
+.ga-bot{align-self:flex-start;background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:.3rem}
+.ga-user{align-self:flex-end;background:var(--gold);color:#fff;border-bottom-right-radius:.3rem;font-weight:500}
+.ga-bubble a{color:var(--gold2);text-decoration:underline;text-underline-offset:2px}
+.ga-user a{color:#fff;text-decoration:none}
+.ga-chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:.2rem 0 0}
+.ga-chip{font-family:Outfit,sans-serif;font-size:.76rem;font-weight:600;color:var(--gold2);background:transparent;border:1px solid rgba(156,118,34,.45);border-radius:9999px;padding:.42rem .8rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.ga-chip:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.ga-chip:active{background:var(--gold2);color:#fff}
+.ga-act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.1rem}
+.ga-act .btn{padding:.6rem .95rem;font-size:.8rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+#gaChat .ga-in{display:flex;gap:.5rem;padding:.7rem;border-top:1px solid var(--line);background:var(--bg2)}
+#gaChat .ga-in input{flex:1;border:1px solid var(--line);border-radius:.7rem;background:#fff;color:var(--ink);padding:.6rem .8rem;font-size:16px}
+#gaChat .ga-in button{border:1px solid var(--gold);background:var(--gold);color:#fff;border-radius:.7rem;padding:0 1rem;font-weight:700;cursor:pointer;font-size:1rem;min-width:44px;min-height:44px}
+.ga-typing{align-self:flex-start;display:inline-flex;gap:.22rem;padding:.7rem .9rem}
+.ga-typing i{width:.35rem;height:.35rem;border-radius:50%;background:var(--gold2);animation:ga-blink 1s infinite}
+.ga-typing i:nth-child(2){animation-delay:.18s}
+.ga-typing i:nth-child(3){animation-delay:.36s}
+@keyframes ga-blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media(min-width:768px){#gaChat{left:auto;right:1.2rem;bottom:1.2rem;width:24rem}#gaChatOpen{bottom:1.4rem}}
+
+/* Mobile: full-screen sheet above sticky bar, keyboard-safe */
+@media(max-width:767px){
+  body{padding-bottom:76px}
+  #gaChatOpen{right:12px;bottom:88px;padding:.6rem .8rem;font-size:.8rem}
+  #gaChatOpen span:not(.dot){display:none}
+  #gaChatOpen .dot{margin:0}
+  #gaChat{left:8px;right:8px;bottom:76px;top:8px;height:auto;max-height:calc(100dvh - 92px)}
+  .gpref{bottom:88px!important}
+}
+@media(max-width:400px){#gaChatOpen{right:4px;padding:.5rem .6rem}}
+
+/* ------------------------------------------------------------------ */
+/* Header mobile fixes                                                 */
+/* ------------------------------------------------------------------ */
+@media(max-width:430px){
+  header .btn.btn-dark{padding:.5em .8em!important;font-size:.8rem!important;white-space:nowrap}
+  .logo span{font-size:.95rem}
+  .logo small{font-size:.62rem}
+  nav{gap:8px}
+}
+@media(max-width:380px){
+  header .btn.btn-dark{display:none}
+}
+
+/* ------------------------------------------------------------------ */
+/* Floating elements: slim sticky bar, chat above, Google pill small   */
+/* ------------------------------------------------------------------ */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:8px;padding:8px 12px;background:rgba(250,247,241,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.sticky a{flex:1;min-height:44px;padding:.6em 1em;font-size:.92rem}
+@media(max-width:760px){
+  .sticky{display:flex}
+  body{padding-bottom:76px}
+  footer{padding-bottom:130px}
+}
+@media(min-width:761px){.sticky{display:none!important}}
+
+/* Google pill: smaller on mobile, above sticky bar */
+.gpref{z-index:69!important}
+@media(max-width:760px){
+  .gpref{left:12px!important;bottom:88px!important;height:40px!important;padding:0 12px 0 5px!important;font-size:13px!important;gap:7px!important}
+  .gpref .g{width:30px!important;height:30px!important}
+  .gpref .t small{display:none!important}
+  body.ga-chat-open .gpref,#gaChat.open~.gpref{opacity:0;pointer-events:none}
+}
+@media(max-width:400px){
+  .gpref{left:4px!important;padding:0 8px 0 4px!important}
+  .gpref .t span{font-size:11px!important}
+}
+
+/* ------------------------------------------------------------------ */
+/* Flip cards: prevent overflow, one column under 380px                */
+/* ------------------------------------------------------------------ */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:860px){.flips{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.flips{grid-template-columns:1fr}}
+.flip{perspective:900px;height:190px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
+.flip:hover .in,.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.flip .f{background:#fff;border:1px solid var(--line)}
+.flip .f b{font-family:"Playfair Display",serif;font-size:clamp(1.05rem,3.2vw,1.3rem);line-height:1.15;overflow-wrap:break-word;hyphens:auto}
+.flip .f small{color:var(--mute)}
+.flip .b{background:var(--ink);color:#efe8da;transform:rotateY(180deg);font-size:.93rem}
+.flip .b span{color:var(--gold);font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* Footer: remove big empty gap */
+footer{padding:40px 0 40px}
+@media(max-width:760px){footer{padding:40px 0 130px}}
