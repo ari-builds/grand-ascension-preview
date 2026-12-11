@@ -161,30 +161,28 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 /* Mobile: clean round chat button with icon, above sticky bar */
 @media(max-width:767px){
   body{padding-bottom:140px}
-  body #gaChatOpen{
+  #gaChatOpen{
     right:16px;
     bottom:92px;
-    width:44px!important;
-    height:44px!important;
-    padding:0!important;
-    border-radius:50%!important;
-    background:var(--ink)!important;
-    color:#fff!important;
-    box-shadow:0 14px 34px -18px rgba(60,50,30,.55),0 0 0 1px rgba(156,118,34,.2)!important;
-    border-color:rgba(156,118,34,.3)!important;
+    width:44px;
+    height:44px;
+    padding:0;
+    border-radius:50%;
+    background:var(--ink);
+    color:#fff;
+    box-shadow:0 14px 34px -18px rgba(60,50,30,.55),0 0 0 1px rgba(156,118,34,.2);
+    border-color:rgba(156,118,34,.3);
     justify-content:center;
-    min-width:0!important;
-    min-height:0!important;
   }
-  body #gaChatOpen:hover{transform:translateY(-2px)}
-  body #gaChatOpen .dot{display:none!important}
-  body #gaChatOpen span:not(.dot){display:none!important}
-  body #gaChatOpen .chat-icon{display:block!important}
-  body #gaChat{left:8px;right:8px;bottom:76px;top:8px;height:auto;max-height:calc(100dvh - 92px)}
-  body .gpref{bottom:148px!important}
+  #gaChatOpen:hover{transform:translateY(-2px)}
+  #gaChatOpen .dot{display:none}
+  #gaChatOpen span:not(.dot){display:none}
+  #gaChatOpen .chat-icon{display:block}
+  #gaChat{left:8px;right:8px;bottom:76px;top:8px;height:auto;max-height:calc(100dvh - 92px)}
+  .gpref{bottom:148px!important}
 }
 @media(max-width:400px){
-  body #gaChatOpen{right:16px;bottom:92px}
+  #gaChatOpen{right:16px;bottom:92px}
 }
 
 /* ------------------------------------------------------------------ */
@@ -215,7 +213,7 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 /* Google button: round 44px "G" icon on mobile, tucked in bottom-left above sticky bar */
 .gpref{z-index:69!important}
 @media(max-width:760px){
-  body .gpref{
+  .gpref{
     left:16px!important;
     bottom:92px!important;
     width:44px!important;
@@ -228,7 +226,7 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
     justify-content:center;
     gap:0!important;
   }
-  body .gpref .g{
+  .gpref .g{
     width:44px!important;
     height:44px!important;
     border-radius:50%!important;
@@ -236,12 +234,12 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
     display:grid;
     place-items:center;
   }
-  body .gpref .g:after{display:none!important}
-  body .gpref .t{display:none!important}
+  .gpref .g:after{display:none!important}
+  .gpref .t{display:none!important}
   body.ga-chat-open .gpref,#gaChat.open~.gpref{opacity:0!important;pointer-events:none!important}
 }
 @media(max-width:400px){
-  body .gpref{left:16px!important}
+  .gpref{left:16px!important}
 }
 
 /* ------------------------------------------------------------------ */
