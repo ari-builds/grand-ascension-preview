@@ -53,3 +53,23 @@
 
 /* Flip cards: on touch screens, tap flips and tapping again flips back (no sticky hover) */
 @media (hover:none){.flip:hover:not(.on) .in{transform:none!important}}
+
+/* Send your credit report form (contact page) */
+#rnmForm{display:grid;gap:16px;max-width:640px;margin-top:18px;background:#fff;border:1px solid var(--line,#e6dfd2);border-radius:22px;padding:26px}
+#rnmForm label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+#rnmForm input:not([type=file]),#rnmForm textarea{display:block;width:100%;box-sizing:border-box;min-height:50px;padding:13px 15px;font:inherit;font-size:16px;color:inherit;background:var(--bg,#faf7f1);border:1px solid var(--line,#e6dfd2);border-radius:14px}
+#rnmForm input:focus,#rnmForm textarea:focus{outline:none;border-color:var(--gold,#b8892e);box-shadow:0 0 0 3px rgba(184,137,46,.18)}
+#rnmForm textarea{min-height:130px;resize:vertical;border:0;background:transparent;padding:0}
+#rnmForm .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#rnmForm .rnm-shell{background:var(--bg,#faf7f1);border:1px solid var(--line,#e6dfd2);border-radius:14px;padding:13px 15px}
+#rnmForm .rnm-tools{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line,#e6dfd2)}
+#rnmForm .rnm-add{display:inline-flex!important;align-items:center;gap:8px;margin:0;min-height:44px;padding:0 16px;border:1px dashed var(--gold,#b8892e);border-radius:999px;color:var(--gold2,#8a6620);font-size:0!important;cursor:pointer}
+#rnmForm .rnm-add:before{content:"+ Attach a photo of your report";font-size:.95rem;font-weight:600}
+#rnmForm .rnm-hint{font-size:.85rem;color:var(--mute,#7a6f60);line-height:1.45}
+#rnmForm #rnmPreviews{display:flex;flex-wrap:wrap;gap:8px}
+#rnmForm #rnmPreviews img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+#rnmForm .send-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#rnmForm .send-row .btn{width:100%;justify-content:center;border:0;cursor:pointer}
+#rnmForm .btn-ghost{background:transparent!important;border:1.5px solid var(--ink,#211d18)!important;color:var(--ink,#211d18)!important}
+#rnmForm .note{font-size:.85rem;color:var(--mute,#7a6f60);line-height:1.5;margin:0}
+@media(max-width:560px){#rnmForm{padding:20px 16px}#rnmForm .two,#rnmForm .send-row{grid-template-columns:1fr}}
