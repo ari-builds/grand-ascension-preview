@@ -11,7 +11,7 @@ EXTRA_CSS = r"""
 .reg{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:18px;padding:20px 22px}
 .reg h3{margin:0 0 6px;font-size:1.15rem}.reg p{margin:0;color:var(--mute);font-size:.92rem;line-height:1.5}
 .map svg text{font-size:13px}
-@media(max-width:760px){.map svg text{font-size:22px}.map svg text.minor{display:none}}
+@media(max-width:768px){.map svg text{font-size:22px}.map svg text.minor{display:none}}
 
 .phero{padding:70px 0 40px}.phero h1{font-size:clamp(2.4rem,5vw,3.8rem);max-width:18ch}.phero p{color:var(--mute);font-size:1.15rem;max-width:56ch;margin-top:16px}
 .crumb{font-size:.85rem;color:var(--mute);margin-bottom:14px}.crumb a{color:var(--mute)}
@@ -31,9 +31,9 @@ EXTRA_CSS = r"""
 .letter .stamp{position:absolute;right:26px;bottom:26px;border:3px solid var(--green);color:var(--green);font-family:Outfit,sans-serif;font-weight:800;letter-spacing:.1em;padding:.3em .8em;border-radius:8px;transform:rotate(-8deg) scale(1.6);opacity:0;transition:all .5s cubic-bezier(.2,1.4,.4,1)}
 .letter .stamp.on{opacity:1;transform:rotate(-8deg) scale(1)}
 .caret{display:inline-block;width:2px;height:1.05em;background:var(--gold);vertical-align:-2px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}@media(max-width:768px){.two{grid-template-columns:1fr}}
 /* flip cards */
-.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:860px){.flips{grid-template-columns:1fr 1fr}}
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:768px){.flips{grid-template-columns:1fr 1fr}}
 .flip{perspective:900px;height:190px;cursor:pointer}
 .flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
 .flip:hover .in,.flip.on .in{transform:rotateY(180deg)}
@@ -46,7 +46,7 @@ EXTRA_CSS = r"""
 .law .seal{width:110px;height:110px;border-radius:50%;border:2px dashed var(--gold);display:grid;place-items:center;text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);animation:spin 26s linear infinite}
 .law .seal b{display:block;font-family:"Playfair Display",serif;font-size:1.6rem;letter-spacing:0;text-transform:none;animation:spin 26s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}.law p{color:#b9af9c;margin-top:10px}
-@media(max-width:700px){.law{grid-template-columns:1fr}}
+@media(max-width:768px){.law{grid-template-columns:1fr}}
 /* map constellation */
 .map{background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px;position:relative}
 .map svg{width:100%;height:auto}.map .ln{stroke:var(--gold);stroke-width:1.6;fill:none;stroke-dasharray:4 5;opacity:.0;transition:opacity .6s}
@@ -55,7 +55,7 @@ EXTRA_CSS = r"""
 .map .pulse{fill:none;stroke:var(--gold);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pl 2.4s ease-out infinite}
 @keyframes pl{from{transform:scale(.4);opacity:1}to{transform:scale(3);opacity:0}}
 .map text{font:600 11px Outfit,sans-serif;fill:var(--ink)}
-.cityg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:760px){.cityg{grid-template-columns:1fr}}
+.cityg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:768px){.cityg{grid-template-columns:1fr}}
 .city{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;text-decoration:none;transition:transform .25s,box-shadow .25s}
 .city:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.city p{color:var(--mute);font-size:.95rem;margin-top:6px}
 .city .go{color:var(--gold-2);font-weight:600;margin-top:14px;display:block}
@@ -66,7 +66,7 @@ EXTRA_CSS = r"""
 /* gauge */
 .gauge{max-width:420px;margin:0 auto}.gauge .needle{transform-origin:200px 200px;transition:transform 1.8s cubic-bezier(.3,1.2,.4,1);transform:rotate(-90deg)}
 .gauge.in .needle{transform:rotate(38deg)}
-.contactg{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:860px){.contactg{grid-template-columns:1fr}}
+.contactg{display:grid;grid-template-columns:1fr 1fr;gap:28px}@media(max-width:768px){.contactg{grid-template-columns:1fr}}
 .form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;display:grid;gap:12px}
 .form input,.form select,.form textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit}
 .form textarea{min-height:110px}
@@ -128,8 +128,8 @@ LAW = """<section style="padding-top:0"><div class="wrap"><div class="law rv">
 
 CASE = """<section class="case"><div class="wrap"><div class="head rv"><div class="eyebrow">Real client result</div><h2>From the 400s to the 700s. <em>All three bureaus.</em></h2><p style="color:var(--mute);max-width:620px">One of Jelinsky's Massachusetts clients, shared with their permission. Name and account details are hidden.</p></div>
 <div class="cs rv">""" + ''.join(f'<div class="cb"><div class="cn">{b}</div><div class="cr"><span class="from">{a}</span><span class="arr">&rarr;</span><span class="to">{c}</span></div><div class="bar"><i style="--a:{(a-300)/550*100:.1f}%;--c:{(c-300)/550*100:.1f}%"></i></div><div class="up">+{c-a} points</div></div>' for b,a,c in [('TransUnion',467,724),('Experian',493,723),('Equifax',497,738)]) + """</div>
-<div class="proof rv"><figure><figcaption>Before</figcaption><img src="assets/result-before.jpg" alt="Client credit scores before: TransUnion 467, Experian 493, Equifax 497" loading="lazy" width="1460" height="408"></figure><figure><figcaption>After</figcaption><img src="assets/result-after.jpg" alt="Client credit scores after: Equifax 738, TransUnion 724, Experian 723, all rated Very Good" loading="lazy" width="1460" height="681"></figure></div><style>.case .proof{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:22px;align-items:start}.case .proof figure{margin:0;border:1px solid rgba(201,162,77,.35);border-radius:18px;padding:12px;background:rgba(255,255,255,.03)}.case .proof figcaption{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2,var(--gold));font-weight:700;margin:2px 4px 10px}.case .proof img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px -26px rgba(0,0,0,.5)}@media(max-width:760px){.case .proof{grid-template-columns:1fr}}</style><p style="font-size:.8rem;color:var(--mute);margin-top:14px">Individual results vary. Every credit report is different, and no one can legally remove accurate, verified information.</p></div></section>
-<style>.case .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.case .cb{border:1px solid rgba(201,162,77,.35);border-radius:18px;padding:22px;background:rgba(255,255,255,.03)}.case .cn{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2,var(--gold));font-weight:700}.case .cr{display:flex;align-items:baseline;gap:10px;margin:10px 0 14px;font-family:Outfit,sans-serif}.case .from{font-size:1.5rem;color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px}.case .arr{color:var(--gold)}.case .to{font-size:2.6rem;font-weight:800;color:var(--gold)}.case .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}.case .bar i{position:absolute;inset:0 auto 0 0;width:var(--a);background:linear-gradient(90deg,#8a6d2e,var(--gold));border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}.case .cs.in .bar i,.case .cs.on .bar i,.case .cs.vis .bar i{width:var(--c)}.case .up{margin-top:10px;font-weight:700;font-size:.95rem}@media(max-width:760px){.case .cs{grid-template-columns:1fr}}</style>
+<div class="proof rv"><figure><figcaption>Before</figcaption><img src="assets/result-before.jpg" alt="Client credit scores before: TransUnion 467, Experian 493, Equifax 497" loading="lazy" width="1460" height="408"></figure><figure><figcaption>After</figcaption><img src="assets/result-after.jpg" alt="Client credit scores after: Equifax 738, TransUnion 724, Experian 723, all rated Very Good" loading="lazy" width="1460" height="681"></figure></div><style>.case .proof{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:22px;align-items:start}.case .proof figure{margin:0;border:1px solid rgba(201,162,77,.35);border-radius:18px;padding:12px;background:rgba(255,255,255,.03)}.case .proof figcaption{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2,var(--gold));font-weight:700;margin:2px 4px 10px}.case .proof img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px -26px rgba(0,0,0,.5)}@media(max-width:768px){.case .proof{grid-template-columns:1fr}}</style><p style="font-size:.8rem;color:var(--mute);margin-top:14px">Individual results vary. Every credit report is different, and no one can legally remove accurate, verified information.</p></div></section>
+<style>.case .cs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.case .cb{border:1px solid rgba(201,162,77,.35);border-radius:18px;padding:22px;background:rgba(255,255,255,.03)}.case .cn{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2,var(--gold));font-weight:700}.case .cr{display:flex;align-items:baseline;gap:10px;margin:10px 0 14px;font-family:Outfit,sans-serif}.case .from{font-size:1.5rem;color:var(--mute);text-decoration:line-through;text-decoration-thickness:2px}.case .arr{color:var(--gold)}.case .to{font-size:2.6rem;font-weight:800;color:var(--gold)}.case .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}.case .bar i{position:absolute;inset:0 auto 0 0;width:var(--a);background:linear-gradient(90deg,#8a6d2e,var(--gold));border-radius:99px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}.case .cs.in .bar i,.case .cs.on .bar i,.case .cs.vis .bar i{width:var(--c)}.case .up{margin-top:10px;font-weight:700;font-size:.95rem}@media(max-width:768px){.case .cs{grid-template-columns:1fr}}</style>
 <script>(function(){var c=document.querySelector('.case .cs');if(!c)return;var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('vis');o.disconnect()}},{threshold:.3});o.observe(c)})()</script>"""
 body = open('src/index_body.html').read()
 body = body.replace('href="#check">Check what we can challenge', 'href="#check">Check what we can challenge')
