@@ -34,3 +34,5 @@ w.querySelector('form').onsubmit=e=>{e.preventDefault();send(inp.value)};w.query
 
 /* Flip cards: tap to flip, tap again to flip back, on every page */
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.flip').forEach(function(f){f.onclick=function(){f.classList.toggle('on')};});});
+/* Dec 13: fade floating buttons while scrolling so they never sit on top of text */
+(function(){var t;addEventListener('scroll',function(){document.body.classList.add('ga-scrolling');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('ga-scrolling')},500)},{passive:true})})();

@@ -122,3 +122,16 @@
 #rnmForm .btn-ghost{background:transparent!important;border:1.5px solid var(--ink,#211d18)!important;color:var(--ink,#211d18)!important}
 #rnmForm .note{font-size:.85rem;color:var(--mute,#7a6f60);line-height:1.5;margin:0}
 @media(max-width:560px){#rnmForm{padding:20px 16px}#rnmForm .two,#rnmForm .send-row{grid-template-columns:1fr}}
+/* Dec 13: phone polish — no mid-word hyphen breaks, buttons stay on one line, smaller floating buttons */
+.flip .f b,.p h3,h2,h3{hyphens:manual!important;-webkit-hyphens:manual!important;overflow-wrap:normal;word-break:normal}
+.p .btn{white-space:nowrap}
+@media(max-width:480px){
+  .flip{height:170px}
+  .flip .f{padding:18px 16px}
+  .flip .f b{font-size:1.02rem!important;line-height:1.2}
+  .gpref{right:10px!important;width:42px!important;height:42px!important;bottom:150px!important}
+  .gpref .g{width:30px!important;height:30px!important}
+  #gaChatOpen{right:10px!important;width:48px!important;height:48px!important}
+  .gpref,#gaChatOpen{transition:opacity .25s ease!important}
+  body.ga-scrolling .gpref,body.ga-scrolling #gaChatOpen{opacity:0!important;pointer-events:none!important}
+}
