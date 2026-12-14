@@ -4,8 +4,8 @@
 <title>Free Credit Rebuild Blueprint | Grand Ascension</title><meta name="description" content="Free step-by-step guide: read your 3 reports, lower utilization, add positive history, freeze secondary bureaus, and know when to get help.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=1213a"><link rel="stylesheet" href="assets/extra.css?v=1213a">
-<link rel="stylesheet" href="assets/ui.css?v=1213a"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+<link rel="stylesheet" href="assets/site.css?v=1214b"><link rel="stylesheet" href="assets/extra.css?v=1214b">
+<link rel="stylesheet" href="assets/ui.css?v=1214b"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 <style>
 .blueprint-gate{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px;max-width:640px;margin:0 auto 40px;text-align:center}
 .blueprint-gate h2{margin:8px 0 6px}
@@ -53,18 +53,28 @@
 <div class="blueprint-gate" id="gate">
 <h2>Unlock the full blueprint</h2>
 <p>Enter your name and email to read the complete guide on this page.</p>
-<div class="form">
+<form class="form" id="bpForm" action="https://formsubmit.co/grandascensionllc@gmail.com" method="POST">
+<input type="hidden" name="_next" value="https://grandascensionsllc.com/free-blueprint.html?submitted=1">
+<input type="hidden" name="_subject" value="New Free Blueprint Lead">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
 <label for="bpName">Your name</label>
-<input id="bpName" type="text" autocomplete="name" placeholder="First and last name" required>
+<input id="bpName" name="name" type="text" autocomplete="name" placeholder="First and last name" required>
 <label for="bpEmail">Email</label>
-<input id="bpEmail" type="email" autocomplete="email" placeholder="you@email.com" required>
+<input id="bpEmail" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
 <label for="bpPhone">Phone (optional)</label>
-<input id="bpPhone" type="tel" autocomplete="tel" placeholder="(555) 555-5555">
+<input id="bpPhone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555">
 <div class="consent">
-<input id="bpSms" type="checkbox" value="1">
+<input id="bpSms" name="sms_consent" type="checkbox" value="1">
 <label for="bpSms">I agree to receive text messages from Grand Ascension about the blueprint and credit tips. Message frequency varies. Reply STOP to opt out.</label>
 </div>
-<a class="btn btn-gold" id="bpSubmit" href="contact.html">Unlock blueprint</a>
+<button class="btn btn-gold" id="bpSubmit" type="submit">Unlock blueprint</button>
+<p class="form-note" style="font-size:.8rem;color:var(--mute);margin-top:8px;text-align:center">By submitting you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+</form>
+<div id="bpSuccess" class="success-msg" style="display:none;text-align:center;padding:20px;color:var(--gold)">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom:12px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+<h3 style="margin:8px 0 4px">Thanks! The blueprint is unlocked below.</h3>
+<p style="color:var(--mute);font-size:.9rem">We've sent a copy to your email. Check your inbox (and spam folder).</p>
 </div>
 </div>
 
@@ -194,31 +204,68 @@
 const SHARED_JS = `(function(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv,.map,.gauge').forEach(el=>io.observe(el));document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));})();`;
 eval(SHARED_JS);
 
-// Gate logic
+// Gate logic - FormSubmit AJAX
 const gate = document.getElementById('gate');
 const content = document.getElementById('content');
-const submit = document.getElementById('bpSubmit');
-const nameInput = document.getElementById('bpName');
-const emailInput = document.getElementById('bpEmail');
+const form = document.getElementById('bpForm');
+const successMsg = document.getElementById('bpSuccess');
+const submitBtn = document.getElementById('bpSubmit');
 
-submit.onclick = e => {
-  e.preventDefault();
-  const name = nameInput.value.trim();
-  const email = emailInput.value.trim();
-  if (!name || !email) return;
-  // TODO: integrate with site's form handling (contact form posts to mailto)
-  // For now, store in localStorage and unlock
-  localStorage.setItem('ga_blueprint_lead', JSON.stringify({name, email, phone: document.getElementById('bpPhone').value.trim(), sms: document.getElementById('bpSms').checked, ts: Date.now()}));
+function unlockBlueprint() {
   gate.style.display = 'none';
+  successMsg.style.display = 'block';
   content.classList.add('unlocked');
   window.scrollTo({top: content.offsetTop - 80, behavior: 'smooth'});
-};
+  // Store in localStorage for auto-unlock on return visits
+  localStorage.setItem('ga_blueprint_lead', JSON.stringify({
+    name: document.getElementById('bpName').value.trim(),
+    email: document.getElementById('bpEmail').value.trim(),
+    phone: document.getElementById('bpPhone').value.trim(),
+    sms: document.getElementById('bpSms').checked,
+    ts: Date.now()
+  }));
+}
 
 // Auto-unlock if already submitted
 if (localStorage.getItem('ga_blueprint_lead')) {
   gate.style.display = 'none';
   content.classList.add('unlocked');
 }
+
+// Handle form submission via AJAX to FormSubmit
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+
+  const formData = new FormData(form);
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      unlockBlueprint();
+    } else {
+      throw new Error('Form submission failed');
+    }
+  } catch (err) {
+    // Fallback: still unlock locally but show error
+    console.error('FormSubmit error:', err);
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Unlock blueprint';
+    alert('There was a problem sending your info. The blueprint is still unlocked below, but we may not have received your details. You can also text CREDIT to 617-639-7975.');
+    unlockBlueprint();
+  }
+});
+
+// Also handle ?submitted=1 from FormSubmit redirect
+if (new URLSearchParams(window.location.search).get('submitted') === '1') {
+  unlockBlueprint();
+}
 </script>
-<script src="assets/ui.js" defer></script><script src="assets/pref.js?v=1213a" data-domain="grandascensionsllc.com" defer></script><script src="assets/chat.js?v=1213a" defer></script>
+<script src="assets/ui.js" defer></script><script src="assets/pref.js?v=1214b" data-domain="grandascensionsllc.com" defer></script><script src="assets/chat.js?v=1214b" defer></script>
 </body></html>

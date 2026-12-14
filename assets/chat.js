@@ -13,7 +13,7 @@
      the Grand Ascension /site-chat endpoint, e.g.
      "https://your-bot.onrender.com/site-chat", to pass messages to the AI
      brain. If the endpoint is unreachable, we fall back to the local brain. */
-  var CHAT_ENDPOINT = "";
+  var CHAT_ENDPOINT = "https://superagent-bd01ce0e.base44.app/functions/siteChat";
   var BOOK = "https://calendly.com/grandascensionllc/30min";
   var EMAIL = "grandascensionllc@gmail.com";
 
@@ -422,21 +422,63 @@ keys: ["complete repair", "repair package", "complete premium", "premium package
     chips(["Book a consult", "Packages", "What can be disputed", "Our story"], handle);
   }
 
-  /* Full-AI path. Sends the message to the bot's /site-chat endpoint, which
-     runs the same strict guardian brain as the Telegram bot. Falls back to
-     the local knowledge base on any failure. */
+  /* Full-AI path. Sends the full conversation history to the bot's /site-chat endpoint.
+     Expected payload: {"site":"grandascension","messages":[{role,content}...]}
+     Expected response: {"reply":"..."}
+     Shows a typing indicator while waiting. Falls back to the local knowledge
+     base only if the request fails. */
   function askAi(text, fallback) {
     if (!CHAT_ENDPOINT) { fallback(); return; }
+
+    // Build conversation history from the chat bubbles
+    var messages = [];
+    var bubbles = body.querySelectorAll(".ga-bubble");
+    bubbles.forEach(function (b) {
+      var isUser = b.classList.contains("ga-user");
+      var isBot = b.classList.contains("ga-bot") && !b.classList.contains("ga-typing");
+      if (isUser || isBot) {
+        var content = b.textContent.trim();
+        if (content) {
+          messages.push({ role: isUser ? "user" : "assistant", content: content });
+        }
+      }
+    });
+
+    // Ensure the current message is in the history
+    var lastUser = messages.length && messages[messages.length - 1].role === "user" && messages[messages.length - 1].content === text;
+    if (!lastUser) {
+      messages.push({ role: "user", content: text });
+    }
+
+    // Show typing indicator while the request is in flight
+    clearChips();
+    var t = el('<div class="ga-bubble ga-bot ga-typing"><i></i><i></i><i></i></div>');
+    body.appendChild(t);
+    body.scrollTop = body.scrollHeight;
+
+    var done = false;
+    var finish = function (fn) {
+      if (done) return;
+      done = true;
+      t.remove();
+      fn();
+    };
+
     try {
       fetch(CHAT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-GA-Origin": "chat-widget" },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({ site: "grandascension", messages: messages }),
       })
         .then(function (r) { if (!r.ok) throw new Error("bad status"); return r.json(); })
-        .then(function (d) { botMsg(String(d.reply || "").trim() || "No answer right now. A real consultant can help."); })
-        .catch(function () { fallback(); });
-    } catch (e) { fallback(); }
+        .then(function (d) {
+          var reply = String(d.reply || "").trim();
+          finish(function () {
+            botMsg(reply || "No answer right now. A real consultant can help.");
+          });
+        })
+        .catch(function () { finish(fallback); });
+    } catch (e) { finish(fallback); }
   }
 
   function handle(text) {
