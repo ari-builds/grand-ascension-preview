@@ -72,6 +72,25 @@ EXTRA_CSS = r"""
 .form textarea{min-height:110px}
 .ways3{display:grid;gap:14px}.ways3 a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-decoration:none;font-weight:600;transition:transform .2s}
 .ways3 a:hover{transform:translateX(6px)}.ways3 small{display:block;color:var(--mute);font-weight:400}
+
+/* Reviews carousel */
+.reviews-carousel{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 4px 16px;margin:0 -4px}
+.reviews-track{display:flex;gap:16px;min-width:fit-content}
+.review-card{flex:0 0 clamp(300px,45%,360px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;scroll-snap-align:start;display:flex;flex-direction:column;min-height:340px}
+@media(max-width:768px){.review-card{flex:0 0 100%;min-height:auto}}
+.review-header{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.reviewer-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#d98b7a);color:#1a1814;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;font-family:Outfit,sans-serif;flex-shrink:0}
+.reviewer-info{flex:1;min-width:0}
+.reviewer-name{font-weight:600;font-size:1.05rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.review-rating{margin-top:4px}
+.review-rating .stars{color:var(--gold);font-size:1rem;letter-spacing:2px}
+.review-source{display:flex;align-items:center;gap:8px;margin:8px 0 12px;font-size:.82rem;color:var(--mute)}
+.review-source .google-g{flex-shrink:0}
+.review-link{color:var(--gold-2);text-decoration:none;font-weight:600;font-size:.78rem;transition:opacity .2s}
+.review-link:hover{opacity:.7}
+.review-text{flex:1;color:var(--ink);line-height:1.65;font-size:.95rem;margin:0;font-family:Georgia,serif;font-style:italic}
+.reviews-actions{padding-top:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 """
 
 SHARED_JS = r"""
@@ -88,6 +107,8 @@ const o=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started
 const t=setInterval(()=>{i+=3;L.innerHTML=tok.slice(0,i).join('')+'<span class="caret"></span>';if(i>=tok.length){clearInterval(t);L.innerHTML=src;document.getElementById('stamp').classList.add('on')}},22)}},{threshold:.3});o.observe(L)}
 """
 
+SCHEMA = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Grand Ascension LLC","url":"https://grandascensionsllc.com","sameAs":["https://www.google.com/maps/search/Grand+Ascension+LLC+Massachusetts"],"telephone":"+16176397975","address":{"@type":"PostalAddress","addressRegion":"MA","addressCountry":"US"},"aggregateRating":{"@type":"AggregateRating","ratingValue":5.0,"reviewCount":2,"bestRating":5,"worstRating":1}}</script>"""
+
 def page(fn, title, desc, body, js=''):
     nav = ''.join(f'<a href="{h}"{" class=on" if h == fn else ""}>{t}</a>' for h, t in NAV if h != 'index.html')
     html = f"""<!doctype html>
@@ -97,6 +118,7 @@ def page(fn, title, desc, body, js=''):
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {FONTS}
+{SCHEMA}
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css">
 <link rel="stylesheet" href="assets/ui.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script></head><body data-site="grandascension">
 <header><div class="wrap"><nav>
@@ -203,6 +225,21 @@ page('services.html', 'Credit repair packages | Grand Ascension', 'Credit Analys
 </div></section>
 {LAW}{CTA}""")
 
+REVIEWS_SECTION = """<!-- Google Reviews Section -->
+<section id="reviews" class="rep" style="padding-top:20px"><div class="wrap">
+<div class="head rv"><div class="eyebrow">Google reviews</div><h2>What clients say about <em>Grand Ascension.</em></h2><p>Real reviews from our Google Business Profile. <a href="https://www.google.com/maps/search/Grand+Ascension+LLC+Massachusetts" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">See all reviews on Google →</a></p></div>
+<div class="reviews-carousel" role="region" aria-label="Google reviews">
+<div class="reviews-track">
+<article class="review-card rv"><div class="review-header"><div class="reviewer-avatar" aria-hidden="true">SM</div><div class="reviewer-info"><div class="reviewer-name">Stanley M.</div><div class="review-rating" aria-label="5 out of 5 stars"><span class="stars" aria-hidden="true">★★★★★</span><span class="sr-only">5.0 out of 5 stars</span></div></div></div><div class="review-source"><svg class="google-g" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>Google review</span><a href="https://www.google.com/maps/search/Grand+Ascension+LLC+Massachusetts" target="_blank" rel="noopener" class="review-link" aria-label="View on Google Maps">→</a></div><p class="review-text">"Helped me get my credit up when starting from a 400-credit score to where I'm around a 700-credit score with credit guidance and consulting with me for steps I should take. From there he kept updating when changes were shown in my score and…"</p></article>
+<article class="review-card rv"><div class="review-header"><div class="reviewer-avatar" aria-hidden="true">LU</div><div class="reviewer-info"><div class="reviewer-name">LocalUser</div><div class="review-rating" aria-label="5 out of 5 stars"><span class="stars" aria-hidden="true">★★★★★</span><span class="sr-only">5.0 out of 5 stars</span></div></div></div><div class="review-source"><svg class="google-g" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span>Google review</span><a href="https://www.google.com/maps/search/Grand+Ascension+LLC+Massachusetts" target="_blank" rel="noopener" class="review-link" aria-label="View on Google Maps">→</a></div><p class="review-text">"Very professional and has a high expertise"</p></article>
+</div>
+</div>
+<div class="reviews-actions" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px">
+<a class="btn btn-line" href="https://www.google.com/maps/search/Grand+Ascension+LLC+Massachusetts" target="_blank" rel="noopener">See all reviews on Google</a>
+<a class="btn btn-gold" href="https://www.google.com/maps/search/Grand+Ascension+LLC+Massachusetts" target="_blank" rel="noopener">Leave a review</a>
+</div>
+</div></section>"""
+
 # ---------- about ----------
 page('about.html', 'About Jelinsky Alteus | Grand Ascension', 'Jelinsky Alteus has a Finance degree and studied the laws behind credit. He reviews every report himself.', f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / About</div>
@@ -222,6 +259,7 @@ page('about.html', 'About Jelinsky Alteus | Grand Ascension', 'Jelinsky Alteus h
 </div></div></section>
 <section><div class="wrap two"><div class="rv"><div class="eyebrow">How we work</div><h2 style="margin-top:10px">Simple rules.</h2></div>
 <div class="rows rv"><div class="ways3"><a href="how-it-works.html">You talk to Jelinsky<small>Not a call center.</small><span>→</span></a><a href="services.html">Every item gets its own letter<small>No copy-paste disputes.</small><span>→</span></a><a href="faq.html">You pay last<small>Only after final results.</small><span>→</span></a></div></div></div></section>
+{REVIEWS_SECTION}
 {CTA}""")
 
 # ---------- areas ----------
@@ -324,7 +362,9 @@ page('contact.html', 'Contact | Grand Ascension', 'Text CREDIT to 617-639-7975, 
 <select name="pkg"><option>Not sure yet</option><option>Credit Analysis</option><option>Fresh Start</option><option>Complete Premium</option></select>
 <textarea name="msg" placeholder="What's on your report? What are you trying to do (apartment, car, home)?"></textarea>
 <button class="btn btn-gold" style="border:0;cursor:pointer">Send to Jelinsky</button></form>
-</div></section>{LAW}""", """document.getElementById('cf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:grandascensionllc@gmail.com?subject='+encodeURIComponent('Free consultation: '+d.get('name'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nPackage: ${d.get('pkg')}\\n\\n${d.get('msg')}`);setTimeout(()=>{e.target.innerHTML='<h3 style="margin:0 0 6px">Thanks! Your email is ready to send.</h3><p style="margin:0">Hit send in your email app and Jelinsky will reach out within 1 business day.</p>'+(window.gprefCard?window.gprefCard():'')},600)};""")
+</div></section>
+{REVIEWS_SECTION}
+{LAW}""", """document.getElementById('cf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:grandascensionllc@gmail.com?subject='+encodeURIComponent('Free consultation: '+d.get('name'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nPackage: ${d.get('pkg')}\\n\\n${d.get('msg')}`);setTimeout(()=>{e.target.innerHTML='<h3 style="margin:0 0 6px">Thanks! Your email is ready to send.</h3><p style="margin:0">Hit send in your email app and Jelinsky will reach out within 1 business day.</p>'+(window.gprefCard?window.gprefCard():'')},600)};""")
 
 open('assets/extra.css', 'w').write(EXTRA_CSS)
 print('built')
