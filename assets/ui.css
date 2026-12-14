@@ -1,16 +1,8 @@
-/* mobile menu */
-.burger{display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;padding:10px;margin-left:8px;z-index:61;position:relative}
-.burger i{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .35s,opacity .25s}
-.menu-open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}.menu-open .burger i:nth-child(2){opacity:0}.menu-open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.mnav{position:fixed;inset:0;z-index:55;background:var(--paper,var(--bg,#fff));clip-path:circle(0 at calc(100% - 40px) 34px);transition:clip-path .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
-.menu-open .mnav{clip-path:circle(150% at calc(100% - 40px) 34px);visibility:visible}
-.menu-open{overflow:hidden}.menu-open header{z-index:60;position:relative}
-.mnav-in{display:flex;flex-direction:column;padding:150px 28px 40px;gap:4px;height:100%;overflow:auto}
-.mnav a{font-size:1.9rem;text-decoration:none;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s;transition-delay:calc(.15s + var(--i)*.04s)}
-.mnav a.on{color:var(--cu,var(--acc,var(--gold,var(--ink))))}
-.menu-open .mnav a{opacity:1;transform:none}
-.mnav a.mnav-cta{margin-top:22px;border:0;background:var(--ink);color:#fff;text-align:center;border-radius:999px;font-size:1.1rem;padding:16px}
-@media(max-width:1180px){header .links,header .nl{display:none!important}.burger{display:flex}}
+/* mobile menu - DISABLED: using Chris Miller .nc-burger from mobile-menu.css instead */
+.burger{display:none!important}
+.mnav{display:none!important}
+@media(max-width:1279px){header .links,header .nl{display:none!important}}
+@media(min-width:1280px){header .links,header .nl{display:flex!important}}
 /* chat */
 .cw{position:fixed;right:18px;bottom:18px;z-index:70;font-size:15px}
 .cw-btn{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--ink);color:#fff;padding:13px 18px;border-radius:999px;font:inherit;font-weight:600;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);transition:transform .25s}
@@ -35,103 +27,3 @@
 @media(max-width:860px){.w-stick{grid-template-columns:1fr!important;grid-template-rows:1fr!important}
  .plan{display:block!important;position:absolute;top:28px;right:10px;width:120px;padding:6px!important;z-index:5;border-radius:14px!important;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}.plan h5{display:none}.wroom{font-size:0!important}}
 @media(max-width:900px){.c1,.c2,.c3{display:inline-flex!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:6px 4px 0!important;transform:none!important}}
-
-/* Mobile overlap fix (Dec 11): small Google G + one clean chat button, stacked on the right above the sticky bar; two-column blocks stack */
-@media(max-width:768px){
-  .gpref{left:auto!important;right:14px!important;bottom:156px!important;width:50px!important;height:50px!important;padding:0!important;justify-content:center!important;gap:0!important}
-  .gpref .t{display:none!important}
-  .gpref .g{width:36px!important;height:36px!important}
-  body:has(#gaChatOpen) .cw{display:none!important}
-  #gaChatOpen{right:14px!important;bottom:92px!important;left:auto!important;width:54px!important;height:54px!important;padding:0!important;border-radius:50%!important;font-size:0!important;gap:0!important;justify-content:center!important;background:#211d18 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5efe3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E") center/24px no-repeat!important;overflow:hidden!important;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)!important}
-  #gaChatOpen>*{display:none!important}
-  .cw{bottom:92px!important;right:14px!important}
-  body{padding-bottom:96px!important}
-
-  /* Blueprint promo: stack to one column, full width text and card */
-  #blueprint .rv,
-  section#blueprint .rv,
-  [style*="grid-template-columns:1fr 1fr"]{
-    grid-template-columns:1fr!important;
-    gap:24px!important;
-    padding:28px 22px!important;
-  }
-  #blueprint h2,
-  section#blueprint h2{
-    font-size:clamp(1.8rem,8vw,2.4rem)!important;
-    line-height:1.1!important;
-    max-width:100%!important;
-  }
-  #blueprint .rv > div:last-child,
-  section#blueprint .rv > div:last-child{
-    width:100%!important;
-    max-width:100%!important;
-  }
-  #blueprint p,
-  section#blueprint p{
-    line-height:1.6!important;
-  }
-
-  /* All two-column grids: stack at 768px */
-  .two,
-  .rg,
-  .fd,
-  .cta,
-  .checker,
-  .contactg,
-  .law{
-    grid-template-columns:1fr!important;
-  }
-  .law{padding:32px!important}
-  .cta{padding:36px!important;gap:28px!important}
-  .checker{padding:28px!important;gap:24px!important}
-  .rg{gap:32px!important}
-  .fd{gap:32px!important}
-  .two{gap:32px!important;align-items:start!important}
-  .contactg{gap:24px!important}
-}
-@media(max-width:420px){header .btn.btn-dark{display:none!important}}
-
-/* Blueprint promo specific: ensure heading wraps to 2 lines max on very narrow screens */
-@media(max-width:380px){
-  #blueprint h2,
-  section#blueprint h2{
-    font-size:clamp(1.6rem,9vw,2rem)!important;
-    line-height:1.05!important;
-  }
-}
-
-/* Flip cards: on touch screens, tap flips and tapping again flips back (no sticky hover) */
-@media (hover:none){.flip:hover:not(.on) .in{transform:none!important}}
-
-/* Send your credit report form (contact page) */
-#rnmForm{display:grid;gap:16px;max-width:640px;margin-top:18px;background:#fff;border:1px solid var(--line,#e6dfd2);border-radius:22px;padding:26px}
-#rnmForm label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
-#rnmForm input:not([type=file]),#rnmForm textarea{display:block;width:100%;box-sizing:border-box;min-height:50px;padding:13px 15px;font:inherit;font-size:16px;color:inherit;background:var(--bg,#faf7f1);border:1px solid var(--line,#e6dfd2);border-radius:14px}
-#rnmForm input:focus,#rnmForm textarea:focus{outline:none;border-color:var(--gold,#b8892e);box-shadow:0 0 0 3px rgba(184,137,46,.18)}
-#rnmForm textarea{min-height:130px;resize:vertical;border:0;background:transparent;padding:0}
-#rnmForm .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-#rnmForm .rnm-shell{background:var(--bg,#faf7f1);border:1px solid var(--line,#e6dfd2);border-radius:14px;padding:13px 15px}
-#rnmForm .rnm-tools{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line,#e6dfd2)}
-#rnmForm .rnm-add{display:inline-flex!important;align-items:center;gap:8px;margin:0;min-height:44px;padding:0 16px;border:1px dashed var(--gold,#b8892e);border-radius:999px;color:var(--gold2,#8a6620);font-size:0!important;cursor:pointer}
-#rnmForm .rnm-add:before{content:"+ Attach a photo of your report";font-size:.95rem;font-weight:600}
-#rnmForm .rnm-hint{font-size:.85rem;color:var(--mute,#7a6f60);line-height:1.45}
-#rnmForm #rnmPreviews{display:flex;flex-wrap:wrap;gap:8px}
-#rnmForm #rnmPreviews img{width:64px;height:64px;object-fit:cover;border-radius:10px}
-#rnmForm .send-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#rnmForm .send-row .btn{width:100%;justify-content:center;border:0;cursor:pointer}
-#rnmForm .btn-ghost{background:transparent!important;border:1.5px solid var(--ink,#211d18)!important;color:var(--ink,#211d18)!important}
-#rnmForm .note{font-size:.85rem;color:var(--mute,#7a6f60);line-height:1.5;margin:0}
-@media(max-width:560px){#rnmForm{padding:20px 16px}#rnmForm .two,#rnmForm .send-row{grid-template-columns:1fr}}
-/* Dec 13: phone polish — no mid-word hyphen breaks, buttons stay on one line, smaller floating buttons */
-.flip .f b,.p h3,h2,h3{hyphens:manual!important;-webkit-hyphens:manual!important;overflow-wrap:normal;word-break:normal}
-.p .btn{white-space:nowrap}
-@media(max-width:480px){
-  .flip{height:170px}
-  .flip .f{padding:18px 16px}
-  .flip .f b{font-size:1.02rem!important;line-height:1.2}
-  .gpref{right:10px!important;width:42px!important;height:42px!important;bottom:150px!important}
-  .gpref .g{width:30px!important;height:30px!important}
-  #gaChatOpen{right:10px!important;width:48px!important;height:48px!important}
-  .gpref,#gaChatOpen{transition:opacity .25s ease!important}
-  body.ga-scrolling .gpref,body.ga-scrolling #gaChatOpen{opacity:0!important;pointer-events:none!important}
-}
