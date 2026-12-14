@@ -198,3 +198,33 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 /* Footer: remove big empty gap */
 footer{padding:40px 0 40px}
 @media(max-width:760px){footer{padding:40px 0 130px}}
+
+/* ============================================================
+   Google Reviews Section
+   ============================================================ */
+.reviews-carousel{overflow:hidden;position:relative}
+.reviews-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 16px;scroll-padding:0 24px;-webkit-overflow-scrolling:touch}
+.reviews-track::-webkit-scrollbar{display:none}
+.review-card{flex:0 0 clamp(300px,45%,360px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;min-height:220px;box-shadow:0 8px 24px -12px rgba(0,0,0,.12);transition:transform .2s,box-shadow .2s}
+.review-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px -20px rgba(0,0,0,.18)}
+.review-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.reviewer-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#d4a843);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.95rem;font-family:"Playfair Display",serif;flex-shrink:0}
+.reviewer-info{flex:1;min-width:0}
+.reviewer-name{font-weight:600;font-size:1.02rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.review-rating{margin-top:4px}
+.review-rating .stars{color:var(--gold);font-size:1rem;letter-spacing:2px}
+.review-source{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-top:10px;border-top:1px solid var(--line)}
+.review-source .google-g{flex-shrink:0}
+.review-source span{font-size:.82rem;color:var(--mute);font-weight:500}
+.review-link{color:var(--gold);font-size:.9rem;text-decoration:none;transition:opacity .2s}
+.review-link:hover{opacity:.7}
+.review-text{flex:1;font-size:.98rem;line-height:1.65;color:var(--ink);margin:0}
+.reviews-actions{margin-top:28px}
+@media(max-width:768px){
+  .review-card{flex:0 0 clamp(280px,85%,340px)}
+  .reviews-track{gap:16px;scroll-padding:0 16px}
+}
+@media(max-width:430px){
+  .review-card{flex:0 0 100%;min-width:280px}
+  .reviews-track{padding:8px 16px 16px}
+}
