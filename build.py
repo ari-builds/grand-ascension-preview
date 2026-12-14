@@ -132,7 +132,7 @@ def page(fn, title, desc, body, js=''):
 {FONTS}
 {SCHEMA}
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css">
-<link rel="stylesheet" href="assets/ui.css"><link rel="stylesheet" href="assets/mobile-menu.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script></head><body data-site="grandascension">
+<link rel="stylesheet" href="assets/ui.css"><link rel="stylesheet" href="assets/mobile-menu.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script><script src="https://ari-builds.github.io/netclicks-jobs/insight/nc-insight.js" data-site="grand-ascension" async defer></script></head><body data-site="grandascension">
 <header><div class="wrap"><nav>
 <a class="logo" href="index.html"><i>GA</i><span>Grand Ascension<small>Credit Consultant Solutions</small></span></a>
 <div class="nl">{nav}</div>
