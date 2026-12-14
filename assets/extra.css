@@ -65,11 +65,12 @@
 .ways3{display:grid;gap:14px}.ways3 a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-decoration:none;font-weight:600;transition:transform .2s}
 .ways3 a:hover{transform:translateX(6px)}.ways3 small{display:block;color:var(--mute);font-weight:400}
 
-/* Reviews carousel */
-.reviews-carousel{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 4px 16px;margin:0 -4px}
-.reviews-track{display:flex;gap:16px;min-width:fit-content}
-.review-card{flex:0 0 clamp(300px,45%,360px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;scroll-snap-align:start;display:flex;flex-direction:column;min-height:340px}
-@media(max-width:768px){.review-card{flex:0 0 100%;min-height:auto}}
+/* Reviews carousel - mobile-first, no horizontal overflow */
+.reviews-carousel{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 16px 24px;margin:0 -16px}
+.reviews-track{display:flex;gap:16px;min-width:fit-content;padding-bottom:8px}
+.review-card{flex:0 0 clamp(280px,85%,340px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;scroll-snap-align:start;display:flex;flex-direction:column;min-height:320px;scroll-snap-stop:always}
+@media(max-width:768px){.review-card{flex:0 0 clamp(280px,90%,320px);min-height:auto}}
+@media(max-width:480px){.review-card{flex:0 0 calc(100% - 32px);min-height:auto;padding:20px 16px}}
 .review-header{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
 .reviewer-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#d98b7a);color:#1a1814;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;font-family:Outfit,sans-serif;flex-shrink:0}
 .reviewer-info{flex:1;min-width:0}
@@ -80,6 +81,16 @@
 .review-source .google-g{flex-shrink:0}
 .review-link{color:var(--gold-2);text-decoration:none;font-weight:600;font-size:.78rem;transition:opacity .2s}
 .review-link:hover{opacity:.7}
-.review-text{flex:1;color:var(--ink);line-height:1.65;font-size:.95rem;margin:0;font-family:Georgia,serif;font-style:italic}
+.review-text{flex:1;color:var(--ink);line-height:1.65;font-size:.95rem;margin:0;font-family:Georgia,serif;font-style:italic;word-wrap:break-word;overflow-wrap:break-word}
 .reviews-actions{padding-top:4px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Spacing fixes for pill, chat, hero buttons, sticky bar, review cards */
+@media(max-width:768px){
+  body{padding-bottom:120px} /* space for sticky bar + pill/chat */
+  .sticky{padding-bottom:env(safe-area-inset-bottom,0)}
+  .reviews-carousel{padding-bottom:32px}
+}
+@media(max-width:480px){
+  .pref-source{margin-bottom:80px} /* extra space above footer for pill */
+}

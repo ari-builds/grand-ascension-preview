@@ -16,28 +16,47 @@
   +'.gcard a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 18px;border-radius:999px;background:#1a73e8;color:#fff!important;font:600 14.5px/1 Inter,system-ui,sans-serif;text-decoration:none}.gcard a:hover{background:#1765cc}'
   +'@media(max-width:480px){.gcard{align-items:flex-start;padding:14px}.gcard a{width:100%;justify-content:center}}'
   +'@keyframes gpring{0%{opacity:.7;transform:scale(.85)}70%,100%{opacity:0;transform:scale(1.35)}}'
-  +'.menu-open .gpref,.gpref.hide{opacity:0;pointer-events:none}'
+  +'.menu-open .gpref,.chat-open .gpref,.gpref.hide{opacity:0;pointer-events:none;transform:translateY(10px)}'
   +'@media(max-width:760px){.gpref{left:12px;bottom:14px;height:44px;padding:0 14px 0 6px;font-size:14px;gap:8px}.gpref .g{width:32px;height:32px}.gpref .t small{display:none}}'
   +'@media(prefers-reduced-motion:reduce){.gpref .g:after{animation:none}.gpref{transition:none}}';
   var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
   var a=document.createElement('a');a.className='gpref';a.target='_blank';a.rel='noopener';
   a.href='https://www.google.com/preferences/source?q='+encodeURIComponent(D);
   a.setAttribute('aria-label','Add us as a preferred source on Google');
-  a.innerHTML='<span class="g" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span><span class="t"><span><span class="star">&#9733;</span>Add us on Google</span><small>Make us a preferred source</small></span>';
+  // Desktop: full text. Mobile: short text.
+  a.innerHTML='<span class="g" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span><span class="t"><span><span class="star">&#9733;</span><span class="pref-text-desktop">Add us as a preferred source on Google</span><span class="pref-text-mobile">Add us on Google</span></span><small>Opens Google in a new tab. You\'ll stay on this site.</small></span>';
   document.body.appendChild(a);
   var GSVG=a.querySelector('.g').innerHTML;
   window.gprefCard=function(){return '<div class="gcard"><span class="g" aria-hidden="true">'+GSVG+'</span><div><b>One more thing: add us on Google</b><span class="s">Takes 5 seconds. Our tips and updates show up first when you search.</span><a href="'+a.href+'" target="_blank" rel="noopener">&#9733; Add us as a preferred source</a></div></div>'};
+
+  function updateText(){
+    var mob=innerWidth<=760;
+    var desktopText=a.querySelector('.pref-text-desktop');
+    var mobileText=a.querySelector('.pref-text-mobile');
+    if(desktopText) desktopText.style.display=mob?'none':'inline';
+    if(mobileText) mobileText.style.display=mob?'inline':'none';
+  }
 
   function place(){
     var mob=innerWidth<=760, b=mob?14:18, st=document.querySelector('.sticky');
     if(st&&getComputedStyle(st).display!=='none'){var r=st.getBoundingClientRect();b=Math.max(b,innerHeight-r.top+10);}
     a.style.bottom=b+'px';
-    if(mob){var pb=parseFloat(getComputedStyle(document.body).paddingBottom)||0;var need=a.offsetHeight+b+12-(st&&getComputedStyle(st).display!=='none'?0:0);if(pb<need&&!document.body.dataset.gpPad){document.body.dataset.gpPad=1;document.body.style.paddingBottom=need+'px';}}
-    var cw=document.querySelector('.cw'); a.classList.toggle('hide',!!(cw&&cw.classList.contains('open')));
-    if(cw){var cb=(cw.querySelector('.cw-btn')||cw).getBoundingClientRect(), ar=a.getBoundingClientRect();
-      if(cb.width&&ar.right+8>cb.left&&ar.bottom>cb.top&&ar.top<cb.bottom){a.querySelector('.t').firstChild.lastChild.textContent='On Google';}}
+    if(mob){var pb=parseFloat(getComputedStyle(document.body).paddingBottom)||0;var need=a.offsetHeight+b+12;if(pb<need&&!document.body.dataset.gpPad){document.body.dataset.gpPad=1;document.body.style.paddingBottom=need+'px';}}
+    var cw=document.querySelector('.cw');
+    // Hide only when chat or mobile menu is open
+    var menuOpen=document.body.classList.contains('menu-open');
+    var chatOpen=cw&&cw.classList.contains('open');
+    a.classList.toggle('hide',menuOpen||chatOpen);
+    updateText();
     if(/prefdebug/.test(location.search)){var R=function(e){if(!e)return null;var q=e.getBoundingClientRect();return [Math.round(q.left),Math.round(q.top),Math.round(q.right),Math.round(q.bottom)]};
       document.documentElement.setAttribute('data-rects',JSON.stringify({vw:innerWidth,vh:innerHeight,pref:R(a),chat:R(document.querySelector('.cw-btn')),sticky:R(st),sw:document.documentElement.scrollWidth}));}
   }
-  addEventListener('resize',place);setInterval(place,800);setTimeout(place,300);place();
+  // Watch for menu/chat open/close via MutationObserver
+  var mo=new MutationObserver(place);
+  mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+  var cw=document.querySelector('.cw');
+  if(cw){mo.observe(cw,{attributes:true,attributeFilter:['class']});}
+  addEventListener('resize',function(){place();updateText();});
+  addEventListener('scroll',place,{passive:true});
+  place();updateText();
 })();

@@ -4,7 +4,8 @@ import re
 FONTS = open('/tmp/ga_fonts.txt').read() if False else '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">'
 SMS = 'sms:+16176397975?&body=CREDIT'
 NAV = [('index.html', 'Home'), ('how-it-works.html', 'How it works'), ('services.html', 'Packages'),
-       ('about.html', 'About'), ('areas.html', 'Areas'), ('faq.html', 'FAQ'), ('contact.html', 'Contact')]
+       ('about.html', 'About'), ('areas.html', 'Areas'), ('blog.html', 'Blog'), ('partners.html', 'Partners'),
+       ('faq.html', 'FAQ'), ('fit.html', 'Which option fits me?'), ('contact.html', 'Contact')]
 
 EXTRA_CSS = r"""
 .regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px}
@@ -73,11 +74,12 @@ EXTRA_CSS = r"""
 .ways3{display:grid;gap:14px}.ways3 a{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-decoration:none;font-weight:600;transition:transform .2s}
 .ways3 a:hover{transform:translateX(6px)}.ways3 small{display:block;color:var(--mute);font-weight:400}
 
-/* Reviews carousel */
-.reviews-carousel{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 4px 16px;margin:0 -4px}
-.reviews-track{display:flex;gap:16px;min-width:fit-content}
-.review-card{flex:0 0 clamp(300px,45%,360px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;scroll-snap-align:start;display:flex;flex-direction:column;min-height:340px}
-@media(max-width:768px){.review-card{flex:0 0 100%;min-height:auto}}
+/* Reviews carousel - mobile-first, no horizontal overflow */
+.reviews-carousel{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 16px 24px;margin:0 -16px}
+.reviews-track{display:flex;gap:16px;min-width:fit-content;padding-bottom:8px}
+.review-card{flex:0 0 clamp(280px,85%,340px);background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;scroll-snap-align:start;display:flex;flex-direction:column;min-height:320px;scroll-snap-stop:always}
+@media(max-width:768px){.review-card{flex:0 0 clamp(280px,90%,320px);min-height:auto}}
+@media(max-width:480px){.review-card{flex:0 0 calc(100% - 32px);min-height:auto;padding:20px 16px}}
 .review-header{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
 .reviewer-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#d98b7a);color:#1a1814;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;font-family:Outfit,sans-serif;flex-shrink:0}
 .reviewer-info{flex:1;min-width:0}
@@ -88,9 +90,19 @@ EXTRA_CSS = r"""
 .review-source .google-g{flex-shrink:0}
 .review-link{color:var(--gold-2);text-decoration:none;font-weight:600;font-size:.78rem;transition:opacity .2s}
 .review-link:hover{opacity:.7}
-.review-text{flex:1;color:var(--ink);line-height:1.65;font-size:.95rem;margin:0;font-family:Georgia,serif;font-style:italic}
+.review-text{flex:1;color:var(--ink);line-height:1.65;font-size:.95rem;margin:0;font-family:Georgia,serif;font-style:italic;word-wrap:break-word;overflow-wrap:break-word}
 .reviews-actions{padding-top:4px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Spacing fixes for pill, chat, hero buttons, sticky bar, review cards */
+@media(max-width:768px){
+  body{padding-bottom:120px} /* space for sticky bar + pill/chat */
+  .sticky{padding-bottom:env(safe-area-inset-bottom,0)}
+  .reviews-carousel{padding-bottom:32px}
+}
+@media(max-width:480px){
+  .pref-source{margin-bottom:80px} /* extra space above footer for pill */
+}
 """
 
 SHARED_JS = r"""
@@ -111,10 +123,10 @@ SCHEMA = """<script type="application/ld+json">{"@context":"https://schema.org",
 
 def page(fn, title, desc, body, js=''):
     nav = ''.join(f'<a href="{h}"{" class=on" if h == fn else ""}>{t}</a>' for h, t in NAV if h != 'index.html')
+    footer_nav = ''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)
     html = f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 {FONTS}
@@ -128,11 +140,11 @@ def page(fn, title, desc, body, js=''):
 </nav></div></header>
 {body}
 <footer><div class="wrap"><span class="foot-mass">Serving anywhere and everywhere in Massachusetts, 100% online.</span>Grand Ascension · Better Credit. Brighter Future. · <a href="mailto:grandascensionllc@gmail.com">grandascensionllc@gmail.com</a> · <a href="tel:+16176397975">(617) 639-7975</a><br>
-<span style="display:inline-flex;gap:16px;flex-wrap:wrap;margin:10px 0">{''.join(f'<a href="{h}">{t}</a>' for h,t in NAV)}</span><br>
+<span class="footer-nav" style="display:inline-flex;gap:16px;flex-wrap:wrap;margin:10px 0">{footer_nav}</span><br>
 Individual results vary. We are not affiliated with any credit bureau. You have the right to dispute inaccurate information yourself at no cost.<div class="pref-source" style="margin-top:14px;min-height:40px"><div google-add-preferred-source-btn data-theme="dark"></div><a class="pref-fallback" href="https://www.google.com/preferences/source?q=grandascensionsllc.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:4px">Add us as a preferred source on Google</a></div></div></footer>
 <div class="sticky"><a class="btn btn-gold" href="{SMS}">Text CREDIT</a><a class="btn btn-dark" href="tel:+16176397975">Call</a></div>
 <script>{SHARED_JS}{js}</script>
-<script src="assets/ui.js" defer></script><script src="assets/pref.js" data-domain="grandascensionsllc.com" defer></script></body></html>"""
+<script src="assets/ui.js" defer></script><script src="assets/pref.js" data-domain="grandascensionsllc.com" defer></script><script src="assets/chat.js" defer></script></body></html>"""
     open(fn, 'w').write(html)
 
 CTA = f"""<section style="padding-top:0"><div class="wrap"><div class="cta rv">
@@ -164,6 +176,64 @@ body = body.replace('<h2>All online. <em>Anywhere in Massachusetts.</em></h2>', 
 body = body.replace('<div class="tick">', '<div class="mass-band"><div class="wrap"><b>We serve every city and town in Massachusetts.</b><span>Boston to the Berkshires, Worcester to Cape Cod. 100% online, no office visit.</span></div></div>\n\n<div class="tick">', 1)
 body = body.replace('<section id="check"', CASE + '<section id="check"', 1)
 body = re.sub(r'<div class="areas rv">.*?</div>', '<div class="areas rv">' + ''.join(f'<span>{c}</span>' for c in ['Quincy', 'Boston', 'Brockton', 'Braintree', 'Weymouth', 'Randolph', 'Milton', 'Dorchester', 'Mattapan']) + '<a class="btn btn-line" href="areas.html" style="padding:.5em 1.1em">See all areas</a></div>', body, flags=re.S)
+
+# Quiz/Screener CTA to fit.html (prominent)
+QUIZ_CTA = """<section id="quiz-cta" style="padding-top:40px"><div class="wrap">
+<div class="rv" style="background:#fff;border:1px solid var(--line);border-radius:22px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
+<div>
+<div class="eyebrow">Free credit fit screener</div>
+<h2 style="margin-top:10px">Which option <em>fits you?</em></h2>
+<p style="color:var(--mute);margin-top:12px">Answer 5 quick questions. We'll tell you exactly which package fits your situation and what to expect on your free call.</p>
+<a class="btn btn-gold" href="fit.html" style="margin-top:18px">Start the screener</a>
+</div>
+<div style="background:var(--bg2);border-radius:18px;padding:30px;text-align:center">
+<div style="font-size:3rem;margin-bottom:10px">🎯</div>
+<div style="font-weight:600;margin-bottom:6px">Takes 30 seconds</div>
+<div style="color:var(--mute);font-size:.9rem">No email required to see your result</div>
+</div>
+</div>
+</div></section>"""
+
+# Free Blueprint Promo
+BLUEPRINT_PROMO = """<section id="blueprint" style="padding-top:40px"><div class="wrap">
+<div class="rv" style="background:#fff;border:1px solid var(--line);border-radius:22px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
+<div>
+<div class="eyebrow">Free resource</div>
+<h2 style="margin-top:10px">Free Credit Rebuild <em>Blueprint</em></h2>
+<p style="color:var(--mute);margin-top:12px">Step-by-step: read your 3 reports, lower utilization, add positive history, freeze secondary bureaus (LexisNexis, Innovis, SageStream, CoreLogic), and know when to get help. Plus tools we like with affiliate links.</p>
+<a class="btn btn-gold" href="free-blueprint.html" style="margin-top:18px">Get the blueprint</a>
+</div>
+<div style="background:var(--bg2);border-radius:18px;padding:30px;text-align:center">
+<div style="font-size:3rem;margin-bottom:10px">📋</div>
+<div style="font-weight:600;margin-bottom:6px">Name + email unlocks the full guide</div>
+<div style="color:var(--mute);font-size:.9rem">No spam. Unsubscribe anytime.</div>
+</div>
+</div>
+</div></section>"""
+
+# Blog/Free Resources section
+BLOG_SECTION = """<section id="blog" style="padding-top:40px"><div class="wrap">
+<div class="head rv"><div class="eyebrow">Free resources</div><h2>Blog &amp; guides. <em>No gatekeeping.</em></h2><p>Everything we publish is free. No email wall, no upsell.</p></div>
+<div class="cityg" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+<a class="city rv" href="blog.html"><h3>Credit Repair Blog</h3><p>Articles on disputes, utilization, tradelines, builder cards, and the laws that protect you.</p><span class="go">Read the blog →</span></a>
+<a class="city rv" href="free-blueprint.html"><h3>Free Credit Rebuild Blueprint</h3><p>The complete step-by-step guide to rebuilding credit on your own terms.</p><span class="go">Get the guide →</span></a>
+<a class="city rv" href="fit.html"><h3>Which Option Fits Me?</h3><p>Our branching screener matches you to the right starting package in under a minute.</p><span class="go">Take the screener →</span></a>
+</div>
+</div></section>"""
+
+# Map section
+MAP_SECTION = """<section class="map-wrap" style="padding:0;background:var(--bg)">
+<div class="wrap" style="max-width:400px">
+<iframe class="map rv" src="https://www.google.com/maps?q=Grand+Ascension+LLC+Massachusetts&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;aspect-ratio:1/1;border:0;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.15)"></iframe>
+<p style="font-size:.75rem;color:var(--mute);margin-top:8px;text-align:center"><a href="https://www.google.com/maps/search/Grand+Ascension+LLC+Massachusetts" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline">See us on Google Maps →</a></p>
+</div></section>"""
+
+# Insert sections before the final CTA section in src/index_body.html
+# The src/index_body.html ends with a CTA section, so insert before it
+insert_before = '<section style="padding-top:0"><div class="wrap"><div class="cta rv">'
+new_sections = QUIZ_CTA + BLUEPRINT_PROMO + BLOG_SECTION + MAP_SECTION
+body = body.replace(insert_before, new_sections + insert_before, 1)
+
 page('index.html', 'Grand Ascension | Credit repair in Massachusetts. Pay only after final results.',
      'Credit repair for Massachusetts. Free 30-minute review, personal dispute plan, and you pay only after final results.',
      body, open('src/index.js').read())
@@ -212,6 +282,7 @@ page('services.html', 'Credit repair packages | Grand Ascension', 'Credit Analys
 <p>Every package starts with a free 30-minute review and a written plan. You pay only after final results.</p></div></section>
 <section style="padding-top:10px"><div class="wrap">
 {PK}</section>
+{BLUEPRINT_PROMO}
 <section style="padding-top:0"><div class="wrap"><div class="head rv"><div class="eyebrow">What we challenge</div><h2>If it's hurting your score, <em>it's on the table.</em></h2><p>Hover or tap a card.</p></div>
 <div class="flips">{fl}</div></div></section>
 <section class="rep"><div class="wrap two">
@@ -318,8 +389,17 @@ page('areas.html', 'Areas we serve | Credit repair anywhere in Massachusetts | G
 <ol class="steps">{steps}</ol>
 <div class="ctas" style="margin-top:22px"><a class="btn btn-gold" href="{SMS}">Text CREDIT</a></div></div>
 <div class="rv"><div class="eyebrow">Local guides</div><h2 style="margin:10px 0 20px">Credit help <em>by city.</em></h2><div class="cityg" style="grid-template-columns:1fr">{cards}</div></div></div></section>{LAW}{CTA}""")
+# City page extra sections
+HOW_IT_WORKS_CITY = """<section style="padding-top:0"><div class="wrap two"><div class="rv"><div class="eyebrow">How it works from {name}</div><h2 style="margin:10px 0 20px">Fully remote, <em>start to finish.</em></h2>
+<ol class="steps"><li><b>Text or call</b> Text CREDIT to 617-639-7975 from anywhere in {name}. Your free 30-minute consult happens by phone.</li><li><b>Share your reports online</b> You send your reports securely online. No office visit, no driving to Quincy.</li><li><b>We send the disputes</b> Jelinsky reviews every item and sends the disputes to the bureaus for you.</li><li><b>Updates by text and email</b> You hear back after each round. You pay only after final results.</li></ol>
+<div class="ctas" style="margin-top:22px"><a class="btn btn-gold" href="sms:+16176397975?&body=CREDIT%20-%20{name}">Text CREDIT from {name}</a></div></div>
+<div class="rv"><div class="eyebrow">Quick quote</div><h2 style="margin:10px 0 20px">Text us your <em>situation.</em></h2>
+<form id="qq" onsubmit="return false" style="display:flex;flex-direction:column;gap:10px;max-width:360px"><input name="name" placeholder="First name" required><input name="phone" placeholder="Phone" required type="tel"><select name="goal" required><option value="">What are you trying to do?</option><option value="apartment">Rent an apartment</option><option value="car">Buy or lease a car</option><option value="home">Buy a home</option><option value="other">Something else</option></select><button class="btn btn-gold" onclick="const d=new FormData(this.form);location.href='sms:+16176397975?&body='+encodeURIComponent('CREDIT - {name} - '+d.get('name')+' - '+d.get('goal')+' - '+d.get('phone'))">Text my details</button></form>
+<p style="font-size:.8rem;color:var(--mute);margin-top:8px">Opens your Messages app with the details filled in. Nothing is saved on this site.</p></div></div></section>"""
+
 for k, (name, sub, intro, issues) in CITIES.items():
     iss = ''.join(f'<li><b>{i}</b></li>' for i in issues)
+    how_city = HOW_IT_WORKS_CITY.format(name=name)
     page(f'credit-repair-{k}-ma.html', f'Credit repair in {name}, MA | Grand Ascension', f'Credit repair for {name}, Massachusetts. Free 30-minute review, pay only after final results.', f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / <a href="areas.html">Areas</a> / {name}</div>
 <div class="eyebrow">Credit repair in {name}, MA</div><h1>{name} credit repair. <em>Pay only after final results.</em></h1><p>{intro}</p>
@@ -332,6 +412,7 @@ for k, (name, sub, intro, issues) in CITIES.items():
 <div class="row"><div>Hard inquiry x4<span>Last 24 months</span></div><b class="st">Negative</b></div>
 <p style="font-size:.78rem;color:var(--mute);margin-top:12px">Example only. Every report and result is different.</p></div></div></section>
 {LAW}
+{how_city}
 <section style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="head rv"><h2>{name} <em>questions.</em></h2></div>
 <details><summary>Do I have to come to an office?</summary><p>No. Everything is online and by text, anywhere in {name} or the rest of Massachusetts.</p></details>
 <details><summary>When do I pay?</summary><p>Only after final results. That's federal and Massachusetts law, and it's how we've always worked.</p></details>
@@ -353,18 +434,61 @@ page('faq.html', 'Credit repair FAQ | Grand Ascension', 'Straight answers about 
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / FAQ</div><div class="eyebrow">Questions</div><h1>Straight <em>answers.</em></h1></div></section>
 <section style="padding-top:0"><div class="wrap" style="max-width:860px">{''.join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q,a in FAQ)}</div></section>{CTA}""")
 
+# Calendly widget section
+CALENDLY_SECTION = """<section style="padding-top:0"><div class="wrap"><div class="law rv" style="background:transparent;border:none;padding:0">
+<div style="max-width:1000px;margin:0 auto"><h2>Book your free 30-minute consultation</h2><div class="calendly-inline-widget" data-url="https://calendly.com/grandascensionllc/30min?primary_color=b8892e&background_color=faf7f1&hide_gdpr_banner=1" style="min-width:320px;height:740px;border:1px solid rgba(214,179,95,.16);border-radius:1rem;overflow:hidden;background:#faf7f1"></div><script src="https://assets.calendly.com/assets/external/widget.js" async></script></div>
+</div></div></section>"""
+
+# File upload form section
+FILE_UPLOAD_SECTION = """<section style="padding-top:0"><div class="wrap" style="max-width:1000px;margin:0 auto"><h2>Send your credit report</h2><form id="rnmForm" onsubmit="return false">
+<div style="margin-bottom:16px"><label for="rnmName" style="display:block;font-weight:600;margin-bottom:6px">Your name</label><input id="rnmName" type="text" autocomplete="name" placeholder="First and last name" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit"></div>
+<div class="two" style="margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+<div><label for="rnmPhone" style="display:block;font-weight:600;margin-bottom:6px">Phone</label><input id="rnmPhone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit"></div>
+<div><label for="rnmEmail" style="display:block;font-weight:600;margin-bottom:6px">Email</label><input id="rnmEmail" type="email" autocomplete="email" placeholder="you@email.com" style="width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit"></div>
+</div>
+<div style="margin-bottom:16px"><label for="rnmJob" style="display:block;font-weight:600;margin-bottom:6px">What's on your report?</label><div class="rnm-shell"><textarea id="rnmJob" placeholder="Late payments, collections, repossessions, closed accounts, hard inquiries. Type what you can see." style="width:100%;min-height:110px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:inherit"></textarea><div id="rnmPreviews" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div><div class="rnm-tools" style="margin-top:10px;display:flex;align-items:center;gap:10px"><label for="rnmFiles" id="rnmAdd" class="rnm-add" aria-label="Add a photo of your report" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.5rem;cursor:pointer">&plus;</label><span class="rnm-hint" id="rnmHint" style="font-size:.8rem;color:var(--mute)">Optional. If you attach a photo of your report, cover or crop your Social Security number first.</span></div><input type="file" id="rnmFiles" accept="image/*,.pdf" multiple hidden></div></div>
+<div class="send-row" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-gold" id="rnmSend" type="button">Send by text</button><button class="btn" id="rnmMail" type="button" style="background:#2a251d;color:#efe8da">Send by email</button></div>
+<p class="note" style="font-size:.8rem;color:var(--mute);margin-top:12px">Your name, number and notes are written into the message for you. Text opens your messages app, email opens your mail app. Nothing is saved on this website.</p>
+</form></div></section>
+<style>
+.rnm-shell{position:relative}.rnm-add:hover{border-color:var(--gold);color:var(--gold)}.rnm-preview{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.rnm-preview img{width:100%;height:100%;object-fit:cover}.rnm-preview button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;border:none;font-size:1rem;cursor:pointer}@media(max-width:768px){.two{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+const filesInput=document.getElementById('rnmFiles'),previews=document.getElementById('rnmPreviews'),hint=document.getElementById('rnmHint'),sendBtn=document.getElementById('rnmSend'),mailBtn=document.getElementById('rnmMail');
+filesInput.onchange=()=>{previews.innerHTML='';hint.style.display='none';Array.from(filesInput.files).forEach(f=>{const url=URL.createObjectURL(f),w=document.createElement('div');w.className='rnm-preview';w.innerHTML='<img src="'+url+'" alt=""><button type="button" aria-label="Remove">×</button>';w.querySelector('button').onclick=()=>{URL.revokeObjectURL(url);w.remove();if(!previews.children.length)hint.style.display='block'};previews.appendChild(w)})};
+function buildBody(){const name=document.getElementById('rnmName').value.trim(),phone=document.getElementById('rnmPhone').value.trim(),email=document.getElementById('rnmEmail').value.trim(),job=document.getElementById('rnmJob').value.trim();let body='CREDIT';if(name)body+=' - '+name;if(phone)body+=' - '+phone;if(email)body+=' - '+email;if(job)body+='\\n\\n'+job;return encodeURIComponent(body)};
+sendBtn.onclick=()=>{location.href='sms:+16176397975?&body='+buildBody()};
+mailBtn.onclick=()=>{location.href='mailto:grandascensionllc@gmail.com?subject='+encodeURIComponent('Free consultation')+'&body='+buildBody()};
+})();
+</script>"""
+
 # ---------- contact ----------
 page('contact.html', 'Contact | Grand Ascension', 'Text CREDIT to 617-639-7975, call, or send the form for a free 30-minute consultation.', f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Contact</div><div class="eyebrow">Start here</div><h1>Free 30-minute <em>consultation.</em></h1><p>Pick whatever's easiest. Jelinsky replies himself.</p></div></section>
 <section style="padding-top:10px"><div class="wrap contactg">
 <div class="ways3 rv"><a href="{SMS}">Text CREDIT<small>617-639-7975, fastest</small><span>→</span></a><a href="tel:+16176397975">Call<small>(617) 639-7975</small><span>→</span></a><a href="mailto:grandascensionllc@gmail.com">Email<small>grandascensionllc@gmail.com</small><span>→</span></a></div>
-<form class="form rv" id="cf"><input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone" required>
+<form class="form rv" id="cf" action="https://formsubmit.co/grandascensionllc@gmail.com" method="POST">
+<input type="hidden" name="_next" value="https://grandascensionsllc.com/contact.html?submitted=1">
+<input type="hidden" name="_subject" value="New Contact Form Lead">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+<input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone" required>
 <select name="pkg"><option>Not sure yet</option><option>Credit Analysis</option><option>Fresh Start</option><option>Complete Premium</option></select>
 <textarea name="msg" placeholder="What's on your report? What are you trying to do (apartment, car, home)?"></textarea>
-<button class="btn btn-gold" style="border:0;cursor:pointer">Send to Jelinsky</button></form>
+<p class="form-note" style="font-size:.8rem;color:var(--mute);margin:8px 0 4px;text-align:center">By submitting you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+<button class="btn btn-gold" style="border:0;cursor:pointer" type="submit">Send to Jelinsky</button>
+<div id="cfSuccess" class="success-msg" style="display:none;text-align:center;padding:20px;color:var(--gold)">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-bottom:12px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+<h3 style="margin:8px 0 4px">Thanks! Your message has been sent.</h3>
+<p style="color:var(--mute);font-size:.9rem">Jelinsky will reach out within 1 business day.</p>
+</div>
+</form>
 </div></section>
+{CALENDLY_SECTION}
+{FILE_UPLOAD_SECTION}
 {REVIEWS_SECTION}
-{LAW}""", """document.getElementById('cf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:grandascensionllc@gmail.com?subject='+encodeURIComponent('Free consultation: '+d.get('name'))+'&body='+encodeURIComponent(`Name: ${d.get('name')}\\nPhone: ${d.get('phone')}\\nPackage: ${d.get('pkg')}\\n\\n${d.get('msg')}`);setTimeout(()=>{e.target.innerHTML='<h3 style="margin:0 0 6px">Thanks! Your email is ready to send.</h3><p style="margin:0">Hit send in your email app and Jelinsky will reach out within 1 business day.</p>'+(window.gprefCard?window.gprefCard():'')},600)};""")
+{LAW}""", """document.getElementById('cf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);const cfSuccess=document.getElementById('cfSuccess'),cfSubmit=e.target.querySelector('button[type="submit"]');cfSubmit.disabled=true;cfSubmit.textContent='Sending...';fetch(e.target.action,{method:'POST',body:d,headers:{'Accept':'application/json'}}).then(r=>{if(r.ok){e.target.style.display='none';cfSuccess.style.display='block';window.scrollTo({top:cfSuccess.offsetTop-80,behavior:'smooth'})}else throw new Error('Form submission failed')}).catch(err=>{console.error('FormSubmit error:',err);cfSubmit.disabled=false;cfSubmit.textContent='Send to Jelinsky';alert('There was a problem sending your message. Please try texting CREDIT to 617-639-7975 or calling directly.')});if(new URLSearchParams(window.location.search).get('submitted')==='1'){document.getElementById('cf').style.display='none';document.getElementById('cfSuccess').style.display='block';}""")
 
 open('assets/extra.css', 'w').write(EXTRA_CSS)
 print('built')
