@@ -162,7 +162,8 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
   #gaChat{left:8px;right:8px;bottom:76px;top:8px;height:auto;max-height:calc(100dvh - 92px)}
   .gpref{bottom:88px!important}
 }
-@media(max-width:400px){#gaChatOpen{right:4px;padding:.5rem .6rem}}
+@media(max-width:400px){#gaChatOpen{right:12px;padding:.5rem .6rem}}
+body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher peeking out while chat is open */
 
 /* ------------------------------------------------------------------ */
 /* Header mobile fixes                                                 */

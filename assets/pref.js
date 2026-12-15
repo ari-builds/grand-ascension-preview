@@ -45,7 +45,7 @@
     var cw=document.querySelector('.cw');
     // Hide only when chat or mobile menu is open
     var menuOpen=document.body.classList.contains('menu-open');
-    var chatOpen=cw&&cw.classList.contains('open');
+    var chatOpen=(cw&&cw.classList.contains('open'))||document.body.classList.contains('ga-chat-open');
     a.classList.toggle('hide',menuOpen||chatOpen);
     updateText();
     if(/prefdebug/.test(location.search)){var R=function(e){if(!e)return null;var q=e.getBoundingClientRect();return [Math.round(q.left),Math.round(q.top),Math.round(q.right),Math.round(q.bottom)]};

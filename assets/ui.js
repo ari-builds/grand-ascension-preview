@@ -1,5 +1,6 @@
 /* Shared site UI: chat assistant. Needs <body data-site="..."> */
 (function(){
+if(document.querySelector('script[src*="assets/chat.js"]'))return; /* Dec 15: GA uses its own chat.js widget; skip the duplicate dark launcher */
 const d=document,site=d.body.dataset.site,API='https://superagent-bd01ce0e.base44.app/functions/siteChat';
 const CFG={blumer:{name:'Blumer Homes',hi:"Hi, I'm Steve's assistant. Ask about building, costs or timelines.",chips:['Do you build duplexes?','How do the 3 ways to build work?','Do you work outside Calgary?'],cta:['Call 403-923-0015','tel:4039230015']},
 grandascension:{name:'Grand Ascension',hi:"Hi! Ask me how credit restoration works here.",chips:['When do I pay?','How does it work?','Do you serve Boston?'],cta:['Book a free review','contact.html']},
