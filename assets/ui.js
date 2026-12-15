@@ -30,58 +30,8 @@ w.querySelector('form').onsubmit=e=>{e.preventDefault();send(inp.value)};w.query
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.flip').forEach(function(f){f.onclick=function(){f.classList.toggle('on')};});});
 /* Dec 13: fade floating buttons while scrolling so they never sit on top of text */
 (function(){var t;addEventListener('scroll',function(){document.body.classList.add('ga-scrolling');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('ga-scrolling')},500)},{passive:true})})();
-
-/* Dec 15: Google pill fade/hide on scroll (mobile only) - only show near bottom */
-(function(){
-  var scrollTimer;
-  var prefSource = null;
-
-  function init() {
-    prefSource = document.querySelector('.gpref');
-    if (!prefSource) return false;
-
-    function handleScroll() {
-      if (window.innerWidth <= 768) {
-        var scrollTop = window.scrollY || document.documentElement.scrollTop;
-        var docHeight = document.documentElement.scrollHeight;
-        var winHeight = window.innerHeight;
-        var nearBottom = (scrollTop + winHeight) > (docHeight - 300); // Show only within 300px of bottom
-
-        if (nearBottom) {
-          prefSource.classList.remove('hidden-on-scroll');
-        } else {
-          prefSource.classList.add('hidden-on-scroll');
-        }
-
-        document.body.classList.add('ga-scrolling');
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(function() {
-          document.body.classList.remove('ga-scrolling');
-        }, 500);
-      }
-    }
-
-    addEventListener('scroll', handleScroll, {passive: true});
-    // Initial check
-    handleScroll();
-
-    // Also hide when chat is open
-    var chatObserver = new MutationObserver(function() {
-      if (document.body.classList.contains('ga-chat-open') && window.innerWidth <= 768) {
-        prefSource.classList.add('hidden-on-scroll');
-      } else if (!document.body.classList.contains('ga-chat-open') && window.innerWidth <= 768) {
-        handleScroll(); // Re-check position
-      }
-    });
-    chatObserver.observe(document.body, {attributes: true, attributeFilter: ['class']});
-    return true;
-  }
-
-  // Try to init immediately, or wait for pill to be created
-  if (!init()) {
-    var mo = new MutationObserver(function() {
-      if (init()) mo.disconnect();
-    });
+/* Dec 15: Google pill fades while scrolling on phones (no body-class observers, no loops) */
+(function(){var t;addEventListener('scroll',function(){if(innerWidth>768)return;var p=document.querySelector('.gpref');if(!p)return;p.style.opacity='0';clearTimeout(t);t=setTimeout(function(){p.style.opacity=''},600)},{passive:true})})();
     mo.observe(document.body, {childList: true, subtree: true});
   }
 })();/* Dec 15: global reveal. Plays early, replays when a section re-enters (down and up), never leaves content hidden. */
