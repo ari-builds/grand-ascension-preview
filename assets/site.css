@@ -165,6 +165,97 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 @media(max-width:400px){#gaChatOpen{right:12px;padding:.5rem .6rem}}
 body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher peeking out while chat is open */
 
+/* ==================================================================== */
+/* Mobile fixes for two-column promo cards and Google pill (Dec 15)     */
+/* ==================================================================== */
+
+/* Stack all two-column promo cards under 768px */
+@media(max-width:768px){
+  /* Home page: #quiz-cta and #blueprint sections, Services page: #blueprint */
+  .promo-card,
+  #quiz-cta .rv[style*="grid-template-columns:1fr 1fr"],
+  #blueprint .rv[style*="grid-template-columns:1fr 1fr"],
+  section#blueprint .rv[style*="grid-template-columns:1fr 1fr"] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    padding: 24px !important;
+    text-align: center;
+  }
+
+  /* Ensure text column comes first, side card below */
+  .promo-card > div:first-child,
+  #quiz-cta .rv[style*="grid-template-columns:1fr 1fr"] > div:first-child,
+  #blueprint .rv[style*="grid-template-columns:1fr 1fr"] > div:first-child,
+  section#blueprint .rv[style*="grid-template-columns:1fr 1fr"] > div:first-child {
+    order: 1;
+  }
+  .promo-card > div:last-child,
+  #quiz-cta .rv[style*="grid-template-columns:1fr 1fr"] > div:last-child,
+  #blueprint .rv[style*="grid-template-columns:1fr 1fr"] > div:last-child,
+  section#blueprint .rv[style*="grid-template-columns:1fr 1fr"] > div:last-child {
+    order: 2;
+  }
+
+  /* CTA buttons: full width, single line */
+  .promo-card .btn,
+  #quiz-cta .btn,
+  #blueprint .btn,
+  section#blueprint .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    padding: .95em 1.5em !important;
+    font-size: 1rem !important;
+  }
+
+  /* Side card styling on mobile */
+  .promo-card [style*="background:var(--bg2)"],
+  #quiz-cta [style*="background:var(--bg2)"],
+  #blueprint [style*="background:var(--bg2)"],
+  section#blueprint [style*="background:var(--bg2)"] {
+    padding: 24px !important;
+    width: 100% !important;
+  }
+  .promo-card [style*="font-size:3rem"],
+  #quiz-cta [style*="font-size:3rem"],
+  #blueprint [style*="font-size:3rem"],
+  section#blueprint [style*="font-size:3rem"] {
+    font-size: 2.5rem !important;
+  }
+}
+
+/* Google pill: add safe zone, fade on scroll */
+@media(max-width:768px){
+  /* Extra bottom padding for body to keep content above pill + sticky bar */
+  body { padding-bottom: 140px !important; }
+  footer { padding-bottom: 160px !important; }
+
+  /* Google pill fade/hide on scroll */
+  .pref-source {
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease !important;
+    z-index: 65 !important;
+  }
+  .pref-source.hidden-on-scroll {
+    opacity: 0 !important;
+    transform: translateY(10px) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+/* Ensure no horizontal scroll anywhere */
+html, body { overflow-x: hidden !important; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+
+/* Extra safety: any grid with 1fr 1fr that's a promo card should stack */
+@media(max-width:768px){
+  .rv[style*="display:grid"][style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Header mobile fixes                                                 */
 /* ------------------------------------------------------------------ */
