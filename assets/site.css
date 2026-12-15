@@ -219,3 +219,6 @@ body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher pee
 /* Footer: remove big empty gap */
 footer{padding:40px 0 40px}
 @media(max-width:760px){footer{padding:40px 0 130px}}
+
+/* Dec 15: keep the dark 'Ask a question' chat; hide it while the menu is open */
+body.menu-open .cw{display:none!important}
