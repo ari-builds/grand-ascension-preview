@@ -63,10 +63,14 @@ section{padding:92px 0}.head{max-width:700px;margin-bottom:44px}.head p{color:va
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:.55em 1.05em;cursor:pointer;font:inherit;font-size:.95rem;transition:all .2s}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.result{background:var(--bg2);border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.result{background:var(--bg2);border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center;width:100%;box-sizing:border-box}
 .result h3{margin:6px 0 10px}.result p{color:var(--mute)}
 .result .btn{margin-top:18px;align-self:flex-start}
-@media(max-width:860px){.checker{grid-template-columns:1fr;padding:26px}}
+@media(max-width:860px){
+  .checker{grid-template-columns:1fr;padding:26px}
+  .result{width:100%}
+  .result .btn{width:100%;justify-content:center}
+}
 /* report scroll */
 .rep{background:var(--bg2)}.rg{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
 .report{background:#fff;border-radius:18px;border:1px solid var(--line);padding:24px;box-shadow:0 24px 50px -30px rgba(0,0,0,.35);font-size:.92rem}
@@ -155,14 +159,19 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 
 /* Mobile: full-screen sheet above sticky bar, keyboard-safe */
 @media(max-width:767px){
-  body{padding-bottom:76px}
+  body{padding-bottom:76px; padding-right: 90px}
+  .wrap{padding-right: 36px}
   #gaChatOpen{right:12px;bottom:88px;padding:.6rem .8rem;font-size:.8rem}
   #gaChatOpen span:not(.dot){display:none}
   #gaChatOpen .dot{margin:0}
   #gaChat{left:8px;right:8px;bottom:76px;top:8px;height:auto;max-height:calc(100dvh - 92px)}
   .gpref{bottom:88px!important}
 }
-@media(max-width:400px){#gaChatOpen{right:12px;padding:.5rem .6rem}}
+@media(max-width:400px){
+  #gaChatOpen{right:12px;padding:.5rem .6rem}
+  body{padding-right: 80px}
+  .wrap{padding-right: 28px}
+}
 body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher peeking out while chat is open */
 
 /* ==================================================================== */
@@ -175,7 +184,10 @@ body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher pee
   .promo-card,
   #quiz-cta .rv[style*="grid-template-columns:1fr 1fr"],
   #blueprint .rv[style*="grid-template-columns:1fr 1fr"],
-  section#blueprint .rv[style*="grid-template-columns:1fr 1fr"] {
+  section#blueprint .rv[style*="grid-template-columns:1fr 1fr"],
+  /* Match inline style without space after semicolon */
+  .rv[style*="display:grid;grid-template-columns:1fr 1fr"],
+  .rv[style*="display:grid; grid-template-columns:1fr 1fr"] {
     display: grid !important;
     grid-template-columns: 1fr !important;
     gap: 24px !important;
@@ -187,13 +199,17 @@ body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher pee
   .promo-card > div:first-child,
   #quiz-cta .rv[style*="grid-template-columns:1fr 1fr"] > div:first-child,
   #blueprint .rv[style*="grid-template-columns:1fr 1fr"] > div:first-child,
-  section#blueprint .rv[style*="grid-template-columns:1fr 1fr"] > div:first-child {
+  section#blueprint .rv[style*="grid-template-columns:1fr 1fr"] > div:first-child,
+  .rv[style*="display:grid;grid-template-columns:1fr 1fr"] > div:first-child,
+  .rv[style*="display:grid; grid-template-columns:1fr 1fr"] > div:first-child {
     order: 1;
   }
   .promo-card > div:last-child,
   #quiz-cta .rv[style*="grid-template-columns:1fr 1fr"] > div:last-child,
   #blueprint .rv[style*="grid-template-columns:1fr 1fr"] > div:last-child,
-  section#blueprint .rv[style*="grid-template-columns:1fr 1fr"] > div:last-child {
+  section#blueprint .rv[style*="grid-template-columns:1fr 1fr"] > div:last-child,
+  .rv[style*="display:grid;grid-template-columns:1fr 1fr"] > div:last-child,
+  .rv[style*="display:grid; grid-template-columns:1fr 1fr"] > div:last-child {
     order: 2;
   }
 
@@ -201,7 +217,9 @@ body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher pee
   .promo-card .btn,
   #quiz-cta .btn,
   #blueprint .btn,
-  section#blueprint .btn {
+  section#blueprint .btn,
+  .rv[style*="display:grid;grid-template-columns:1fr 1fr"] .btn,
+  .rv[style*="display:grid; grid-template-columns:1fr 1fr"] .btn {
     width: 100% !important;
     justify-content: center !important;
     white-space: nowrap !important;
@@ -213,7 +231,9 @@ body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher pee
   .promo-card [style*="background:var(--bg2)"],
   #quiz-cta [style*="background:var(--bg2)"],
   #blueprint [style*="background:var(--bg2)"],
-  section#blueprint [style*="background:var(--bg2)"] {
+  section#blueprint [style*="background:var(--bg2)"],
+  .rv[style*="display:grid;grid-template-columns:1fr 1fr"] [style*="background:var(--bg2)"],
+  .rv[style*="display:grid; grid-template-columns:1fr 1fr"] [style*="background:var(--bg2)"] {
     padding: 24px !important;
     width: 100% !important;
   }
@@ -231,12 +251,12 @@ body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher pee
   body { padding-bottom: 140px !important; }
   footer { padding-bottom: 160px !important; }
 
-  /* Google pill fade/hide on scroll */
-  .pref-source {
+  /* Google pill fade/hide on scroll (targets .gpref from pref.js) */
+  .gpref {
     transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease !important;
     z-index: 65 !important;
   }
-  .pref-source.hidden-on-scroll {
+  .gpref.hidden-on-scroll {
     opacity: 0 !important;
     transform: translateY(10px) !important;
     visibility: hidden !important;
@@ -292,11 +312,11 @@ html, body { overflow-x: hidden !important; }
 }
 
 /* ------------------------------------------------------------------ */
-/* Flip cards: prevent overflow, one column under 380px                */
+/* Flip cards: prevent overflow, one column under 480px                */
 /* ------------------------------------------------------------------ */
 .flips{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:860px){.flips{grid-template-columns:1fr 1fr}}
-@media(max-width:380px){.flips{grid-template-columns:1fr}}
+@media(max-width:480px){.flips{grid-template-columns:1fr}}
 .flip{perspective:900px;height:190px;cursor:pointer}
 .flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
 .flip:hover .in,.flip.on .in{transform:rotateY(180deg)}

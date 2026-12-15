@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 /* Dec 15: Google pill fade/hide on scroll (mobile only) */
 (function(){
   var scrollTimer;
-  var prefSource = document.querySelector('.pref-source');
+  var prefSource = document.querySelector('.gpref');
   if (!prefSource) return;
 
   function handleScroll() {
