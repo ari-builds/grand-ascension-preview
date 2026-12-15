@@ -34,41 +34,54 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 /* Dec 15: Google pill fade/hide on scroll (mobile only) - only show near bottom */
 (function(){
   var scrollTimer;
-  var prefSource = document.querySelector('.gpref');
-  if (!prefSource) return;
+  var prefSource = null;
 
-  function handleScroll() {
-    if (window.innerWidth <= 768) {
-      var scrollTop = window.scrollY || document.documentElement.scrollTop;
-      var docHeight = document.documentElement.scrollHeight;
-      var winHeight = window.innerHeight;
-      var nearBottom = (scrollTop + winHeight) > (docHeight - 300); // Show only within 300px of bottom
+  function init() {
+    prefSource = document.querySelector('.gpref');
+    if (!prefSource) return false;
 
-      if (nearBottom) {
-        prefSource.classList.remove('hidden-on-scroll');
-      } else {
-        prefSource.classList.add('hidden-on-scroll');
+    function handleScroll() {
+      if (window.innerWidth <= 768) {
+        var scrollTop = window.scrollY || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight;
+        var winHeight = window.innerHeight;
+        var nearBottom = (scrollTop + winHeight) > (docHeight - 300); // Show only within 300px of bottom
+
+        if (nearBottom) {
+          prefSource.classList.remove('hidden-on-scroll');
+        } else {
+          prefSource.classList.add('hidden-on-scroll');
+        }
+
+        document.body.classList.add('ga-scrolling');
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function() {
+          document.body.classList.remove('ga-scrolling');
+        }, 500);
       }
-
-      document.body.classList.add('ga-scrolling');
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function() {
-        document.body.classList.remove('ga-scrolling');
-      }, 500);
     }
+
+    addEventListener('scroll', handleScroll, {passive: true});
+    // Initial check
+    handleScroll();
+
+    // Also hide when chat is open
+    var chatObserver = new MutationObserver(function() {
+      if (document.body.classList.contains('ga-chat-open') && window.innerWidth <= 768) {
+        prefSource.classList.add('hidden-on-scroll');
+      } else if (!document.body.classList.contains('ga-chat-open') && window.innerWidth <= 768) {
+        handleScroll(); // Re-check position
+      }
+    });
+    chatObserver.observe(document.body, {attributes: true, attributeFilter: ['class']});
+    return true;
   }
 
-  addEventListener('scroll', handleScroll, {passive: true});
-  // Initial check
-  handleScroll();
-
-  // Also hide when chat is open
-  var chatObserver = new MutationObserver(function() {
-    if (document.body.classList.contains('ga-chat-open') && window.innerWidth <= 768) {
-      prefSource.classList.add('hidden-on-scroll');
-    } else if (!document.body.classList.contains('ga-chat-open') && window.innerWidth <= 768) {
-      handleScroll(); // Re-check position
-    }
-  });
-  chatObserver.observe(document.body, {attributes: true, attributeFilter: ['class']});
+  // Try to init immediately, or wait for pill to be created
+  if (!init()) {
+    var mo = new MutationObserver(function() {
+      if (init()) mo.disconnect();
+    });
+    mo.observe(document.body, {childList: true, subtree: true});
+  }
 })();
