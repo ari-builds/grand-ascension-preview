@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 /* Dec 13: fade floating buttons while scrolling so they never sit on top of text */
 (function(){var t;addEventListener('scroll',function(){document.body.classList.add('ga-scrolling');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('ga-scrolling')},500)},{passive:true})})();
 
-/* Dec 15: Google pill fade/hide on scroll (mobile only) */
+/* Dec 15: Google pill fade/hide on scroll (mobile only) - only show near bottom */
 (function(){
   var scrollTimer;
   var prefSource = document.querySelector('.gpref');
@@ -39,24 +39,35 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
   function handleScroll() {
     if (window.innerWidth <= 768) {
+      var scrollTop = window.scrollY || document.documentElement.scrollTop;
+      var docHeight = document.documentElement.scrollHeight;
+      var winHeight = window.innerHeight;
+      var nearBottom = (scrollTop + winHeight) > (docHeight - 300); // Show only within 300px of bottom
+
+      if (nearBottom) {
+        prefSource.classList.remove('hidden-on-scroll');
+      } else {
+        prefSource.classList.add('hidden-on-scroll');
+      }
+
       document.body.classList.add('ga-scrolling');
-      prefSource.classList.add('hidden-on-scroll');
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function() {
+        document.body.classList.remove('ga-scrolling');
+      }, 500);
     }
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(function() {
-      document.body.classList.remove('ga-scrolling');
-      prefSource.classList.remove('hidden-on-scroll');
-    }, 500);
   }
 
   addEventListener('scroll', handleScroll, {passive: true});
+  // Initial check
+  handleScroll();
 
   // Also hide when chat is open
   var chatObserver = new MutationObserver(function() {
     if (document.body.classList.contains('ga-chat-open') && window.innerWidth <= 768) {
       prefSource.classList.add('hidden-on-scroll');
-    } else if (!document.body.classList.contains('ga-chat-open')) {
-      prefSource.classList.remove('hidden-on-scroll');
+    } else if (!document.body.classList.contains('ga-chat-open') && window.innerWidth <= 768) {
+      handleScroll(); // Re-check position
     }
   });
   chatObserver.observe(document.body, {attributes: true, attributeFilter: ['class']});

@@ -71,6 +71,16 @@ section{padding:92px 0}.head{max-width:700px;margin-bottom:44px}.head p{color:va
   .result{width:100%}
   .result .btn{width:100%;justify-content:center}
 }
+/* Ensure result fills grid cell on mobile */
+@media(max-width:768px){
+  .result{width:100%;min-width:0}
+}
+
+/* Free blueprint gate: full width on mobile */
+@media(max-width:768px){
+  .blueprint-gate{max-width:none;margin:0;padding:24px}
+  .blueprint-gate .form{width:100%}
+}
 /* report scroll */
 .rep{background:var(--bg2)}.rg{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
 .report{background:#fff;border-radius:18px;border:1px solid var(--line);padding:24px;box-shadow:0 24px 50px -30px rgba(0,0,0,.35);font-size:.92rem}
@@ -104,6 +114,10 @@ summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1}deta
 .cta p{color:#b9af9c;margin-top:12px}.cta em{color:var(--gold)}
 .big{display:grid;gap:12px}
 @media(max-width:860px){.cta{grid-template-columns:1fr;padding:32px}}
+@media(max-width:768px){
+  .big{grid-template-columns:1fr}
+  .big .btn{width:100%;justify-content:center}
+}
 footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:10px}
 .sticky a{flex:1}
