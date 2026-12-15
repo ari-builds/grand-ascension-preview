@@ -84,4 +84,9 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     });
     mo.observe(document.body, {childList: true, subtree: true});
   }
-})();
+})();/* Dec 15: global reveal. Plays early, replays when a section re-enters (down and up), never leaves content hidden. */
+(function(){var els=[].slice.call(document.querySelectorAll('.rv'));if(!els.length)return;
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');else if(e.boundingClientRect.top>innerHeight||e.boundingClientRect.bottom<0)e.target.classList.remove('in');});},{threshold:0.01,rootMargin:'0px 0px -5% 0px'});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')})},1200);})();

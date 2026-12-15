@@ -122,7 +122,7 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:10px}
 .sticky a{flex:1}
 @media(max-width:760px){.sticky{display:flex}}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* statewide band */
