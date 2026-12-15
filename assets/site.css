@@ -73,7 +73,7 @@ section{padding:92px 0}.head{max-width:700px;margin-bottom:44px}.head p{color:va
 }
 /* Ensure result fills grid cell on mobile */
 @media(max-width:768px){
-  .result{width:100%;min-width:0}
+  .result{width:100%;min-width:0;flex:1}
 }
 
 /* Free blueprint gate: full width on mobile */
@@ -116,7 +116,7 @@ summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1}deta
 @media(max-width:860px){.cta{grid-template-columns:1fr;padding:32px}}
 @media(max-width:768px){
   .big{grid-template-columns:1fr}
-  .big .btn{width:100%;justify-content:center}
+  .big .btn{width:100% !important;justify-content:center !important;box-sizing:border-box}
 }
 footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:10px}
@@ -239,6 +239,7 @@ body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher pee
     white-space: nowrap !important;
     padding: .95em 1.5em !important;
     font-size: 1rem !important;
+    box-sizing: border-box !important;
   }
 
   /* Side card styling on mobile */
