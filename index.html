@@ -6,13 +6,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Grand Ascension LLC","url":"https://grandascensionsllc.com","sameAs":["https://www.google.com/maps/search/Grand+Ascension+LLC+Massachusetts"],"telephone":"+16176397975","address":{"@type":"PostalAddress","addressRegion":"MA","addressCountry":"US"},"aggregateRating":{"@type":"AggregateRating","ratingValue":5.0,"reviewCount":2,"bestRating":5,"worstRating":1}}</script>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css">
-<link rel="stylesheet" href="assets/ui.css"><link rel="stylesheet" href="assets/mobile-menu.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script><script src="https://ari-builds.github.io/netclicks-jobs/insight/nc-insight.js" data-site="grand-ascension" async defer></script></head><body data-site="grandascension">
+<link rel="stylesheet" href="assets/ui.css"><link rel="stylesheet" href="assets/mobile-menu.css"><link rel="stylesheet" href="assets/sticky.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script><script src="https://ari-builds.github.io/netclicks-jobs/insight/nc-insight.js" data-site="grand-ascension" async defer></script></head><body data-site="grandascension">
 <header><div class="wrap"><nav>
 <a class="logo" href="index.html"><i>GA</i><span>Grand Ascension<small>Credit Consultant Solutions</small></span></a>
 <div class="nl"><a href="how-it-works.html">How it works</a><a href="services.html">Packages</a><a href="about.html">About</a><a href="areas.html">Areas</a><a href="blog.html">Blog</a><a href="partners.html">Partners</a><a href="faq.html">FAQ</a><a href="fit.html">Which option fits me?</a><a href="contact.html">Contact</a></div>
 <a class="btn btn-dark" href="sms:+16176397975?&body=CREDIT" style="padding:.6em 1.1em;font-size:.9rem">Text CREDIT</a>
 </nav></div></header>
-<section class="hero"><div class="wrap hg">
+<section class="hero hero-parallax"><div class="wrap hg">
 <div class="rv">
 <div class="eyebrow">Credit repair anywhere in Massachusetts</div>
 <h1 style="margin-top:14px">We read your report line by line. <em>You pay only after final results.</em></h1>
@@ -153,9 +153,8 @@
 <span class="footer-nav" style="display:inline-flex;gap:16px;flex-wrap:wrap;margin:10px 0"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="services.html">Packages</a><a href="about.html">About</a><a href="areas.html">Areas</a><a href="blog.html">Blog</a><a href="partners.html">Partners</a><a href="faq.html">FAQ</a><a href="fit.html">Which option fits me?</a><a href="contact.html">Contact</a></span><br>
 Individual results vary. We are not affiliated with any credit bureau. You have the right to dispute inaccurate information yourself at no cost.<div class="pref-source" style="margin-top:14px;min-height:40px"><div google-add-preferred-source-btn data-theme="dark"></div><a class="pref-fallback" href="https://www.google.com/preferences/source?q=grandascensionsllc.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:4px">Add us as a preferred source on Google</a></div></div></footer>
 <div class="sticky"><a class="btn btn-gold" href="sms:+16176397975?&body=CREDIT">Text CREDIT</a><a class="btn btn-dark" href="tel:+16176397975">Call</a></div>
+<script src="assets/sticky.js"></script>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv,.map,.gauge').forEach(el=>io.observe(el));
 document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
 // scroll timeline
 const tl=document.querySelector('.tl');if(tl){const fill=tl.querySelector('.fill'),its=[...tl.querySelectorAll('.it')];

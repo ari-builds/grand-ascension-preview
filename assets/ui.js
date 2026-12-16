@@ -34,31 +34,33 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 (function(){var t;addEventListener('scroll',function(){if(innerWidth>768)return;var p=document.querySelector('.gpref');if(!p)return;p.style.opacity='0';clearTimeout(t);t=setTimeout(function(){p.style.opacity=''},600)},{passive:true})})();
 /* Dec 15: global reveal. Plays early, replays when a section re-enters (down and up), never leaves content hidden. */
 (function(){
-  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var els=[].slice.call(document.querySelectorAll('.rv,.map,.gauge,.letter,.case .cs,.steps li,.flip,.city,.review-card'));
   if(!els.length)return;
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
-    els.forEach(function(e){e.classList.add('in')});
-    return;
+    els.forEach(function(e){e.classList.add('in')});return;
   }
-  // Use actual viewport (no rootMargin) for accurate re-entry detection in both directions
-  function isFullyOutOfViewport(el){
+  var isFullyOut=function(el){
     var r=el.getBoundingClientRect();
-    return r.bottom<=0 || r.top>=innerHeight;
-  }
+    return r.bottom<=0||r.top>=window.innerHeight;
+  };
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
-      if(e.isIntersecting)e.target.classList.add('in');
-      else if(isFullyOutOfViewport(e.target))e.target.classList.remove('in');
+      var target=e.target;
+      if(e.isIntersecting){
+        target.classList.add('in');
+      }else if(isFullyOut(target)){
+        target.classList.remove('in');
+      }
     });
-  },{threshold:0.01,rootMargin:'0px'});
+  },{threshold:0.02,rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
-  // Initial reveal for elements already in view
+  // Immediate check for elements already in view
   setTimeout(function(){
     els.forEach(function(e){
       var r=e.getBoundingClientRect();
-      if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')
-    })
-  },1200);
+      if(r.top<innerHeight&&r.bottom>0)e.classList.add('in');
+    });
+  },0);
   // Failsafe: reveal all after 3s
   setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},3000);
 })();

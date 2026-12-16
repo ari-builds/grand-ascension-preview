@@ -43,8 +43,9 @@ header .btn.btn-dark{white-space:nowrap!important;flex-shrink:0;padding:.55em 1.
 }
 
 /* Prevent horizontal scroll */
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+section{overflow-x:clip}
 section{padding:92px 0}.head{max-width:700px;margin-bottom:44px}.head p{color:var(--mute);margin-top:12px;font-size:1.08rem}
 /* hero */
 .hero{padding:60px 0 30px}.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
@@ -122,7 +123,8 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 .sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:10px}
 .sticky a{flex:1}
 @media(max-width:760px){.sticky{display:flex}}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}.rv.in{opacity:1;transform:none}
+/* Reveal: early trigger, short timing, content visible by default, replays both directions */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .35s ease-out,transform .35s ease-out}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* statewide band */

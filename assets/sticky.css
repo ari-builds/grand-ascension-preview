@@ -1,0 +1,51 @@
+/* Sticky scroll sections and parallax effects */
+
+/* GA How it works: sticky timeline with parallax */
+.tl-sticky-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.tl-sticky-wrap .tl{position:relative}
+.tl-sticky-wrap .tl .it{min-height:180px;padding-bottom:40px}
+.tl-sticky-wrap .stick-panel{position:sticky;top:110px;align-self:start}
+.tl-sticky-wrap .stick-panel .letter{min-height:520px}
+@media(max-width:860px){
+  .tl-sticky-wrap{grid-template-columns:1fr}
+  .tl-sticky-wrap .stick-panel{position:relative;top:0}
+  .tl-sticky-wrap .tl .it{min-height:auto}
+}
+
+/* GA Packages: sticky visual with card stacking */
+.pk-sticky-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.pk-sticky-wrap .pk{display:flex;flex-direction:column;gap:24px}
+.pk-sticky-wrap .pk .p{min-height:280px;opacity:.4;transition:opacity .4s ease,transform .4s ease}
+.pk-sticky-wrap .pk .p.on{opacity:1;transform:scale(1.02)}
+.pk-sticky-wrap .stick-visual{position:sticky;top:110px;align-self:start;display:grid;place-items:center;min-height:400px}
+.pk-sticky-wrap .stick-visual .vis-card{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:40px;text-align:center;width:100%;max-width:360px;box-shadow:0 20px 50px -20px rgba(0,0,0,.3)}
+.pk-sticky-wrap .stick-visual .vis-card .big{font-family:"Playfair Display",serif;font-size:3rem;color:var(--gold);line-height:1}
+.pk-sticky-wrap .stick-visual .vis-card h4{font-family:"Playfair Display",serif;font-size:1.4rem;margin:12px 0 8px}
+.pk-sticky-wrap .stick-visual .vis-card p{color:var(--mute);font-size:.95rem}
+@media(max-width:860px){
+  .pk-sticky-wrap{grid-template-columns:1fr}
+  .pk-sticky-wrap .stick-visual{position:relative;top:0;min-height:300px}
+  .pk-sticky-wrap .pk .p{opacity:1;transform:none}
+}
+
+/* GA Index: parallax hero layers */
+.hero-parallax{position:relative;overflow:hidden}
+.hero-parallax .himg{position:relative;z-index:2}
+.hero-parallax .fl{position:absolute;z-index:3}
+.hero-parallax .himg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(184,137,46,.08),transparent 70%);pointer-events:none;z-index:-1;transform:translateZ(-10px)}
+
+/* Layered parallax on report section */
+.rep-parallax{position:relative}
+.rep-parallax .report{position:relative;z-index:2}
+.rep-parallax::before{content:"";position:absolute;top:10%;left:5%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(184,137,46,.06),transparent 70%);pointer-events:none;z-index:1;animation:float-slow 8s ease-in-out infinite}
+@keyframes float-slow{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,30px)}}
+
+/* Reduced motion safety */
+@media(prefers-reduced-motion:reduce){
+  .tl-sticky-wrap .stick-panel,
+  .pk-sticky-wrap .stick-visual,
+  .pk-sticky-wrap .pk .p,
+  .hero-parallax .fl,
+  .rep-parallax::before{animation:none!important;transition:none!important}
+  .pk-sticky-wrap .pk .p{opacity:1!important;transform:none!important}
+}

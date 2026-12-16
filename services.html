@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Grand Ascension LLC","url":"https://grandascensionsllc.com","sameAs":["https://www.google.com/maps/search/Grand+Ascension+LLC+Massachusetts"],"telephone":"+16176397975","address":{"@type":"PostalAddress","addressRegion":"MA","addressCountry":"US"},"aggregateRating":{"@type":"AggregateRating","ratingValue":5.0,"reviewCount":2,"bestRating":5,"worstRating":1}}</script>
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/extra.css">
-<link rel="stylesheet" href="assets/ui.css"><link rel="stylesheet" href="assets/mobile-menu.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script><script src="https://ari-builds.github.io/netclicks-jobs/insight/nc-insight.js" data-site="grand-ascension" async defer></script></head><body data-site="grandascension">
+<link rel="stylesheet" href="assets/ui.css"><link rel="stylesheet" href="assets/mobile-menu.css"><link rel="stylesheet" href="assets/sticky.css"><script async src="https://news.google.com/swg/js/v1/publisher.js"></script><script src="https://ari-builds.github.io/netclicks-jobs/insight/nc-insight.js" data-site="grand-ascension" async defer></script></head><body data-site="grandascension">
 <header><div class="wrap"><nav>
 <a class="logo" href="index.html"><i>GA</i><span>Grand Ascension<small>Credit Consultant Solutions</small></span></a>
 <div class="nl"><a href="how-it-works.html">How it works</a><a href="services.html" class=on>Packages</a><a href="about.html">About</a><a href="areas.html">Areas</a><a href="blog.html">Blog</a><a href="partners.html">Partners</a><a href="faq.html">FAQ</a><a href="fit.html">Which option fits me?</a><a href="contact.html">Contact</a></div>
@@ -16,12 +16,13 @@
 <section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Packages</div>
 <div class="eyebrow">Packages</div><h1>Pick your <em>starting point.</em></h1>
 <p>Every package starts with a free 30-minute review and a written plan. You pay only after final results.</p></div></section>
-<section style="padding-top:10px"><div class="wrap">
+<section style="padding-top:10px"><div class="wrap pk-sticky-wrap">
 <div class="pk">
 <div class="p rv"><div class="eyebrow">Starter</div><h3>Credit Analysis</h3><ul><li>Full credit report review</li><li>Written improvement plan</li><li>Personal score analysis</li></ul><a class="btn btn-line" href="sms:+16176397975?&body=CREDIT%20-%20Credit%20Analysis">Start here</a></div>
 <div class="p pop rv"><span class="tag">Most popular</span><div class="eyebrow">Fresh Start</div><h3>Fresh Start</h3><ul><li>Everything in Starter</li><li>Challenge up to 10 hard inquiries</li><li>Challenge up to 5 negative accounts</li><li>Dispute letters for each entry</li></ul><a class="btn btn-gold" href="sms:+16176397975?&body=CREDIT%20-%20Fresh%20Start">Start Fresh Start</a></div>
 <div class="p rv"><div class="eyebrow">Complete</div><h3>Complete Premium</h3><ul><li>Everything in Fresh Start</li><li>Debt validation letters</li><li>Full ongoing repair strategy</li><li>Priority handling</li></ul><a class="btn btn-line" href="sms:+16176397975?&body=CREDIT%20-%20Complete%20Premium">Go Premium</a></div>
 </div>
+<div class="stick-visual"><div class="vis-card"><div class="big"></div><h4>Credit Analysis</h4><p>Full report review, written plan, personal score analysis</p><div style="color:var(--gold);font-weight:600;margin-top:12px">Free consultation</div></div></div>
 </div></section>
 <section id="blueprint" style="padding-top:40px"><div class="wrap">
 <div class="rv promo-card" style="background:#fff;border:1px solid var(--line);border-radius:22px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center">
@@ -74,4 +75,5 @@ const L=document.getElementById('letterbody');if(L){const src=L.innerHTML;L.inne
 const o=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;let i=0;const tok=src.match(/<[^>]+>[^<]*<\/[^>]+>|<br>|[^<]/g);
 const t=setInterval(()=>{i+=3;L.innerHTML=tok.slice(0,i).join('')+'<span class="caret"></span>';if(i>=tok.length){clearInterval(t);L.innerHTML=src;document.getElementById('stamp').classList.add('on')}},22)}},{threshold:.3});o.observe(L)}
 </script>
+<script src="assets/sticky.js" defer></script>
 <script src="assets/mobile-menu.js" defer></script><script src="assets/menu-init.js" defer></script><script src="assets/ui.js" defer></script><script src="assets/pref.js" data-domain="grandascensionsllc.com" defer></script></body></html>
