@@ -30,8 +30,6 @@ w.querySelector('form').onsubmit=e=>{e.preventDefault();send(inp.value)};w.query
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.flip').forEach(function(f){f.onclick=function(){f.classList.toggle('on')};});});
 /* Dec 13: fade floating buttons while scrolling so they never sit on top of text */
 (function(){var t;addEventListener('scroll',function(){document.body.classList.add('ga-scrolling');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('ga-scrolling')},500)},{passive:true})})();
-/* Dec 15: Google pill fades while scrolling on phones (no body-class observers, no loops) */
-(function(){var t;addEventListener('scroll',function(){if(innerWidth>768)return;var p=document.querySelector('.gpref');if(!p)return;p.style.opacity='0';clearTimeout(t);t=setTimeout(function(){p.style.opacity=''},600)},{passive:true})})();
 
 /* Global reveal: replays in both directions, never leaves content hidden, respects prefers-reduced-motion.
  * Enter observer: rootMargin '0px 0px -10% 0px' for early trigger at 90% viewport line.

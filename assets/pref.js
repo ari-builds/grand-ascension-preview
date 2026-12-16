@@ -1,7 +1,7 @@
 /* Floating "Add us on Google" preferred-source button. NetClicks by Ari. */
 (function(){
   var D=document.currentScript&&document.currentScript.getAttribute('data-domain')||location.hostname;
-  var css='.gpref{position:fixed;left:18px;bottom:18px;z-index:69;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 8px;border-radius:999px;background:#fff;color:#1f1f1f;font:600 15px/1 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.08);box-shadow:0 14px 34px -12px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);transition:transform .25s,box-shadow .25s,opacity .3s;-webkit-tap-highlight-color:transparent}'
+  var css='.gpref-wrap{text-align:center;padding:14px 16px 10px}.gpref.gpref-inline{position:static!important;inset:auto!important;margin:0 auto!important;opacity:1!important;transform:none!important;pointer-events:auto!important;display:inline-flex!important;animation:none!important}.gpref{position:fixed;left:18px;bottom:18px;z-index:69;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 8px;border-radius:999px;background:#fff;color:#1f1f1f;font:600 15px/1 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-decoration:none;border:1px solid rgba(0,0,0,.08);box-shadow:0 14px 34px -12px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);transition:transform .25s,box-shadow .25s,opacity .3s;-webkit-tap-highlight-color:transparent}'
   +'.gpref:hover{transform:translateY(-3px);box-shadow:0 20px 40px -12px rgba(0,0,0,.5)}'
   +'.gpref:focus-visible{outline:3px solid #4285F4;outline-offset:3px}'
   +'.gpref .g{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);position:relative}'
@@ -37,7 +37,7 @@
     if(mobileText) mobileText.style.display=mob?'inline':'none';
   }
 
-  function place(){
+  function place(){if(innerWidth<=768){if(!a.classList.contains('gpref-inline')){var f=document.querySelector('footer')||document.body,w=document.createElement('div');w.className='gpref-wrap';w.appendChild(a);f.appendChild(w);a.classList.add('gpref-inline');}a.classList.remove('hide');return;}
     var mob=innerWidth<=760, b=mob?14:18, st=document.querySelector('.sticky');
     if(st&&getComputedStyle(st).display!=='none'){var r=st.getBoundingClientRect();b=Math.max(b,innerHeight-r.top+10);}
     a.style.bottom=b+'px';
@@ -46,7 +46,7 @@
     // Hide only when chat or mobile menu is open
     var menuOpen=document.body.classList.contains('menu-open');
     var chatOpen=(cw&&cw.classList.contains('open'))||document.body.classList.contains('ga-chat-open');
-    a.classList.toggle('hide',menuOpen||chatOpen||!(innerWidth>768||scrollY+innerHeight>document.documentElement.scrollHeight-450));
+    a.classList.toggle('hide',menuOpen||chatOpen);
     updateText();
     if(/prefdebug/.test(location.search)){var R=function(e){if(!e)return null;var q=e.getBoundingClientRect();return [Math.round(q.left),Math.round(q.top),Math.round(q.right),Math.round(q.bottom)]};
       document.documentElement.setAttribute('data-rects',JSON.stringify({vw:innerWidth,vh:innerHeight,pref:R(a),chat:R(document.querySelector('.cw-btn')),sticky:R(st),sw:document.documentElement.scrollWidth}));}
