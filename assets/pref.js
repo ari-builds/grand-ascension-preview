@@ -46,7 +46,7 @@
     // Hide only when chat or mobile menu is open
     var menuOpen=document.body.classList.contains('menu-open');
     var chatOpen=(cw&&cw.classList.contains('open'))||document.body.classList.contains('ga-chat-open');
-    a.classList.toggle('hide',menuOpen||chatOpen);
+    a.classList.toggle('hide',menuOpen||chatOpen||!(innerWidth>768||scrollY+innerHeight>document.documentElement.scrollHeight-450));
     updateText();
     if(/prefdebug/.test(location.search)){var R=function(e){if(!e)return null;var q=e.getBoundingClientRect();return [Math.round(q.left),Math.round(q.top),Math.round(q.right),Math.round(q.bottom)]};
       document.documentElement.setAttribute('data-rects',JSON.stringify({vw:innerWidth,vh:innerHeight,pref:R(a),chat:R(document.querySelector('.cw-btn')),sticky:R(st),sw:document.documentElement.scrollWidth}));}
