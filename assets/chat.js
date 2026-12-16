@@ -30,7 +30,7 @@ var TOPICS = ["Packages", "What can be disputed", "How long does it take?", "Tra
     {
       keys: ["pricing", "price", "cost", "how much", "package", "packages", "fee", "pay", "plan"],
 reply:
-        "Three packages, each for a different stage:\n\n- Starter / Credit Analysis\n- Fresh Start Package / Dispute\n- Complete Premium Package / Full program\n\nNo upfront payment on any package. You pay only after every dispute is fully finalized and you receive your final summary report. If your score starts below 600 and our work does not get it to at least 600, you do not pay at all.\n\nJelinsky goes over exact pricing on your free consultation. Tap a package for the full breakdown, or text the word CREDIT and a consultant helps you pick right in your text thread:",
+        "Three packages, each for a different stage:\n\n- Starter / Credit Analysis\n- Fresh Start Package / Dispute\n- Complete Premium Package / Full program\n\nNo upfront payment on any package. The order is set by law: you get the free review and the written plan first, and payment is due after the dispute work is complete and you have your final summary report. If your score starts below 600 and our work does not get it to at least 600, you do not pay at all.\n\nJelinsky goes over exact pricing on your free consultation. Tap a package for the full breakdown, or text the word CREDIT and a consultant helps you pick right in your text thread:",
     },
     {
       keys: ["what can", "fix", "remove", "negative", "late", "payment", "collection", "repo", "closed", "inquiry", "hard", "challenge", "dispute", "disputes", "scratch"],
@@ -84,12 +84,12 @@ reply:
 {
       keys: ["guarantee", "guaranteed", "results", "score go", "how fast", "improve", "worth", "legit", "scam", "real", "trust", "ripoff"],
       reply:
-        "We do not promise a particular score increase, and results depend on how the bureaus respond. Here is the billing term: you pay nothing upfront, and if your score starts below 600 and our work does not get it to at least 600, you do not pay for the package. You also get a written plan, personal dispute letters, and a process run item by item.",
+        "We do not promise a particular score increase, and results depend on how the bureaus respond. Here is the billing term: you pay nothing upfront. You get the free review and written plan first. Payment is due after the dispute work is complete. If your score starts below 600 and our work does not get it to at least 600, you do not pay for the package. You also get personal dispute letters and a process run item by item.",
     },
     {
       keys: ["cancel", "cancellation", "change my mind", "back out", "refund", "money back"],
       reply:
-        "You can cancel within 3 days of signing your package, before any dispute letters are sent to the bureaus. On the last day of that window we reach out to confirm what you decide. If you cancel, send a written notice with your name and the name of the package you chose. Because you only pay after your disputes are finalized, there are no refunds or money-back guarantees needed beyond that window.",
+        "You can cancel within 3 days of signing your package, before any dispute letters are sent to the bureaus. On the last day of that window we reach out to confirm what you decide. If you cancel, send a written notice with your name and the name of the package you chose. Because payment happens after your disputes are finalized, there are no refunds or money-back guarantees needed beyond that window.",
     },
     {
       keys: ["serve", "area", "location", "where do you", "massachusetts", "remote", "online", "only in"],
@@ -133,17 +133,17 @@ reply:
     {
       keys: ["starter", "credit analysis", "analysis package", "$200", "200 dollar"],
       reply:
-        "The Starter Plan (Credit Analysis Package):\n\n- Full credit report review\n- Written credit improvement plan\n- Personal credit score analysis\n\nWho it's for: you want to understand your report and hold a written plan before any disputing. It is the right starting point when you are not sure what is on your report yet.\n\nIf your report already has negative marks you want cleaned up, the Fresh Start Package is the natural step up.\n\nNo upfront payment. If your score starts below 600 and our work does not get it to at least 600, you do not pay at all.\n\nText the word CREDIT to 617-639-7975 and a consultant texts you right there to see how they can help:",
+        "The Starter Plan (Credit Analysis Package):\n\n- Full credit report review\n- Written credit improvement plan\n- Personal credit score analysis\n\nWho it's for: you want to understand your report and hold a written plan before any disputing. It is the right starting point when you are not sure what is on your report yet.\n\nIf your report already has negative marks you want cleaned up, the Fresh Start Package is the natural step up.\n\nNo upfront payment. The free review and the written plan come first. Payment is due after the dispute work is complete. If your score starts below 600 and our work does not get it to at least 600, you do not pay at all.\n\nText the word CREDIT to 617-639-7975 and a consultant texts you right there to see how they can help:",
     },
     {
       keys: ["fresh start", "dispute package", "$450", "450 dollar", "hard inquiry", "hard inquiries", "inquiry"],
       reply:
-        "Fresh Start Package is the Dispute Package and the most popular choice:\n\n- Everything in the Starter plan\n- Remove up to 10 hard inquiry items\n- Challenge up to 5 negative accounts\n- Dispute letters for negative entries\n- Personalized dispute strategy\n\nWho it's for: your report has real marks on it, like hard inquiries and late payments, and you are ready to act. Most people pick this one because it pairs the analysis with the removal work.\n\nIf marks are spread across the whole report and you want everything managed end to end, the Complete Premium Package is the full program.\n\nNo upfront payment. If your score starts below 600 and our work does not get it to at least 600, you do not pay at all.\n\nText the word CREDIT to 617-639-7975 and a consultant texts you right there to see how they can help:",
+        "Fresh Start Package is the Dispute Package and the most popular choice:\n\n- Everything in the Starter plan\n- Remove up to 10 hard inquiry items\n- Challenge up to 5 negative accounts\n- Dispute letters for negative entries\n- Personalized dispute strategy\n\nWho it's for: your report has real marks on it, like hard inquiries and late payments, and you are ready to act. Most people pick this one because it pairs the analysis with the removal work.\n\nIf marks are spread across the whole report and you want everything managed end to end, the Complete Premium Package is the full program.\n\nNo upfront payment. The free review and the written plan come first. Payment is due after the dispute work is complete. If your score starts below 600 and our work does not get it to at least 600, you do not pay at all.\n\nText the word CREDIT to 617-639-7975 and a consultant texts you right there to see how they can help:",
     },
     {
 keys: ["complete repair", "repair package", "complete premium", "premium package", "$750", "750 dollar", "everything in fresh", "full program"],
       reply:
-        "The Complete Premium Package is the full program:\n\n- Everything in the Fresh Start plan\n- Priority, expedited handling so your disputes move faster\n- Debt validation letters\n- Full ongoing dispute management\n- Financial roadmap toward rebuilding\n\nWho it's for: marks spread across your whole report (late payments, collections, repossessions, closed accounts), a history of setbacks, or you want the process handled end to end plus the path to financing.\n\nNo upfront payment. If your score starts below 600 and our work does not get it to at least 600, you do not pay at all.\n\nText the word CREDIT to 617-639-7975 and a consultant texts you right there to see how they can help:",
+        "The Complete Premium Package is the full program:\n\n- Everything in the Fresh Start plan\n- Priority, expedited handling so your disputes move faster\n- Debt validation letters\n- Full ongoing dispute management\n- Financial roadmap toward rebuilding\n\nWho it's for: marks spread across your whole report (late payments, collections, repossessions, closed accounts), a history of setbacks, or you want the process handled end to end plus the path to financing.\n\nNo upfront payment. The free review and the written plan come first. Payment is due after the dispute work is complete. If your score starts below 600 and our work does not get it to at least 600, you do not pay at all.\n\nText the word CREDIT to 617-639-7975 and a consultant texts you right there to see how they can help:",
     },
   ];
 

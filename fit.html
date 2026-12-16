@@ -241,10 +241,10 @@
 <div class="question-screen" id="q7_commit" data-q="7" data-step="8" data-branch="home,car,fix,business">
 <div class="question-card rv">
 <div class="q-num">Question 8 of 8</div>
-<h2>Can you commit to the process — sending documents, responding to updates, and following the written plan?</h2>
+<h2>Can you commit to the process: sending documents, responding to updates, and following the written plan?</h2>
 <div class="options">
 <label class="option-btn"><input type="radio" name="q7_commit" value="yes"><span class="opt-text">Yes, I'm ready</span></label>
-<label class="option-btn"><input type="radio" name="q7_commit" value="maybe"><span class="opt-text">Maybe — I have questions first</span></label>
+<label class="option-btn"><input type="radio" name="q7_commit" value="maybe"><span class="opt-text">Maybe, I have questions first</span></label>
 </div>
 </div>
 </div>
@@ -337,7 +337,7 @@ const ROUTING = {
       if (needsExtra && !commit) {
         return {
           track: 'business_early',
-          title: 'Business funding track — strengthen personal credit first',
+          title: 'Business funding track: strengthen personal credit first',
           desc: 'For pre-launch or early-stage businesses, lenders look heavily at the owner\'s personal credit. We\'ll clean up your personal report and build positive history, then guide you through LLC, EIN, business bank account, and applying for credit in the business\'s name.',
           primaryCta: 'See the business path',
           primaryHref: 'start-a-business.html',
@@ -370,8 +370,8 @@ const ROUTING = {
     if ((scoreMid || scoreHigh) && itemsMid && concreteGoal && commit) {
       return {
         track: 'doneforyou',
-        title: 'Done-for-you package (pay after results)',
-        desc: 'Your score and number of items fit our Fresh Start or Complete Premium packages. We handle the disputes, letters, follow-up and rebuilding. You pay only after final results.',
+        title: 'Done-for-you package',
+        desc: 'Your score and number of items fit our Fresh Start or Complete Premium packages. We handle the disputes, letters, follow-up and rebuilding. The free review and written plan come first, and payment is due after the dispute work is complete. No guarantees of score changes.',
         primaryCta: 'Book free consult',
         primaryHref: 'sms:+16176397975?&body=CREDIT',
         secondaryCta: 'See packages',
@@ -385,7 +385,7 @@ const ROUTING = {
       return {
         track: 'diy',
         title: 'Start with the free blueprint / DIY Playbook',
-        desc: 'With many negative items, a lower starting score, or if you\'re not ready to commit, the free blueprint walks you through reading your reports, lowering utilization, adding positive history, freezing secondary bureaus, and disputing errors — all on your own.',
+        desc: 'With many negative items, a lower starting score, or if you\'re not ready to commit, the free blueprint walks you through reading your reports, lowering utilization, adding positive history, freezing secondary bureaus, and disputing errors, all on your own.',
         primaryCta: 'Get the free blueprint',
         primaryHref: 'free-blueprint.html',
         secondaryCta: 'Book free consult',
@@ -398,7 +398,7 @@ const ROUTING = {
     return {
       track: 'consult',
       title: 'Free 30-minute consult to pick the right plan',
-      desc: 'Your situation falls in between the common paths. A quick call with Jelinsky will clarify the best next step — whether it\'s a package, the blueprint, or something else.',
+      desc: 'Your situation falls in between the common paths. A quick call with Jelinsky will clarify the best next step: whether it's a package, the blueprint, or something else.',
       primaryCta: 'Book free consult',
       primaryHref: 'sms:+16176397975?&body=CREDIT',
       secondaryCta: 'See packages',
