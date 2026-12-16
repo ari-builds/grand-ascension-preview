@@ -175,8 +175,7 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 
 /* Mobile: full-screen sheet above sticky bar, keyboard-safe */
 @media(max-width:767px){
-  body{padding-bottom:76px; padding-right: 90px}
-  .wrap{padding-right: 36px}
+  body{padding-bottom:76px}
   #gaChatOpen{right:12px;bottom:88px;padding:.6rem .8rem;font-size:.8rem}
   #gaChatOpen span:not(.dot){display:none}
   #gaChatOpen .dot{margin:0}
@@ -185,8 +184,6 @@ footer{padding:40px 0 110px;color:var(--mute);font-size:.88rem}
 }
 @media(max-width:400px){
   #gaChatOpen{right:12px;padding:.5rem .6rem}
-  body{padding-right: 80px}
-  .wrap{padding-right: 28px}
 }
 body.ga-chat-open #gaChatOpen{display:none!important} /* Dec 15: no launcher peeking out while chat is open */
 
