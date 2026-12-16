@@ -34,8 +34,10 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 (function(){var t;addEventListener('scroll',function(){if(innerWidth>768)return;var p=document.querySelector('.gpref');if(!p)return;p.style.opacity='0';clearTimeout(t);t=setTimeout(function(){p.style.opacity=''},600)},{passive:true})})();
 
 /* Global reveal: replays in both directions, never leaves content hidden, respects prefers-reduced-motion.
- * Uses IntersectionObserver with rootMargin for earlier triggers, removes .in class when fully out of viewport (above or below).
- * Scroll fallback ensures elements in viewport always have .in class. */
+ * Enter observer: rootMargin '0px 0px -10% 0px' for early trigger at 90% viewport line.
+ * Exit observer: no rootMargin → fires only when element FULLY leaves viewport (top OR bottom).
+ * Scroll fallback ensures in-viewport elements always have .in; removes .in from fully-out-of-viewport.
+ * Failsafe ONLY if NO observer ever fired (broken IO), NOT after idle timeout. */
 (function(){
   var selectors = '.rv,.map,.gauge,.letter,.case .cs,.steps li,.flip,.city,.review-card';
   var els = [].slice.call(document.querySelectorAll(selectors));
@@ -56,25 +58,28 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     return r.bottom <= 0 || r.top >= window.innerHeight;
   }
 
-  var io = new IntersectionObserver(function(entries) {
+  var observerFired = false;
+
+  // ENTER observer: early trigger at 90% viewport line
+  var enterIO = new IntersectionObserver(function(entries) {
+    observerFired = true;
     entries.forEach(function(entry) {
-      var target = entry.target;
-      if (entry.isIntersecting) {
-        target.classList.add('in');
-      } else if (isFullyOutOfViewport(target)) {
-        target.classList.remove('in');
-      }
+      if (entry.isIntersecting) entry.target.classList.add('in');
     });
-  }, {
-    threshold: 0,
-    rootMargin: '0px 0px -10% 0px'
-  });
+  }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+
+  // EXIT observer: fires ONLY when element fully leaves viewport (top OR bottom)
+  var exitIO = new IntersectionObserver(function(entries) {
+    observerFired = true;
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) entry.target.classList.remove('in');
+    });
+  }, { threshold: 0 });
 
   els.forEach(function(el) {
-    if (isInViewport(el)) {
-      setTimeout(function() { el.classList.add('in'); }, 0);
-    }
-    io.observe(el);
+    if (isInViewport(el)) setTimeout(function(){ el.classList.add('in'); }, 0);
+    enterIO.observe(el);
+    exitIO.observe(el);
   });
 
   // Scroll fallback - runs synchronously on scroll for immediate effect
@@ -82,16 +87,23 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     els.forEach(function(el) {
       if (isInViewport(el) && !el.classList.contains('in')) {
         el.classList.add('in');
+      } else if (isFullyOutOfViewport(el) && el.classList.contains('in')) {
+        el.classList.remove('in');
       }
     });
   }
   window.addEventListener('scroll', scrollFallback, { passive: true });
 
-  // Failsafe: reveal all after 3s
+  // Smart failsafe: ONLY if NO observer ever fired (broken IO), NOT after idle
+  // Working observers fire immediately on observe(), so this never triggers normally
   setTimeout(function(){
-    els.forEach(function(e){ if (!e.classList.contains('in')) e.classList.add('in'); });
-  }, 3000);
+    if (!observerFired) {
+      els.forEach(function(e){ if (!e.classList.contains('in')) e.classList.add('in'); });
+      enterIO.disconnect();
+      exitIO.disconnect();
+    }
+  }, 2500);
 
   // Also handle dynamic content if added later
-  window.GARevealSystem = { io: io, observe: function(el) { if (el) io.observe(el); } };
+  window.GARevealSystem = { enterIO: enterIO, exitIO: exitIO, observe: function(el) { if (el) { enterIO.observe(el); exitIO.observe(el); } } };
 })();
