@@ -32,35 +32,63 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 (function(){var t;addEventListener('scroll',function(){document.body.classList.add('ga-scrolling');clearTimeout(t);t=setTimeout(function(){document.body.classList.remove('ga-scrolling')},500)},{passive:true})})();
 /* Dec 15: Google pill fades while scrolling on phones (no body-class observers, no loops) */
 (function(){var t;addEventListener('scroll',function(){if(innerWidth>768)return;var p=document.querySelector('.gpref');if(!p)return;p.style.opacity='0';clearTimeout(t);t=setTimeout(function(){p.style.opacity=''},600)},{passive:true})})();
-/* Dec 15: global reveal. Plays early, replays when a section re-enters (down and up), never leaves content hidden. */
+
+/* Global reveal: replays in both directions, never leaves content hidden, respects prefers-reduced-motion.
+ * Uses IntersectionObserver with rootMargin for earlier triggers, removes .in class when fully out of viewport (above or below). */
 (function(){
-  var els=[].slice.call(document.querySelectorAll('.rv,.map,.gauge,.letter,.case .cs,.steps li,.flip,.city,.review-card'));
+  var selectors = '.rv,.map,.gauge,.letter,.case .cs,.steps li,.flip,.city,.review-card';
+  var els = [].slice.call(document.querySelectorAll(selectors));
   if(!els.length)return;
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+
+  var prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prefersReducedMotion){
     els.forEach(function(e){e.classList.add('in')});return;
   }
-  var isFullyOut=function(el){
-    var r=el.getBoundingClientRect();
-    return r.bottom<=0||r.top>=window.innerHeight;
-  };
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      var target=e.target;
-      if(e.isIntersecting){
+
+  // Check if browser supports CSS scroll-driven animations (animation-timeline: view())
+  var supportsScrollTimeline = CSS.supports('animation-timeline', 'view()') ||
+                               CSS.supports('animation-timeline', 'view(axis=block)');
+
+  // For browsers with scroll-timeline support, we can use CSS animations
+  // But we still use JS for fallback and for iOS Safari
+  // The CSS handles the animation, JS handles class toggling for replay
+
+  function isInViewport(el) {
+    var r = el.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0 && r.left < window.innerWidth && r.right > 0;
+  }
+
+  function isFullyOutOfViewport(el) {
+    var r = el.getBoundingClientRect();
+    return r.bottom <= 0 || r.top >= window.innerHeight;
+  }
+
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      var target = entry.target;
+      if (entry.isIntersecting) {
         target.classList.add('in');
-      }else if(isFullyOut(target)){
+      } else if (isFullyOutOfViewport(target)) {
         target.classList.remove('in');
       }
     });
-  },{threshold:0.02,rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(e){io.observe(e)});
-  // Immediate check for elements already in view
-  setTimeout(function(){
-    els.forEach(function(e){
-      var r=e.getBoundingClientRect();
-      if(r.top<innerHeight&&r.bottom>0)e.classList.add('in');
-    });
-  },0);
+  }, {
+    threshold: 0,
+    rootMargin: '0px 0px -10% 0px'
+  });
+
+  els.forEach(function(el) {
+    if (isInViewport(el)) {
+      setTimeout(function() { el.classList.add('in'); }, 0);
+    }
+    io.observe(el);
+  });
+
   // Failsafe: reveal all after 3s
-  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},3000);
+  setTimeout(function(){
+    els.forEach(function(e){ if (!e.classList.contains('in')) e.classList.add('in'); });
+  }, 3000);
+
+  // Also handle dynamic content if added later
+  window.GARevealSystem = { io: io, observe: function(el) { if (el) io.observe(el); } };
 })();
