@@ -77,8 +77,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     io.observe(el);
   });
 
-  // Scroll fallback - throttled
-  var scrollFallbackTimer = null;
+  // Scroll fallback - runs synchronously on scroll for immediate effect
   function scrollFallback() {
     els.forEach(function(el) {
       if (isInViewport(el) && !el.classList.contains('in')) {
@@ -86,13 +85,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
       }
     });
   }
-  window.addEventListener('scroll', function() {
-    if (scrollFallbackTimer) return;
-    scrollFallbackTimer = requestAnimationFrame(function() {
-      scrollFallback();
-      scrollFallbackTimer = null;
-    });
-  }, { passive: true });
+  window.addEventListener('scroll', scrollFallback, { passive: true });
 
   // Failsafe: reveal all after 3s
   setTimeout(function(){
