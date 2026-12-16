@@ -33,8 +33,32 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 /* Dec 15: Google pill fades while scrolling on phones (no body-class observers, no loops) */
 (function(){var t;addEventListener('scroll',function(){if(innerWidth>768)return;var p=document.querySelector('.gpref');if(!p)return;p.style.opacity='0';clearTimeout(t);t=setTimeout(function(){p.style.opacity=''},600)},{passive:true})})();
 /* Dec 15: global reveal. Plays early, replays when a section re-enters (down and up), never leaves content hidden. */
-(function(){var els=[].slice.call(document.querySelectorAll('.rv'));if(!els.length)return;
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');else if(e.boundingClientRect.top>innerHeight||e.boundingClientRect.bottom<0)e.target.classList.remove('in');});},{threshold:0.01,rootMargin:'0px 0px -5% 0px'});
-els.forEach(function(e){io.observe(e)});
-setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')})},1200);})();
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!els.length)return;
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.classList.add('in')});
+    return;
+  }
+  // Use actual viewport (no rootMargin) for accurate re-entry detection in both directions
+  function isFullyOutOfViewport(el){
+    var r=el.getBoundingClientRect();
+    return r.bottom<=0 || r.top>=innerHeight;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting)e.target.classList.add('in');
+      else if(isFullyOutOfViewport(e.target))e.target.classList.remove('in');
+    });
+  },{threshold:0.01,rootMargin:'0px'});
+  els.forEach(function(e){io.observe(e)});
+  // Initial reveal for elements already in view
+  setTimeout(function(){
+    els.forEach(function(e){
+      var r=e.getBoundingClientRect();
+      if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')
+    })
+  },1200);
+  // Failsafe: reveal all after 3s
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},3000);
+})();
