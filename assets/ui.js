@@ -34,7 +34,8 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 (function(){var t;addEventListener('scroll',function(){if(innerWidth>768)return;var p=document.querySelector('.gpref');if(!p)return;p.style.opacity='0';clearTimeout(t);t=setTimeout(function(){p.style.opacity=''},600)},{passive:true})})();
 
 /* Global reveal: replays in both directions, never leaves content hidden, respects prefers-reduced-motion.
- * Uses IntersectionObserver with rootMargin for earlier triggers, removes .in class when fully out of viewport (above or below). */
+ * Uses IntersectionObserver with rootMargin for earlier triggers, removes .in class when fully out of viewport (above or below).
+ * Scroll fallback ensures elements in viewport always have .in class. */
 (function(){
   var selectors = '.rv,.map,.gauge,.letter,.case .cs,.steps li,.flip,.city,.review-card';
   var els = [].slice.call(document.querySelectorAll(selectors));
@@ -44,14 +45,6 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
   if(prefersReducedMotion){
     els.forEach(function(e){e.classList.add('in')});return;
   }
-
-  // Check if browser supports CSS scroll-driven animations (animation-timeline: view())
-  var supportsScrollTimeline = CSS.supports('animation-timeline', 'view()') ||
-                               CSS.supports('animation-timeline', 'view(axis=block)');
-
-  // For browsers with scroll-timeline support, we can use CSS animations
-  // But we still use JS for fallback and for iOS Safari
-  // The CSS handles the animation, JS handles class toggling for replay
 
   function isInViewport(el) {
     var r = el.getBoundingClientRect();
@@ -83,6 +76,23 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
     }
     io.observe(el);
   });
+
+  // Scroll fallback - throttled
+  var scrollFallbackTimer = null;
+  function scrollFallback() {
+    els.forEach(function(el) {
+      if (isInViewport(el) && !el.classList.contains('in')) {
+        el.classList.add('in');
+      }
+    });
+  }
+  window.addEventListener('scroll', function() {
+    if (scrollFallbackTimer) return;
+    scrollFallbackTimer = requestAnimationFrame(function() {
+      scrollFallback();
+      scrollFallbackTimer = null;
+    });
+  }, { passive: true });
 
   // Failsafe: reveal all after 3s
   setTimeout(function(){
