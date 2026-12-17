@@ -18,11 +18,32 @@ const open=o=>{w.classList.toggle('open',o);if(o)setTimeout(()=>inp.focus(),200)
 w.querySelector('.cw-btn').onclick=()=>open(true);w.querySelector('.cw-x').onclick=()=>open(false);
 async function send(t){t=t.trim();if(!t)return;w.querySelector('.cw-chips').style.display='none';add('user',t);hist.push({role:'user',content:t});inp.value='';
   const ty=add('assistant typing','');ty.innerHTML='<i></i><i></i><i></i>';
-  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site,messages:hist})});const j=await r.json();ty.remove();const msg=j.reply||'Sorry, try the contact page.';add('assistant',msg);hist.push({role:'assistant',content:msg})}
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site,messages:hist,facts:FACTS})});const j=await r.json();ty.remove();const msg=j.reply||'Sorry, try the contact page.';add('assistant',msg);hist.push({role:'assistant',content:msg})}
   catch(e){ty.remove();add('assistant',"I can't connect right now. Please use the contact page.")}
   sessionStorage.setItem('cw-'+site,JSON.stringify(hist.slice(-20)))}
 w.querySelector('form').onsubmit=e=>{e.preventDefault();send(inp.value)};w.querySelectorAll('.cw-chips button').forEach(c=>c.onclick=()=>send(c.textContent));
 })();
+
+/* Grand Ascension fact list for the chat assistant (updated Dec 17, 2026).
+ * Facts only, no scripted lines. The assistant answers from these. */
+const FACTS=[
+"Grand Ascension is a credit repair / credit consulting company in Massachusetts, run by Jelinsky Alteus.",
+"Everything is 100% online, anywhere in Massachusetts. No office visit.",
+"First step is always a free 30-minute credit report review with Jelinsky, then a written dispute plan.",
+"Payment happens only after the dispute work is complete. Federal law (CROA) and Massachusetts law (M.G.L. c. 93, section 68B) require this order. No one can legally charge up front for credit repair in Massachusetts.",
+"Personal funding: Grand Ascension now helps individuals get ready for personal funding only. That means personal loans, credit cards, auto loans, and mortgage readiness after the credit work is done. There is a Personal funding page on the site.",
+"Business funding is NOT offered yet. Jelinsky has decided not to offer business funding for now. If someone asks about business funding, say it is not offered yet and that the focus right now is personal funding for individuals.",
+"No percentages, prices, or approval promises for funding. Jelinsky has not set terms, and funding is never guaranteed. Approval always depends on the person's credit and the lender.",
+"An individual funding guide (best credit cards and credit unions for personal funding) is being built and is coming soon. No date announced.",
+"Paid DIY guides have been removed. There is no $37 Dispute Vault, no $97 Score-Boost & Rebuild Blueprint, no $147 Complete DIY Playbook, and no bundles. Nothing is for sale as a paid guide.",
+"The DIY page offers the FREE Credit Rebuild Blueprint only, plus affiliate tool links with a referral disclosure. A free Credit Score Improvement Checklist is coming soon.",
+"The case study result (TransUnion 467 to 724, Experian 493 to 723, Equifax 497 to 738) took 60 days. Every credit file is different, and most people should plan for about 90 days. Results are not guaranteed.",
+"Three done-for-you packages: Credit Analysis (starter), Fresh Start (most popular, up to 10 hard inquiries and 5 negative accounts), Complete Premium (everything plus debt validation and priority handling). Exact pricing is confirmed by Jelinsky on the free call, before any work starts.",
+"Phone and text: 617-639-7975. Text the word CREDIT to start. Email: grandascensionllc@gmail.com.",
+"Services all of Massachusetts: Boston, Worcester, Springfield, Quincy, Brockton, Cambridge, Lowell, and every other city and town.",
+"No guarantees of score changes. Individual results vary. No one can legally remove accurate, verified information."
+];
+
 /* smooth inertia scroll, same settings Azends uses (Lenis lerp .1) */
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer:coarse)').matches)return;const s=document.createElement('script');s.src='https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';s.onload=()=>{const l=new Lenis({lerp:.1});const raf=t=>{l.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);window.__lenis=l};document.head.appendChild(s)})();
 
