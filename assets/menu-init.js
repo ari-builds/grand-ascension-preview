@@ -13,12 +13,12 @@ document.addEventListener('DOMContentLoaded', function () {
     'free-blueprint.html': 'free-blueprint',
     'contact.html': 'contact',
     'services.html': 'services',
-    'start-a-business.html': 'start-a-business',
+    'personal-funding.html': 'personal-funding',
     'areas.html': 'areas',
     'blog.html': 'blog',
     'faq.html': 'faq',
-    'partners.html': 'partners',
     'about.html': 'about',
+    'diy.html': 'diy',
     'work.html': 'work',
     'disclosures.html': 'disclosures',
     'privacy.html': 'privacy',
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
         label: 'SERVICES',
         links: [
           { href: 'services.html', text: 'Packages' },
-          { href: 'start-a-business.html', text: 'Start a business' },
+          { href: 'personal-funding.html', text: 'Personal funding' },
           { href: 'areas.html', text: 'Areas we serve' }
         ]
       },
@@ -62,8 +62,8 @@ document.addEventListener('DOMContentLoaded', function () {
         links: [
           { href: 'blog.html', text: 'Blog' },
           { href: 'faq.html', text: 'FAQ' },
-          { href: 'partners.html', text: 'Partners' },
-          { href: 'about.html', text: 'About Jelinsky' }
+          { href: 'about.html', text: 'About Jelinsky' },
+          { href: 'diy.html', text: 'DIY Tools' }
         ]
       }
     ],
