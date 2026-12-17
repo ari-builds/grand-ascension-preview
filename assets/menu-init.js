@@ -13,19 +13,20 @@ document.addEventListener('DOMContentLoaded', function () {
     'free-blueprint.html': 'free-blueprint',
     'contact.html': 'contact',
     'services.html': 'services',
-    'personal-funding.html': 'personal-funding',
+    'start-a-business.html': 'start-a-business',
     'areas.html': 'areas',
     'blog.html': 'blog',
     'faq.html': 'faq',
+    'partners.html': 'partners',
     'about.html': 'about',
-    'diy.html': 'diy',
     'work.html': 'work',
     'disclosures.html': 'disclosures',
     'privacy.html': 'privacy',
     'terms.html': 'terms',
     'credit-repair-boston-ma.html': 'boston',
     'credit-repair-brockton-ma.html': 'brockton',
-    'credit-repair-quincy-ma.html': 'quincy'
+    'credit-repair-quincy-ma.html': 'quincy',
+    'diy.html': 'diy'
   };
   var currentPage = pageMap[path] || 'home';
 
@@ -53,7 +54,8 @@ document.addEventListener('DOMContentLoaded', function () {
         label: 'SERVICES',
         links: [
           { href: 'services.html', text: 'Packages' },
-          { href: 'personal-funding.html', text: 'Personal funding' },
+          { href: 'diy.html', text: 'DIY Products' },
+          { href: 'start-a-business.html', text: 'Start a business' },
           { href: 'areas.html', text: 'Areas we serve' }
         ]
       },
@@ -62,8 +64,8 @@ document.addEventListener('DOMContentLoaded', function () {
         links: [
           { href: 'blog.html', text: 'Blog' },
           { href: 'faq.html', text: 'FAQ' },
-          { href: 'about.html', text: 'About Jelinsky' },
-          { href: 'diy.html', text: 'DIY Tools' }
+          { href: 'partners.html', text: 'Partners' },
+          { href: 'about.html', text: 'About Jelinsky' }
         ]
       }
     ],
