@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 90-Day Credit Plan | Grand Ascension</title><meta name="description" content="Free 90-day credit plan: a short interview, your credit areas, and a 12-week plan with weekly actions and low-energy alternatives. Answers stay on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=1220a"><link rel="stylesheet" href="assets/extra.css?v=1220a">
+<link rel="stylesheet" href="assets/ui.css?v=1220a">
+<style>
+/* phone-first */
+.cp{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px 20px;max-width:760px;margin:0 auto}
+.cp-step{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cp-step .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:.9rem;flex-shrink:0}
+.cp-step h2{font-size:1.35rem}
+.cp-intro{text-align:center}
+.cp-intro .ic{margin:0 auto 10px;color:var(--gold2)}
+.cp-intro p{color:var(--mute);max-width:52ch;margin:0 auto 18px}
+.cp-priv{display:flex;gap:9px;align-items:flex-start;text-align:left;background:var(--bg2);border-radius:14px;padding:13px 15px;font-size:.86rem;color:var(--mute);margin:18px 0}
+.cp-priv .ic{flex-shrink:0;color:var(--gold2);margin-top:1px}
+.ic{width:20px;height:20px;flex-shrink:0}
+.q{margin-bottom:22px}
+.q .ql{display:flex;gap:9px;align-items:center;font-weight:600;margin-bottom:10px}
+.q .ql .ic{color:var(--gold2)}
+.qopts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:.55em 1.05em;cursor:pointer;font:inherit;font-size:.93rem;min-height:44px;display:inline-flex;align-items:center;transition:all .15s}
+.opt:hover{border-color:var(--mute)}
+.opt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.qhint,.genhint{font-size:.84rem;color:var(--red);margin-top:6px;display:none}
+.cp-gen{margin-top:8px;width:100%}
+.cp-gen[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+/* plan */
+.cp-planhead{background:var(--bg2);border-radius:18px;padding:20px;margin-bottom:20px}
+.cp-planhead h3{font-family:"Playfair Display",serif;margin-bottom:6px}
+.cp-planhead .sub{color:var(--mute);font-size:.92rem;margin-bottom:14px}
+.pbar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--gold);border-radius:999px;width:0;transition:width .3s}
+.pnum{font-size:.85rem;color:var(--mute);margin-top:8px}
+.cp-notes{margin:0 0 18px;padding:0;list-style:none}
+.cp-notes li{display:flex;gap:9px;font-size:.9rem;color:var(--mute);padding:7px 0;border-bottom:1px dashed var(--line)}
+.cp-notes .ic{color:var(--gold2);margin-top:2px}
+.wk{border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;position:relative}
+.wk.cur{border:2px solid var(--gold)}
+.wkhead{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.wknum{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);background:var(--bg2);border-radius:999px;padding:.35em .8em}
+.wkfocus{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.wkdone{margin-left:auto;font-size:.78rem;color:var(--mute);display:flex;align-items:center;gap:5px}
+.wkdone .ic{width:15px;height:15px;color:var(--green)}
+.wk h3{font-size:1.15rem;margin-bottom:6px}
+.wk .why{color:var(--mute);font-size:.94rem;margin-bottom:14px}
+.wk .why a{color:var(--gold2)}
+.acts{list-style:none;display:grid;gap:2px}
+.act{display:flex;gap:11px;align-items:flex-start;padding:9px 6px;border-radius:10px;cursor:pointer}
+.act:hover{background:var(--bg)}
+.act input{position:absolute;opacity:0;pointer-events:none}
+.act .box{width:22px;height:22px;border:1.5px solid var(--line);border-radius:7px;flex-shrink:0;margin-top:1px;display:grid;place-items:center;color:#fff;transition:all .15s}
+.act .box .ic{width:14px;height:14px;opacity:0;transition:opacity .15s}
+.act input:checked ~ .box{background:var(--green);border-color:var(--green)}
+.act input:checked ~ .box .ic{opacity:1}
+.act input:checked ~ .txt{color:var(--mute);text-decoration:line-through}
+.act .txt{font-size:.95rem;line-height:1.5}
+.act input:focus-visible ~ .box{outline:2px solid var(--gold);outline-offset:2px}
+.low{display:flex;gap:9px;align-items:flex-start;background:var(--bg2);border-radius:12px;padding:11px 13px;font-size:.87rem;color:var(--mute);margin-top:13px}
+.low .ic{color:var(--gold2);margin-top:1px}
+.low b{color:var(--ink)}
+.cp-tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.cp-rights{background:var(--bg2);border-radius:18px;padding:22px;margin-top:30px}
+.cp-rights h3{display:flex;align-items:center;gap:9px;font-size:1.1rem;margin-bottom:10px}
+.cp-rights h3 .ic{color:var(--gold2)}
+.cp-rights ul{list-style:none;display:grid;gap:8px}
+.cp-rights li{display:flex;gap:9px;font-size:.88rem;color:var(--mute)}
+.cp-rights .ic{color:var(--green);width:16px;height:16px;margin-top:3px}
+.cp-book{background:var(--ink);color:#efe8da;border-radius:22px;padding:32px 24px;text-align:center;margin-top:26px}
+.cp-book h3{font-size:1.5rem;margin-bottom:10px}
+.cp-book p{color:#b9af9c;font-size:.95rem;max-width:52ch;margin:0 auto 20px}
+.cp-book .ctas{display:flex;flex-direction:column;gap:10px;max-width:340px;margin:0 auto}
+.cp-book .ctas .btn{width:100%}
+.cp-book .fine{font-size:.78rem;color:#8f8571;margin-top:16px}
+.cp-faq{max-width:760px;margin:44px auto 0}
+.cp-faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.cp-faq summary{font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:16px;list-style:none}
+.cp-faq summary::-webkit-details-marker{display:none}
+.cp-faq summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1}
+.cp-faq details[open] summary::after{content:"–"}
+.cp-faq details p{color:var(--mute);margin-top:10px;font-size:.95rem}
+.cp-foot-note{font-size:.8rem;color:var(--mute);text-align:center;margin-top:26px}
+@media(min-width:640px){
+  .cp{padding:40px}
+  .cp-book .ctas{flex-direction:row;justify-content:center;max-width:none}
+  .cp-book .ctas .btn{width:auto}
+}
+@media(max-width:400px){
+  .cp{padding:20px 14px;border-radius:20px}
+}
+</style>
+</head><body data-site="grandascension">
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html"><i>GA</i><span>Grand Ascension<small>Credit Consultant Solutions</small></span></a>
+<div class="nl"><a href="how-it-works.html">How it works</a><a href="services.html">Packages</a><a href="personal-funding.html">Personal funding</a><a href="business-funding.html">Business funding</a><a href="about.html">About</a><a href="areas.html">Areas</a><a href="blog.html">Blog</a><a href="partners.html">Partners</a><a href="faq.html">FAQ</a><a href="fit.html">Which option fits me?</a><a href="contact.html">Contact</a></div>
+<a class="btn btn-dark" href="sms:+16176397975?&body=CREDIT" style="padding:.6em 1.1em;font-size:.9rem">Text CREDIT</a>
+</nav></div></header>
+
+<section class="phero"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Free 90-Day Credit Plan</div>
+<div class="eyebrow">Free tool, no sign up</div><h1>Free 90-Day Credit Plan</h1>
+<p>Answer a short interview, mark the credit areas that need work, and get a 12-week plan with weekly actions and low-energy alternatives for each week. Nothing to buy, nothing to install, and your answers never leave your device.</p></div></section>
+
+<section style="padding-top:10px;padding-bottom:40px"><div class="wrap">
+<div class="cp" id="cpApp">
+
+<div id="cpForm">
+  <div class="cp-intro">
+    <svg class="ic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17A11 11 0 0 1 18 17"/><circle cx="12" cy="14" r="1.5" fill="currentColor" stroke="none"/></svg>
+    <h2>Build your plan in about two minutes</h2>
+    <p>Five quick questions and eight credit areas. The plan adapts to what you pick, and every week comes with a low-energy version for the days when time is short.</p>
+  </div>
+  <div class="cp-priv">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="20" rx="1"/><rect x="6" y="6" width="12" height="16" rx="0.5"/><circle cx="12" cy="22" r="1" fill="currentColor" stroke="none"/></svg>
+    <span>Everything you enter stays in this browser on your device. Nothing is sent to us, no account needed. Clear it any time with Start over.</span>
+  </div>
+
+  <div class="cp-step"><span class="n">1</span><h2>The interview</h2></div>
+  <div id="qwrap"></div>
+
+  <div class="cp-step" style="margin-top:26px"><span class="n">2</span><h2>Your credit areas</h2></div>
+  <p style="color:var(--mute);font-size:.94rem;margin-bottom:12px">Like a wheel of life, but for credit. Tap every area that needs work. The ones you leave unmarked stay as maintenance weeks.</p>
+  <div class="qopts" id="areawrap"></div>
+  <p class="genhint" id="genHint">Answer all five questions above to build the plan.</p>
+  <button class="btn btn-gold cp-gen" id="genBtn" type="button" disabled>Build my 12-week plan</button>
+</div>
+
+<div id="cpPlan" style="display:none">
+  <div class="cp-planhead">
+    <h3>Your 12-week plan</h3>
+    <div class="sub" id="planSub"></div>
+    <div class="pbar" role="img" aria-label="Plan progress"><span id="pbarFill"></span></div>
+    <div class="pnum" id="pnum"></div>
+  </div>
+  <ul class="cp-notes" id="planNotes"></ul>
+  <div id="planWeeks"></div>
+  <div class="cp-tools">
+    <button class="btn btn-line" id="editBtn" type="button">Edit my answers</button>
+    <button class="btn btn-line" id="resetBtn" type="button">Start over</button>
+  </div>
+
+  <div class="cp-rights">
+    <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c4 0 7 4 7 8v7l-7 6-7-6v-7c0-4 3-8 7-8Z"/><path d="M8 14l3 3 7-7"/></svg>Your rights, plainly</h3>
+    <ul>
+      <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 12.5l3 3 6-6"/></svg>You can dispute inaccurate information with the credit bureaus yourself, in writing, free of charge. You never need a company to do it.</li>
+      <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 12.5l3 3 6-6"/></svg>By federal law, a credit repair organization may not charge you before its services are fully performed. Massachusetts law adds its own protections.</li>
+      <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 12.5l3 3 6-6"/></svg>This plan is credit education. It is not legal advice, and accurate information generally stays on a report. Individual results vary.</li>
+      <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 12.5l3 3 6-6"/></svg>This tool is free. There is nothing to buy in it, and no account, subscription, or card is required.</li>
+    </ul>
+  </div>
+
+  <div class="cp-book">
+    <h3>Want a second pair of eyes?</h3>
+    <p>Book a free 30-minute consultation with Jelinsky. He goes through your report line by line and tells you what can be challenged and what cannot. First 30 minutes are free, and there is no obligation.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="sms:+16176397975?&body=CREDIT">Text CREDIT to book</a>
+      <a class="btn btn-line" style="border-color:#b9af9c;color:#efe8da" href="https://calendly.com/grandascensionllc/30min" target="_blank" rel="noopener">Pick a time on Calendly</a>
+      <a class="btn btn-line" style="border-color:#b9af9c;color:#efe8da" href="tel:+16176397975">Call (617) 639-7975</a>
+    </div>
+    <p class="fine">Jelinsky replies himself. No cost, no obligation, and no pressure.</p>
+  </div>
+</div>
+
+</div>
+
+<div class="cp-faq">
+  <div class="cp-step"><span class="n">?</span><h2>Common questions</h2></div>
+  <details><summary>Does this plan cost anything?</summary><p>No. The interview, the plan, and the progress tracking are free. There are no paid products in this tool, and the consultation at the end is free too. If you ever hire us for full service, federal and Massachusetts law require that you are not charged before the work is done.</p></details>
+  <details><summary>Where do my answers go?</summary><p>Nowhere. They are saved in your own browser storage on your own device so your plan survives a page refresh. We never see them. Start over removes them for good.</p></details>
+  <details><summary>Can I really dispute items myself?</summary><p>Yes. Under the Credit Repair Organizations Act, a credit repair organization is required to tell you that you may dispute inaccurate information yourself, directly with the bureaus, at no charge. Bureaus usually respond to a dispute within 30 to 45 days. Many people do it alone, and this plan gives you that structure.</p></details>
+  <details><summary>Will my score go up if I follow the plan?</summary><p>There are no guarantees in credit repair, and anyone promising one is not being straight with you. What the plan can do is build on-time payment months, bring balances down, and get wrong items disputed. When entries are corrected and updated, scores can improve. How much, and how fast, depends on your report.</p></details>
+  <details><summary>What if I fall behind on the weeks?</summary><p>Every week has a low-energy version for exactly that. Do the small version, keep moving, and pick the full list back up when you have the energy. Twelve weeks is a structure, not a deadline.</p></details>
+</div>
+
+<p class="cp-foot-note">Free tool by Grand Ascension. Credit education only, not legal advice. No score promises, no removal guarantees, individual results vary. Serving anywhere and everywhere in Massachusetts, 100% online.</p>
+
+</div></section>
+
+<footer><div class="wrap"><span class="foot-mass">Serving anywhere and everywhere in Massachusetts, 100% online.</span>Grand Ascension · Better Credit. Brighter Future. · <a href="mailto:grandascensionllc@gmail.com">grandascensionllc@gmail.com</a> · <a href="tel:+16176397975">(617) 639-7975</a><br>
+<span class="footer-nav"><a href="index.html">Home</a><a href="how-it-works.html">How it works</a><a href="services.html">Packages</a><a href="diy.html">DIY Products</a><a href="personal-funding.html">Personal funding</a><a href="business-funding.html">Business funding</a><a href="about.html">About</a><a href="areas.html">Areas</a><a href="blog.html">Blog</a><a href="partners.html">Partners</a><a href="faq.html">FAQ</a><a href="fit.html">Which option fits me?</a><a href="contact.html">Contact</a></span><br>
+<div class="sticky"><a class="btn btn-gold" href="sms:+16176397975?&body=CREDIT">Text CREDIT</a><a class="btn btn-dark" href="tel:+16176397975">Call</a></div>
+<script>
+/* ---- icons (from the Grand Ascension icon kit) ---- */
+function ic(name, cls){
+  const P = {
+    "credit-score":'<path d="M6 17A11 11 0 0 1 18 17"/><circle cx="12" cy="14" r="1.5" fill="currentColor" stroke="none"/>',
+    "credit-report":'<rect x="3" y="4" width="18" height="14" rx="1"/><line x1="6" y1="8" x2="12" y2="8"/><line x1="8" y1="10" x2="12" y2="10"/><line x1="6" y1="12" x2="14" y2="12"/><line x1="14" y1="14" x2="18" y2="14"/>',
+    "calendar-month":'<rect x="3" y="3" width="18" height="18" rx="1"/><rect x="6" y="3" width="12" height="3"/><line x1="6" y1="9" x2="18" y2="9"/><line x1="6" y1="13" x2="14" y2="13"/><line x1="6" y1="17" x2="12" y2="17"/><path d="M10 8v6M14 8v6M10 14h4"/>',
+    "check-badge":'<circle cx="12" cy="12" r="9"/><path d="M7 12.5l3 3 6-6"/>',
+    "smartphone":'<rect x="4" y="4" width="16" height="20" rx="1"/><rect x="6" y="6" width="12" height="16" rx="0.5"/><circle cx="12" cy="22" r="1" fill="currentColor" stroke="none"/>',
+    "chart-line":'<path d="M4 20l3-4 3 4 3-6 3 4"/>',
+    "alert":'<path d="M12 4l6 14-12 0Z"/><line x1="12" y1="12" x2="12" y2="14"/><circle cx="12" cy="18" r="1" fill="currentColor" stroke="none"/>',
+    "lightbulb":'<rect x="9" y="2" width="6" height="6" rx="1"/><rect x="8" y="8" width="8" height="8" rx="2"/><line x1="10" y1="16" x2="14" y2="16"/><circle cx="12" cy="4" r="0.8" fill="currentColor" stroke="none"/>',
+    "shield-check":'<path d="M12 2c4 0 7 4 7 8v7l-7 6-7-6v-7c0-4 3-8 7-8Z"/><path d="M8 14l3 3 7-7"/>',
+    "document":'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M21 4h-4v4"/><line x1="5" y1="8" x2="17" y2="8"/><line x1="5" y1="12" x2="15" y2="12"/><line x1="5" y1="16" x2="11" y2="16"/>',
+    "clock":'<circle cx="12" cy="12" r="9"/><path d="M12 12l0-5M12 12l3-2"/><circle cx="12" cy="12" r="0.5" fill="currentColor" stroke="none"/>',
+    "search":'<circle cx="10" cy="10" r="6"/><path d="M13 13l3 3"/>',
+    "task-done":'<circle cx="12" cy="12" r="10"/><path d="M8 13l3 3 6-6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>',
+    "wallet":'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v4"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="15" x2="13" y2="15"/>',
+    "checklist":'<rect x="3" y="4" width="18" height="16" rx="1"/><line x1="6" y1="8" x2="10" y2="10"/><line x1="10" y1="10" x2="14" y2="8"/><line x1="6" y1="12" x2="10" y2="14"/><line x1="10" y1="14" x2="14" y2="12"/><line x1="6" y1="16" x2="10" y2="18"/><line x1="10" y1="18" x2="14" y2="16"/>',
+    "info":'<circle cx="12" cy="12" r="6"/><path d="M12 8l0 4"/><circle cx="12" cy="14" r="1" fill="currentColor" stroke="none"/>',
+    "verified":'<rect x="2" y="2" width="20" height="20" rx="4"/><path d="M7 13l3 3 7-7"/>',
+    "credit-card":'<rect x="3" y="4" width="18" height="14" rx="2"/><rect x="5" y="6" width="3" height="3" rx="0.5"/><line x1="7" y1="11" x2="17" y2="11"/><line x1="7" y1="14" x2="15" y2="14"/>',
+    "coin":'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><line x1="7" y1="12" x2="17" y2="12"/>',
+    "edit":'<path d="M3 20l14-14"/><path d="M17 3l2 2-2 2-2 2Z"/>',
+    "user":'<circle cx="10" cy="8" r="4"/><path d="M6 14c0 3 4 5 8 5s8-2 8-5"/>',
+    "eye-off":'<circle cx="12" cy="12" r="8"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="12" cy="12" r="1"/><path d="M4 4l16 16"/>'
+  };
+  return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[name]+'</svg>';
+}
+
+/* ---- state ---- */
+const KEY='ga_credit_plan_v1';
+let S={sig:null,q:{},areas:{},done:{},start:null};
+function load(){try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);S=Object.assign(S,d);}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---- interview ---- */
+const QS=[
+ {id:'goal',icon:'user',label:'What are you working toward?',opts:[
+   ['home','Buying a home'],['car','Financing a car'],['rates','Better rates, less stress'],
+   ['clean','Cleaning up old damage'],['biz','Getting ready for business funding']]},
+ {id:'when',icon:'calendar-month',label:'When do you need it?',opts:[
+   ['90','In the next 90 days'],['six','In 3 to 6 months'],['year','Within a year'],['none','No deadline, just progress']]},
+ {id:'main',icon:'alert',label:'What is the biggest problem right now?',opts:[
+   ['late','Missed or late payments'],['coll','Collections or charge-offs'],['bal','High card balances'],
+   ['err','Errors on my report'],['none','No active credit accounts'],['unsure','Not sure yet, that is why I am here']]},
+ {id:'active',icon:'wallet',label:'Do you have accounts you pay on right now?',opts:[
+   ['yes','Yes, cards or loans I keep current'],['some','A few, but I fall behind sometimes'],['no','Nothing active at the moment']]},
+ {id:'energy',icon:'clock',label:'Time you can give this each week?',opts:[
+   ['low','Under 30 minutes'],['mid','About an hour'],['high','A few hours']]}
+];
+const AREAS=[
+ {id:'pay',icon:'check-badge',label:'Payment history'},
+ {id:'util',icon:'chart-line',label:'Card balances'},
+ {id:'errors',icon:'alert',label:'Report errors'},
+ {id:'coll',icon:'search',label:'Collections'},
+ {id:'new',icon:'document',label:'New credit activity'},
+ {id:'mix',icon:'credit-card',label:'Credit mix'},
+ {id:'age',icon:'clock',label:'Age of accounts'},
+ {id:'rec',icon:'shield-check',label:'Public records'}
+];
+
+function renderForm(){
+  document.getElementById('qwrap').innerHTML = QS.map(function(q){
+    return '<div class="q"><div class="ql">'+ic(q.icon)+'<span>'+q.label+'</span></div><div class="qopts">'+
+      q.opts.map(function(o){return '<button type="button" class="opt'+(S.q[q.id]===o[0]?' on':'')+'" data-q="'+q.id+'" data-v="'+o[0]+'" aria-pressed="'+(S.q[q.id]===o[0])+'">'+o[1]+'</button>';}).join('')+
+      '</div></div>';
+  }).join('');
+  document.getElementById('areawrap').innerHTML = AREAS.map(function(a){
+    const on=!!S.areas[a.id];
+    return '<button type="button" class="opt'+(on?' on':'')+'" data-area="'+a.id+'" aria-pressed="'+on+'">'+ic(a.icon)+a.label+(on?' needs work':'')+'</button>';
+  }).join('');
+  refreshGen();
+}
+function refreshGen(){
+  const ok=QS.every(function(q){return S.q[q.id];});
+  const b=document.getElementById('genBtn');
+  b.disabled=!ok;
+  document.getElementById('genHint').style.display=ok?'none':'block';
+}
+
+/* ---- plan content ---- */
+const MODS={
+ reports:{focus:'Foundation',icon:'credit-report',t:'Pull all three credit reports',
+  why:'Everything starts here. You cannot fix what you have not seen, and the reports are free at <a href="https://www.annualcreditreport.com" target="_blank" rel="noopener">annualcreditreport.com</a>, the central site the three bureaus run.',
+  acts:['Get your reports from annualcreditreport.com and save each one as a PDF.',
+   'Read each report line by line. Mark wrong names, addresses, balances, dates, and anything you do not recognize.',
+   'Write a one line list of every item that looks wrong or outdated.',
+   'Keep the PDFs where you can find them. You will compare against them later.'],
+  low:'Just pull the reports and save them. Reading them can wait a day or two.'},
+ secured:{focus:'Building',icon:'coin',t:'Open one account that reports',
+  why:'Positive history needs something that reports every month. One account, managed well, is enough to start.',
+  acts:['Research one secured card or credit builder loan that reports to all three bureaus.',
+   'If it fits, open it with a deposit you can afford to leave alone.',
+   'Set autopay for the full statement amount.',
+   'Use it lightly each month and pay in full.'],
+  low:'Just research one option today. Do not apply yet.'},
+ area_pay:{focus:'Payment history',icon:'check-badge',t:'Protect every payment from here on',
+  why:'Payment history carries the most weight, about 35 percent of your score. On-time months are the foundation everything else sits on.',
+  acts:['Set autopay or calendar reminders for the minimum on every account.',
+   'Pay anything already late current right away, then keep it current.',
+   'If a late mark on your report is wrong, dispute it with the bureau in writing.'],
+  low:'Set one autopay today. That is the whole task.'},
+ area_util:{focus:'Card balances',icon:'chart-line',t:'Bring card balances down',
+  why:'Amounts owed shape about 30 percent of your score. Lower balances usually help faster than anything else you control.',
+  acts:['List every card with its balance and its limit.',
+   'Pay down the card closest to its limit first, if you can.',
+   'Keep balances well under the limit from now on. Lower is better.',
+   'Leave old cards open. Closing them can raise your utilization.'],
+  low:'Put one small payment on the most loaded card today. Momentum counts.'},
+ area_errors:{focus:'Report errors',icon:'alert',t:'Dispute the errors, in writing',
+  why:'Bureaus usually respond to a dispute within 30 to 45 days, so this starts early.',
+  acts:['Write one dispute letter per error per bureau. Name the item, say what is wrong, and state what the correct information is.',
+   'Attach a copy of the report page that shows the error.',
+   'Mail with tracking, and keep a copy of every letter you send.',
+   'Log the mail date for each letter so you know when the response window is up.'],
+  low:'Draft one letter today. Envelope on top of it, mail goes tomorrow.'},
+ area_coll:{focus:'Collections',icon:'search',t:'Handle collections the careful way',
+  why:'Collection entries can often be validated or corrected. Do not rush to pay before you have the facts.',
+  acts:['Ask each collector to validate the debt in writing before you pay anything.',
+   'Check the dates on each entry. Negative items generally come off after their reporting time limit.',
+   'Dispute anything that is not yours or is wrong, with the bureau, in writing.',
+   'If you settle or pay, get the written agreement first and keep every letter.'],
+  low:'Pick the smallest collection and mail a validation request today.'},
+ area_new:{focus:'New credit',icon:'document',t:'Pause new credit applications',
+  why:'Each application adds a hard pull. Several in a short window usually works against you.',
+  acts:['No new applications for the rest of this plan unless a lender requires one.',
+   'Look for hard pulls you did not authorize and dispute those.',
+   'If you need to build history, plan for one account, not several.'],
+  low:'Write your no new applications date on a note where you will see it.'},
+ area_mix:{focus:'Credit mix',icon:'credit-card',t:'Check what types of credit you have',
+  why:'Credit mix shapes about 10 percent of your score. It usually improves on its own as the rest of the plan moves.',
+  acts:['Note which account types report to the bureaus: cards, loans, other.',
+   'If nothing is active, plan one account that reports. One is enough to start.',
+   'Do not open accounts just for variety. Only what you can manage well.'],
+  low:'Write down your account types. Decide next week.'},
+ area_age:{focus:'Age of accounts',icon:'clock',t:'Keep your oldest accounts alive',
+  why:'Length of history is about 15 percent of your score, and it grows on its own if you let it.',
+  acts:['Leave old cards open and use each one lightly so it stays active.',
+   'If a card has a fee you cannot afford, call and ask to downgrade before you close it.',
+   'Note the open date of your oldest account. Protect it.'],
+  low:'Set a reminder to make one small purchase on your oldest card this month.'},
+ area_rec:{focus:'Public records',icon:'shield-check',t:'Face the heavy items with facts',
+  why:'Charge-offs, repossessions, and bankruptcies have legal reporting time limits. Confirm what is accurate before acting.',
+  acts:['Check every serious item for wrong balances, wrong dates, or double listings.',
+   'Confirm the dates are right. There are legal time limits for how long items can report.',
+   'Dispute what is wrong. Leave accurate information alone, it stays either way.'],
+  low:'Pull the dates on your heaviest item today. That is all.'},
+ streak:{focus:'Maintenance',icon:'check-badge',t:'Keep the payment streak going',
+  why:'Months of on-time payments do the quiet, heavy lifting in your file.',
+  acts:['Every account paid on time this month, even the minimum.',
+   'Check that autopay actually ran on each account.',
+   'No new late marks. If one slips, pay it current the same week.'],
+  low:'Confirm autopay ran. One minute.'},
+ followup:{focus:'Disputes',icon:'document',t:'Chase the dispute responses',
+  why:'Bureaus usually respond within 30 to 45 days. What they send back decides the next move.',
+  acts:['Read every response letter that arrived.',
+   'Note what got corrected and check it shows on the report.',
+   'If something came back verified but is still wrong, dispute again with more detail.',
+   'Pull a fresh report to confirm the changes landed.'],
+  low:'Open one response and log the outcome.'},
+ budget:{focus:'Money side',icon:'wallet',t:'Automate the money side',
+  why:'Balances and due dates are easier to manage when the calendar does the remembering.',
+  acts:['Set a fixed amount toward the most loaded card each payday.',
+   'Line every due date up against your pay dates.',
+   'If a card lets you move a due date, move it to just after payday.'],
+  low:'Move one due date today.'},
+ freeze:{focus:'Lockdown',icon:'eye-off',t:'Freeze the smaller credit bureaus',
+  why:'Companies like Innovis keep separate files on you. Freezes are free and make it harder for new accounts to open in your name.',
+  acts:['Place a free security freeze with Innovis.',
+   'Check whether LexisNexis has a consumer file on you, and freeze it too.',
+   'Save every confirmation or PIN in one place.'],
+  low:'Do one freeze today. The rest next week.'},
+ checkin:{focus:'Check-in',icon:'chart-line',t:'Mid plan check-in',
+  why:'Comparing against your week one numbers shows what actually moved.',
+  acts:['Compare each card balance against your week one list.',
+   'Pull one fresh report and read it.',
+   'Update your list of remaining errors.'],
+  low:'Look at one report page. Note one change.'},
+ review:{focus:'Review',icon:'task-done',t:'Review the round, aim the next one',
+  why:'Most files take more than one round. Knowing what moved keeps the next stretch aimed right.',
+  acts:['Score every week so far: done, partial, or skipped.',
+   'List what is still on your report that should not be.',
+   'Pick your top three focus areas for the next stretch.'],
+  low:'Score this week only. The rest tomorrow.'},
+ book:{focus:'Week 12',icon:'verified',t:'Take your plan to a human',
+  why:'You have done real work. A second pair of eyes catches what you missed and tells you plainly what can be challenged and what cannot.',
+  acts:['Pull your freshest report and your dispute log.',
+   'Book the free 30-minute consultation with Jelinsky. Text CREDIT, call, or pick a time on Calendly.',
+   'Bring your questions. Ask what can be challenged and what cannot.',
+   'No cost, no obligation. If you would rather keep going alone, this plan is yours to reuse.'],
+  low:'Book it. That is the whole task.'}
+};
+const ORDER=['errors','pay','coll','util','rec','new','mix','age'];
+const FILLERS=['followup','streak','budget','freeze','checkin','review'];
+
+function sig(){return JSON.stringify({q:S.q,areas:S.areas});}
+function buildPlan(){
+  const weeks=[MODS.reports], used={reports:1};
+  const needBuild=(S.q.active==='no'||S.q.main==='none');
+  if(needBuild && !used.secured){weeks.push(MODS.secured);used.secured=1;}
+  const picked=ORDER.filter(function(id){return S.areas[id] && !used['area_'+id];})
+    .sort(function(a,b){return ORDER.indexOf(a)-ORDER.indexOf(b);});
+  picked.forEach(function(id){ if(weeks.length<11){weeks.push(MODS['area_'+id]);used['area_'+id]=1;} });
+  let fi=0;
+  while(weeks.length<11){
+    const m=MODS[FILLERS[fi%FILLERS.length]];
+    const round=Math.floor(fi/FILLERS.length);
+    const mod=round?Object.assign({},m,{t:m.t+' (round '+(round+1)+')'}):m;
+    weeks.push(mod); fi++;
+  }
+  weeks.push(MODS.book);
+  return weeks;
+}
+function notes(){
+  const n=[],q=S.q;
+  if(q.goal==='home')n.push('Mortgage lens: this plan avoids opening new accounts, because mortgage underwriting looks closely at recent credit activity.');
+  if(q.goal==='car')n.push('Auto lens: lenders price from your middle score, so the payment history and balance weeks matter most for you.');
+  if(q.goal==='biz')n.push('Business lens: funders usually check your personal report first. Clean, current history comes before any applications.');
+  if(q.when==='90')n.push('You picked a 90 day window, so disputes start early. Bureaus usually respond within 30 to 45 days.');
+  if(q.energy==='low')n.push('Energy note: every week has a low-energy version. Small steps still count, and they add up.');
+  if(q.active==='no'||q.main==='none')n.push('With nothing active, nothing positive is being reported. The plan adds one reporting account early.');
+  const marked=AREAS.filter(function(a){return S.areas[a.id];}).length;
+  if(!marked)n.push('You marked no areas, so the plan leans on maintenance and check-ins. Edit your answers any time to sharpen it.');
+  return n;
+}
+
+/* ---- plan render ---- */
+let WEEKS=[];
+function curWeek(){
+  if(!S.start)return 0;
+  const d=Math.floor((Date.now()-S.start)/604800000)+1;
+  return Math.min(12,Math.max(1,d));
+}
+function renderPlan(){
+  WEEKS=buildPlan();
+  const cw=curWeek();
+  document.getElementById('planSub').textContent=(S.start?('Started '+new Date(S.start).toLocaleDateString(undefined,{month:'short',day:'numeric'})+', week '+cw+' of 12 based on your start date.'):'Twelve weeks, one focus each week.');
+  document.getElementById('planNotes').innerHTML=notes().map(function(t){return '<li>'+ic('info')+'<span>'+t+'</span></li>';}).join('');
+  document.getElementById('planWeeks').innerHTML=WEEKS.map(function(m,wi){
+    const wn=wi+1;
+    const acts=m.acts.map(function(a,ai){
+      const k='w'+wn+'a'+ai, c=S.done[k]?' checked':'';
+      return '<li><label class="act"><input type="checkbox" data-k="'+k+'"'+c+'><span class="box">'+ic('check-badge')+'</span><span class="txt">'+a+'</span></label></li>';
+    }).join('');
+    let done=0; m.acts.forEach(function(a,ai){if(S.done['w'+wn+'a'+ai])done++;});
+    const full=done===m.acts.length;
+    return '<div class="wk'+(wn===cw?' cur':'')+'"><div class="wkhead"><span class="wknum">Week '+wn+'</span><span class="wkfocus">'+m.focus+'</span>'+
+      '<span class="wkdone"'+(full?' style="color:var(--green)"':'')+'>'+done+' of '+m.acts.length+' done'+(full?' '+ic('check-badge'):'')+'</span></div>'+
+      '<h3>'+m.t+'</h3><p class="why">'+m.why+'</p><ul class="acts">'+acts+'</ul>'+
+      '<div class="low">'+ic('lightbulb')+'<span><b>Low-energy version:</b> '+m.low+'</span></div></div>';
+  }).join('');
+  updateBar();
+}
+function updateBar(){
+  let tot=0,don=0;
+  WEEKS.forEach(function(m,wi){tot+=m.acts.length; m.acts.forEach(function(a,ai){if(S.done['w'+(wi+1)+'a'+ai])don++;});});
+  const pct=tot?Math.round(don/tot*100):0;
+  document.getElementById('pbarFill').style.width=pct+'%';
+  document.getElementById('pnum').textContent=don+' of '+tot+' actions done, '+pct+'% through the plan.';
+}
+function show(view){
+  document.getElementById('cpForm').style.display=view==='form'?'block':'none';
+  document.getElementById('cpPlan').style.display=view==='plan'?'block':'none';
+  if(view==='plan')renderPlan(); else renderForm();
+}
+
+/* ---- events ---- */
+document.addEventListener('click',function(e){
+  const q=e.target.closest('[data-q]');
+  if(q){S.q[q.dataset.q]=q.dataset.v;save();renderForm();return;}
+  const a=e.target.closest('[data-area]');
+  if(a){S.areas[a.dataset.area]=!S.areas[a.dataset.area];if(!S.areas[a.dataset.area])delete S.areas[a.dataset.area];save();renderForm();return;}
+});
+document.getElementById('genBtn').addEventListener('click',function(){
+  const ns=sig();
+  if(S.sig && S.sig!==ns){S.done={};}
+  S.sig=ns;
+  if(!S.start)S.start=Date.now();
+  save();show('plan');
+  document.getElementById('cpApp').scrollIntoView({behavior:'smooth'});
+});
+document.addEventListener('change',function(e){
+  if(e.target.matches('input[type="checkbox"][data-k]')){
+    if(e.target.checked)S.done[e.target.dataset.k]=1;else delete S.done[e.target.dataset.k];
+    save();renderPlan();
+  }
+});
+document.getElementById('editBtn').addEventListener('click',function(){show('form');});
+document.getElementById('resetBtn').addEventListener('click',function(){
+  if(!confirm('This clears your saved plan from this device. Continue?'))return;
+  try{localStorage.removeItem(KEY);}catch(e){}
+  S={sig:null,q:{},areas:{},done:{},start:null};
+  show('form');
+  document.getElementById('cpApp').scrollIntoView({behavior:'smooth'});
+});
+
+/* ---- boot: restore a saved plan ---- */
+load();
+const allAnswered=QS.every(function(q){return S.q[q.id];});
+if(S.sig && allAnswered){show('plan');}else{show('form');}
+</script>
+</footer>
+<script src="assets/mobile-menu.js" defer></script><script src="assets/menu-init.js" defer></script><script src="assets/ui.js" defer></script><script src="assets/pref.js?v=1220a" data-domain="grandascensionsllc.com" defer></script>
+</body></html>
