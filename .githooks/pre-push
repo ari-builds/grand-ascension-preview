@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Freshness gate: a date stamp ("Last updated", sitemap <lastmod>) may only
+# change when the page itself meaningfully changes in the same push.
+# Activate once per clone:  git config core.hooksPath .githooks
+zero=0000000000000000000000000000000000000000
+dir="$(cd "$(dirname "$0")" && pwd)"
+fail=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue            # deletion
+  if [ "$remote_sha" = "$zero" ]; then
+    continue                                        # new branch - no baseline
+  fi
+  bash "$dir/../tools/check-freshness.sh" "$remote_sha" "$local_sha" || fail=1
+done
+exit $fail
